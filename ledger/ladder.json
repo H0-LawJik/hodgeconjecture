@@ -618,21 +618,56 @@
     },
     {
       "id": "weil-surface-rank",
-      "title": "Rank of the Weil space under the reduction's hypotheses: on a smooth projective integral surface A with IsWeilTypeSurface A f d, finrank ℂ H_dR^1(A) = 4, finrank ℂ H_dR^2(A) = 6 and H_dR^2(A) spanned by deRhamCup of H¹ classes, Module.finrank ℚ (weilSpace A f d) = 2",
-      "status": "open",
+      "title": "Rank of the Weil space under the reduction's hypotheses: on a smooth projective integral A (no dimension hypothesis) with IsWeilTypeSurface A f d, finrank ℂ H_dR^1(A) = 4, finrank ℂ H_dR^2(A) = 6 and H_dR^2(A) spanned by deRhamCup of H¹ classes, Module.finrank ℚ (weilSpace A f d) = 2",
+      "status": "checked",
       "kind": "reduction",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Weil.Surface.Rank",
+      "declarations": [
+        "HodgeLadder.Weil.finrank_weilSpace_of_rank_span",
+        "HodgeLadder.Weil.finrank_weilSpace_neg_of_rank_span",
+        "HodgeLadder.Weil.weilSpace_le_hodge_and_finrank_of_rank_span",
+        "HodgeLadder.Weil.finrank_weilSpace_of_sq",
+        "HodgeLadder.Weil.deRhamPullback_sq_of_sq",
+        "HodgeLadder.Weil.finrank_ker_deRhamPullback_two",
+        "HodgeLadder.Weil.finrank_weilSpace_eq",
+        "HodgeLadder.Weil.deRhamPullback_add_smul_eq",
+        "HodgeLadder.Weil.finrank_ker_sub_smul_eq_two",
+        "HodgeLadder.Weil.finrank_ker_eq_two_of_conj",
+        "HodgeLadder.Weil.finrank_span_image2_self_le_one",
+        "HodgeLadder.Weil.finrank_span_image2_le_mul",
+        "HodgeLadder.Weil.ker_baseChange_eq",
+        "HodgeLadder.Weil.finrank_ker_baseChange",
+        "HodgeLadder.Weil.finrank_ker_conj",
+        "HodgeLadder.Weil.conj_baseChange_add_smul",
+        "HodgeLadder.Weil.finrank_ker_modelWedgeEndo_both",
+        "HodgeLadder.Weil.finrank_ker_modelWedgeEndo",
+        "HodgeLadder.Weil.finrank_ker_modelWedgeEndo_add"
+      ],
       "depends_on": [
         "weil-surface-statement",
         "weil-eigen-algebra",
         "de-rham-pullback",
         "de-rham-rational-base-change",
         "de-rham-cup-antisymm-h1",
-        "rational-cohomology-finite-dimensional"
+        "weil-surface-reduction"
+      ],
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28, standard axioms. finrank_weilSpace_of_rank_span: for A smooth projective integral over Spec ℂ (no dimension hypothesis, as in weil-surface-reduction), IsWeilTypeSurface A f d, finrank ℂ H_dR^1(A) = 4, finrank ℂ H_dR^2(A) = 6 and the products deRhamCup x y of H¹ classes spanning H_dR^2(A), Module.finrank ℚ (weilSpace A f d) = 2. Sign check finrank_weilSpace_neg_of_rank_span: under the same hypotheses finrank ℚ (weilSpace A f (−d)) = 4 (the mixed products V₊ ∧ V₋), so the eigenvalue convention −d of row \"Weil space\" gives 2 and the reversed one 4. Route: V± = ker (deRhamPullback f 1 ∓ i√d) have rank 2 (finrank_ker_eq_two_of_conj, the conjugation argument of ker_sub_smul_le_of_isBalanced, restated since that proof is internal); the products inside V₊ and inside V₋ span a space of rank ≤ 1 + 1 (finrank_span_image2_self_le_one, alternating B on a plane) in the s²-eigenspace, the mixed products a space of rank ≤ 2·2 (finrank_span_image2_le_mul, through U ⊗ U') in the −s²-eigenspace, all products lie in their sum and rank 6 forces equality; the two eigenspaces are disjoint, so their ranks are 2 and 4 (finrank_ker_sub_smul_eq_two, any field with 2 ≠ 0). Transport: deRhamPullback f 2 + (c : ℂ) • id = e ∘ (pullbackCohLinear f 2 + c • id)_ℂ ∘ e⁻¹ for e = deRhamBaseChangeEquiv A 2 (deRhamPullback_add_smul_eq, from the generic conj_baseChange_add_smul and rfl), and kernels commute with flat base change (ker_baseChange_eq, Mathlib's Module.Flat.ker_lTensor_eq A A φ in the baseChange spelling, finrank_ker_baseChange by Submodule.toBaseChange.toLinearEquiv), so finrank ℚ (weilSpace A f c) is the ℂ-rank of ker (deRhamPullback f 2 + c) (finrank_weilSpace_eq). weilSpace_le_hodge_and_finrank_of_rank_span pairs weilSpace_le_hodge_of_rank_span with the count, so the inclusion of weil-surface-reduction holds on a rank-2 space in one declaration. Finiteness comes from finrank H_dR^2 = 6 through Module.finite_of_finrank_pos; rational-cohomology-finite-dimensional is not used. Model check: on ∧²ℂ⁴ with ∧² modelEndo of weil-surface-reduction the −1-eigenspace has rank 2 and the +1-eigenspace rank 4 (finrank_ker_modelWedgeEndo, finrank_ker_modelWedgeEndo_add), every hypothesis of the abstract count discharged. Vacuous at the pin in the sense of weil-surface-reduction: no scheme is known to meet the rank hypotheses. Kernel cost: about 20 s for deRhamPullback_add_smul_eq (the rfl unfolding deRhamPullback), module about 70 s. Balance (the third clause of IsWeilTypeSurface) is not used: finrank_weilSpace_of_sq gives both counts from 0 < d and (f^*)² = −d on H¹(A; ℚ). Red team docs/sketches/weil-surface-rank.redteam.md: pass with changes. Origin: option O2 of docs/sketches/weil-surface-statement.redteam.md."
+    },
+    {
+      "id": "elliptic-square-h2-rank",
+      "title": "Module.finrank ℂ H_dR^2(Tests.ellipticSquare) = 6, the rank-6 hypothesis of weil-surface-rank (finrank_weilSpace_of_sq) on E × E",
+      "status": "open",
+      "kind": "foundation",
+      "module": null,
+      "declarations": [],
+      "depends_on": [
+        "elliptic-square-cohomology"
       ],
       "contributors": [],
-      "note": "Red team docs/sketches/weil-surface-statement.redteam.md, option O2: the companion identity showing that weil-surface-reduction's inclusion holds on a nonzero space wherever its hypotheses hold. The rank-6 hypothesis on H_dR^2 is added to the red team's wording: the span hypothesis alone gives only finrank ≤ 2, since products of eigenvectors may vanish. Route: the complexification of weilSpace is ker (deRhamPullback f 2 + d) through deRhamBaseChangeEquiv; with H² ≅ ∧²H¹ (span and rank 6) it is spanned by the two independent products from ∧²V₊ and ∧²V₋. Failed so far: nothing (new). Size: medium."
+      "note": "Red team docs/sketches/weil-surface-rank.redteam.md, optional change O4: elliptic-square-cohomology posts finrank H_dR^1 = 4 and the span of deRhamCup on H¹, and no finrank ℂ H_dR^2 = 6 (b₂ = 6 by Künneth, [Hatcher2002] §3.B, locator unverified). With the span, rank 6 is the independence of the six products of the four H¹ classes; through deRhamBaseChangeEquiv it is finrank ℚ H²(ellipticSquare; ℚ) = 6. Consumer: weil-elliptic-square-nonzero through finrank_weilSpace_of_sq at d = 1. Failed so far: nothing (new). Size: medium."
     },
     {
       "id": "plane-cubic-subscheme",
@@ -1939,7 +1974,7 @@
         "winding-class-pullback"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C8. Discharges the rank and span hypotheses of weil-surface-reduction at E × E. Failed so far: nothing (new). Size: medium."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C8. Discharges the rank and span hypotheses of weil-surface-reduction at E × E. Failed so far: nothing (new). Size: medium. Does not supply finrank ℂ H_dR^2(ellipticSquare) = 6, the third hypothesis of weil-surface-rank (finrank_weilSpace_of_sq); the rank count on E × E needs it as well (b₂ = 6, Künneth; red team docs/sketches/weil-surface-rank.redteam.md). That fact is the open rung elliptic-square-h2-rank."
     },
     {
       "id": "complex-point-map-analytic",
@@ -2383,10 +2418,11 @@
       "declarations": [],
       "depends_on": [
         "elliptic-square-cohomology",
-        "weil-space"
+        "weil-space",
+        "elliptic-square-h2-rank"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F2. Failed so far: nothing (new). Size: medium."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F2. Failed so far: nothing (new). Size: medium. The rank half follows from HodgeLadder.Weil.finrank_weilSpace_of_sq at d = 1 given finrank H_dR^1 = 4, finrank H_dR^2 = 6, the span (elliptic-square-cohomology plus the rank 6 fact) and (ellipticWeilEndo^*)² = −1 on H¹(ellipticSquare; ℚ), with no balance and so no hodge-filtration-pullback; the explicit elements remain this rung's content."
     },
     {
       "id": "weil-elliptic-square-grpobj",

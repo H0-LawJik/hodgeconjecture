@@ -1,0 +1,11 @@
+# Handoff 2026-11-28: `weil-surface-rank`
+
+- Checked: `HodgeLadder/Weil/Surface/Rank.lean` (layer 50), imported from `HodgeLadder.lean`, 19 declarations in the ledger, standard axioms only (`conj_baseChange_add_smul` uses `propext` and `Quot.sound` only).
+- Main result: `finrank_weilSpace_of_rank_span`, `Module.finrank ℚ (weilSpace A f d) = 2` for smooth projective integral `A` (no dimension hypothesis) with `IsWeilTypeSurface A f d`, `finrank ℂ H_dR^1(A) = 4`, `finrank ℂ H_dR^2(A) = 6` and the `deRhamCup` span. Balance-free form `finrank_weilSpace_of_sq` (only `0 < d` and `(f^*)² = −d` on H¹), which gives both counts.
+- Sign: `finrank_weilSpace_neg_of_rank_span` gives rank 4 for `weilSpace A f (−d)`, so the −d convention of row "Weil space" gives 2 and the reversed one 4. The only other sign is the Koszul (−1)^(1·1), through `deRhamCup_self_of_odd`.
+- Route: V± have rank 2 by conjugation (`finrank_ker_eq_two_of_conj`). The products in ∧²V± span rank ≤ 1 + 1 and the mixed products rank ≤ 2 · 2 (through U ⊗ U′); rank 6 and the disjoint ±s² eigenspaces force 2 and 4 (`finrank_ker_sub_smul_eq_two`, any field). Transport to ℚ goes through `deRhamPullback_add_smul_eq` (generic `conj_baseChange_add_smul`, then `rfl`) and flat base change of kernels (`ker_baseChange_eq` is `Module.Flat.ker_lTensor_eq A A φ`).
+- Corollary (red team O5): `weilSpace_le_hodge_and_finrank_of_rank_span` pairs the inclusion of `weil-surface-reduction` with the rank 2.
+- Model check: on ∧²ℂ⁴ with ∧² modelEndo the ∓1 eigenspaces have ranks 2 and 4 (`finrank_ker_modelWedgeEndo_both`).
+- Failed: rewriting `baseChange_add`/`baseChange_smul`/`baseChange_id` directly on `H^2(A; ℚ)` hit the 200000-heartbeat limit. The generic lemma on abstract modules, followed by `rfl`, costs about 20 s of kernel time; the module takes about 70 s wall.
+- Red team: `docs/sketches/weil-surface-rank.redteam.md`, pass with changes; changes 1 to 6 and options O2 to O5 applied (O1 skipped). New open rung `elliptic-square-h2-rank` (ledger entry and roadmap row; no GitHub issue opened yet).
+- Next: `elliptic-square-h2-rank` and `elliptic-square-cohomology`. Then `weil-elliptic-square-nonzero` gets its rank half from `finrank_weilSpace_of_sq` at d = 1, with no balance.
