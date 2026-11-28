@@ -1307,13 +1307,18 @@
     {
       "id": "period-quotient-compact",
       "title": "For every PeriodPair L, IsClosed (L.lattice.toAddSubgroup : Set ℂ) as an instance and CompactSpace (ℂ ⧸ L.lattice.toAddSubgroup); T2Space follows by QuotientAddGroup.instT3Space",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Period.Quotient",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Period.isClosed_lattice_toAddSubgroup",
+        "HodgeLadder.Period.compactSpace_quotient"
+      ],
       "depends_on": [],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U1); text in the sketch's scratch, proof closed there. General lemma kept local (decision 0011): row in docs/gaps.md. Route: IsZLattice.isCompact_range_of_periodic on QuotientAddGroup.mk (continuous, Λ-periodic by QuotientAddGroup.eq_iff_sub_mem, surjective). Neither instance is inferred at the pin (checked). No sign. Size: small (about 20 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. instance isClosed_lattice_toAddSubgroup (L : PeriodPair) : IsClosed (L.lattice.toAddSubgroup : Set ℂ) (PeriodPair.isClosed_lattice) and instance compactSpace_quotient (L : PeriodPair) : CompactSpace (ℂ ⧸ L.lattice.toAddSubgroup), both instances (red team O3), so T2Space is inferred through QuotientAddGroup.instT3Space; tests by inferInstance in the module. Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U1); text in the sketch's scratch, proof closed there. General lemma kept local (decision 0011): row in docs/gaps.md. Route: IsZLattice.isCompact_range_of_periodic on QuotientAddGroup.mk (continuous, Λ-periodic by QuotientAddGroup.eq_iff_sub_mem, surjective). Neither instance is inferred at the pin (checked). No sign. Size: small (about 20 lines). Red team: docs/sketches/elliptic-curve-uniformization.redteam.md (statement pass; proof closed in scratch by the red team)."
     },
     {
       "id": "elliptic-cm-points",
