@@ -1,0 +1,10 @@
+# Handoff 2026-11-28: `smooth-tied-charts` red team applied
+
+- Red team `docs/sketches/smooth-tied-charts.redteam.md`: pass with changes. Changes 1 to 10 are applied to `docs/sketches/smooth-tied-charts.md`: ST1 restated in reduced-source form, `prod-fibre-point-preimage` added, ST6 and ST7 declarations and tests, ST5 test, weak-spot text, kill criterion with measured thresholds, consumer framing.
+- Posted in the ledger and roadmap (11 rungs, all open): track P `fibre-preimage-support`, `cycle-component-lift`, `smooth-locus-retract`, `prod-fibre-point-preimage`, `prod-fst-smooth-locus`, `prod-fst-tied-charts`, `fibre-class-pullback-prod`, `fibre-class-pullback-iso`, `fibre-class-pullback-prod-snd`; track G `smooth-relative-dimension` (G0), `etale-coordinates-chart` (G1), both with no track P consumer.
+- Ready now (every dependency checked): `fibre-preimage-support`, `cycle-component-lift`, `smooth-locus-retract`, `prod-fibre-point-preimage`, `smooth-relative-dimension`, `etale-coordinates-chart`. Placed in that order just before `smooth-tied-charts`, cheapest first.
+- `smooth-tied-charts` now also depends on `fibre-preimage-support`, `smooth-relative-dimension`, `etale-coordinates-chart`; notes appended on it, `fibre-class-pullback` and `fibre-class-pullback-p1p1` (second route only; its `depends_on` is unchanged). No consumer's `depends_on` moved.
+- `docs/gaps.md` Known weaknesses: the ST3 test reaches no singular Z. One deviation from the verdict text: it said "no rung yet" for the cuspidal-cubic guard, but the open rung `p2-cusp-singular-point` already states the cusp point off U, so the row and the sketch name it and say no ST3 test rung exists yet.
+- `docs/conventions.md`: row "Factor swap and the second projection" after "Tied chart pair"; the drift inputs of finding 17 appended to the "Fixed where" cell of "Tied chart pair".
+- Not posted: G2 to G5 (wait for an étale or projective-bundle consumer). Issues for the 11 rungs are left to the coordinator.
+- Next: `fibre-preimage-support` (15 lines, closed in scratch), then ST1, ST2 and `prod-fibre-point-preimage` in parallel.

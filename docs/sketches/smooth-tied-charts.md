@@ -1,6 +1,6 @@
 # Sketch: `smooth-tied-charts`
 
-Date 2026-11-28, issue #324, `main` at `7ab00cb`, upstream pin `2ead713`. Kind `foundation`. This is a plan, and nothing in it is checked. Every statement below elaborates at the pin with its proof left open (`sorry`) in a scratch file (`SmoothTiedCharts.lean`, 15 open declarations, about 7 s), and two `example`s at ℙ¹ × ℙ¹ elaborate against them (`SmoothTiedChartsTest.lean`). ST0 closes in scratch in four lines. FC5 of `docs/sketches/fibre-class-pullback.md`; red team findings 10 to 12 there.
+Date 2026-11-28, issue #324, `main` at `7ab00cb`, upstream pin `2ead713`. Kind `foundation`. This is a plan, and nothing in it is checked. Every statement below elaborates at the pin with its proof left open (`sorry`) in a scratch file (`SmoothTiedCharts.lean`, 15 open declarations, about 7 s), and two `example`s at ℙ¹ × ℙ¹ elaborate against them (`SmoothTiedChartsTest.lean`). ST0 closes in scratch in four lines. FC5 of `docs/sketches/fibre-class-pullback.md`; red team findings 10 to 12 there. Red team of this sketch: `docs/sketches/smooth-tied-charts.redteam.md`, pass with changes; its changes 1 to 10 are applied below (2026-11-28).
 
 ## Statement
 
@@ -25,7 +25,7 @@ Definitions against the literature. Mathlib's `Smooth` is "locally standard smoo
 
 ## Why the ladder needs it
 
-It is the only open input of `fibre-class-pullback` (FC6 is FC2 composed with this rung, about 20 lines). Projections and isomorphisms, which every current consumer uses, have a cheaper route (track P below) that does not pass through this rung.
+It is the only open input of `fibre-class-pullback` (FC6 is FC2 composed with this rung, about 20 lines). Projections and isomorphisms have a cheaper route (track P below) that does not pass through this rung. No posted rung depends on track P: `cup-positive-degree-test` reaches pr₁^*[∞] and pr₂^*[∞] through `fibre-class-pullback-p1p1` by explicit chart families; track P gives that rung a second route and gives `weil-space` option O2 (the factor swap) its input.
 
 ## Proof idea
 
@@ -42,7 +42,7 @@ It is the only open input of `fibre-class-pullback` (FC6 is FC2 composed with th
 
 Checked by `grep` at the pin. `RingHom.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`, `Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`, `RingHom.isStandardSmoothOfRelativeDimension_isStableUnderBaseChange`, `RingHom.Etale.isStableUnderBaseChange` (`RingTheory/RingHom/{StandardSmooth,Etale}.lean`); `Smooth.exists_isStandardSmooth`, `SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension`, `smoothOfRelativeDimension_comp`, `Scheme.Hom.smoothLocus`, `Scheme.Hom.mem_smoothLocus`, `Scheme.Hom.preimage_smoothLocus_eq` (`AlgebraicGeometry/Morphisms/Smooth.lean`); `IsClosedImmersion.lift`, `Scheme.Hom.support_ker`, `Scheme.IdealSheafData.vanishingIdeal_support`; `contDiffGroupoid_prod`, `StructureGroupoid.mem_maximalAtlas_of_eqOnSource`, `OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn`; inverse and implicit function theorems `ContDiffAt.toOpenPartialHomeomorph`, `ContDiffAt.to_localInverse` (any `n ≠ 0`, so ω), `HasStrictFDerivAt.implicitToOpenPartialHomeomorph`, `ContDiffAt.contDiffAt_implicitFunction` (`n : ℕ∞ω`); `Algebra.H1Cotangent.exact_liftBaseChange_map_of_flat` (Jacobi–Zariski, `@[stacks 00S2]`).
 
-Upstream: `LocalEtaleCoordinates`, `ambientProjectionChart`, `ambientAnalyticCoordinates_apply_eq_evaluate`, `analyticAt_ambientProjectionChart_symm_evaluate`, `analyticAt_localChart_symm_map`, `Smooth.exists_smoothOfRelativeDimension` (only for maps to Spec ℂ), `SmoothOfRelativeDimension.dim_eq`, `isStandardSmoothOfRelativeDimension_eq`, `OpenPartialHomeomorph.biAnalyticRestrict`, `HasStrictFDerivAt.normalChart` (the injective-derivative analogue of step 5). Here: `exists_holomorphicAdaptedChart`, `prodChart_mem_maximalAtlas`, `analyticAt_chart_map_localChart_symm`, `analyticAt_evaluate_symm_of_mem_maximalAtlas`, `pointProdHomeomorph`, `finAppendEquiv`, `TiedChartPair`, `pullbackCoh_comp`.
+Upstream: `LocalEtaleCoordinates`, `ambientProjectionChart`, `ambientAnalyticCoordinates_apply_eq_evaluate`, `analyticAt_ambientProjectionChart_symm_evaluate`, `analyticAt_localChart_symm_map` (an input of ST6: transport of an adapted chart along φ and φ⁻¹), `Smooth.exists_smoothOfRelativeDimension` (only for maps to Spec ℂ), `SmoothOfRelativeDimension.dim_eq`, `isStandardSmoothOfRelativeDimension_eq`, `OpenPartialHomeomorph.biAnalyticRestrict`, `HasStrictFDerivAt.normalChart` (the injective-derivative analogue of step 5). Here: `exists_holomorphicAdaptedChart`, `prodChart_mem_maximalAtlas`, `analyticAt_chart_map_localChart_symm`, `analyticAt_evaluate_symm_of_mem_maximalAtlas`, `pointProdHomeomorph`, `finAppendEquiv`, `TiedChartPair`, `pullbackCoh_comp`.
 
 ## What is missing
 
@@ -55,25 +55,26 @@ Ids unused in `ledger/ladder.json`. Sizes include docstrings. "Ready" means ever
 | Id | Statement (scratch name) | Depends on | Size | Ready |
 |---|---|---|---|---|
 | `fibre-preimage-support` (ST0) | `preimage_cycleComponentAnalyticClosedSupport`: `hpre` ⇒ g⁻¹ Z(ℂ) = Z′(ℂ) | none | 15 | now (closed in scratch) |
-| `cycle-component-lift` (ST1) | `exists_cycleComponent_lift`: f '' closure {s} ⊆ closure {t} ⇒ ∃ l, l ≫ ι_t = ι_s ≫ f | none | 60–100 | now |
+| `cycle-component-lift` (ST1) | `exists_lift_cycleComponentι`: W reduced, range f ⊆ closure {t} ⇒ ∃ l, l ≫ ι_t = f; corollary `exists_cycleComponent_lift` | none | 60–100 | now |
 | `smooth-locus-retract` (ST2) | `mem_smoothLocus_of_retract`: σ ≫ q = 𝟙, σ a ∈ (q ≫ f).smoothLocus ⇒ a ∈ f.smoothLocus | none | 60–120 | now |
+| `prod-fibre-point-preimage` (red team change 2) | `preimage_fst_closure_underlying`, `preimage_snd_closure_underlying`: for a closed complex point a, the scheme-level preimage of closure {a} under pr₁ (pr₂) is the closure of the image of the generic point of the other factor under the section through a; tests `HodgeLadder.Tests.preimage_fst_closure_infty`, `preimage_snd_closure_infty` | `complex-points-prod`, `p1p1-fibres-transversal`, `projective-line-point` | 60–120 | now |
 | `prod-fst-smooth-locus` (ST3) | `map_fst_mem_smoothSupportAmbientOpen` (FC5(b) for pr₁) | ST0, ST1, ST2, `complex-points-prod` | 120–180 | after ST1, ST2 |
 | `prod-fst-tied-charts` (ST4) | `tiedChartPair_prodFst` at every y ∈ Z′ ∩ U′ | ST0, ST3, `holomorphic-adapted-chart`, `complex-points-prod`, `fibre-class-pullback-charts` | 100–150 | after ST3 |
-| `fibre-class-pullback-prod` (ST5) | `pullbackCoh_cycleComponentSheafClass_prodFst`: pr₁^*[Z] = [Z′] | ST4, FC2 | 20–30 | after ST4 |
-| `fibre-class-pullback-iso` (ST6) | `pullbackCoh_cycleComponentSheafClass_of_iso` (φ : X′ ≅ X) | ST0, ST1, ST2, `holomorphic-adapted-chart`, FC2 | 120–180 | after ST1, ST2 |
-| `fibre-class-pullback-prod-snd` (ST7) | `pullbackCoh_cycleComponentSheafClass_prodSnd` | ST5, ST6, `pullback-functorial` | 40–80 | after ST5, ST6 |
-| `smooth-relative-dimension` (G0) | `smoothOfRelativeDimension_sub`: d ≤ d′ ∧ `SmoothOfRelativeDimension (d′ − d) g.left` | none | 100–180 | now |
-| `etale-coordinates-chart` (G1) | `localEtaleChart_mem_maximalAtlas` for any `LocalEtaleCoordinates` | none | 120–200 | now |
+| `fibre-class-pullback-prod` (ST5) | `pullbackCoh_cycleComponentSheafClass_prodFst`: pr₁^*[Z] = [Z′]; test `HodgeLadder.Tests.pullbackCoh_prodFst_infty_of_prod` (no hypothesis: `hpre` by `preimage_fst_closure_infty`, right side nonzero from `p1p1Fibres_cup_ne_zero`) | ST4, FC2, `prod-fibre-point-preimage`, `p1p1-point-class-nonzero` | 20–30 plus the test | after ST4 and `prod-fibre-point-preimage` |
+| `fibre-class-pullback-iso` (ST6) | `pullbackCoh_cycleComponentSheafClass_of_iso` (φ : X′ ≅ X); `preimage_closure_singleton_of_iso (φ : X′ ≅ X) (x : X.left) : ⇑φ.hom.left ⁻¹' closure {x} = closure {φ.inv.left x}`; test `HodgeLadder.Tests.pullbackCoh_braiding_p1p1FibreFst` (no hypothesis) | ST0, ST1, ST2, `holomorphic-adapted-chart`, FC2, `p1p1-point-class-nonzero` | 150–250 | after ST1, ST2 |
+| `fibre-class-pullback-prod-snd` (ST7) | `pullbackCoh_cycleComponentSheafClass_prodSnd`, with no binder `[IsIntegral (Y ⨯ X).left]` (derived in the proof from `[IsIntegral (X ⨯ Y).left]` by `isIntegral_of_isOpenImmersion`); test: the pr₂ instance on ℙ¹ × ℙ¹, pr₂^*[∞] = [ℙ¹ × {∞}] | ST5, ST6, `pullback-functorial`, `prod-fibre-point-preimage` | 40–80 | after ST5, ST6 |
+| `smooth-relative-dimension` (G0) | `smoothOfRelativeDimension_sub`: d ≤ d′ ∧ `SmoothOfRelativeDimension (d′ − d) g.left`; no track P consumer | none | 100–180 | now |
+| `etale-coordinates-chart` (G1) | `localEtaleChart_mem_maximalAtlas` for any `LocalEtaleCoordinates`; no track P consumer | `affine-chart-analytic`, `complex-points-prod` (both checked) | 120–200 | now |
 | `smooth-etale-coordinates` (G2) | `exists_localEtaleCoordinates_extend`: D′ at y with coordinate `Fin.natAdd r i` = g^*(D coordinate i) | G0 | 350–600 (algebra, affine-open bookkeeping) | after G0 |
 | `smooth-normal-form` (G3) | `exists_projectionNormalForm`: (φ′ z).2 = φ (g z) | G1, G2 | 120–200 | after G2 |
 | `smooth-slice-adapted-chart` (G4′) | `exists_adaptedChart_of_slice` | G3, `holomorphic-adapted-chart` | 450–750 (new analysis; analytic implicit chart absent) | after G3 |
 | `smooth-tied-charts` (G5) | `smooth_tiedCharts`, the rung | ST0, G0, G3, G4′, `fibre-class-pullback-charts` | 150–250 | after G4′ |
 
-Track P totals 535–840 lines; track G (G0 to G5) 1290–2180, of which new analysis (G1, G3, G4′, G5) is 840–1400. The algebraic alternative to G4′ (`smooth-locus-descent`, `mem_smoothLocus_of_comp_of_smooth` in scratch) needs Mathlib material absent at the pin; size unknown, estimated over 800. Do not post it.
+Track P totals 625–1045 lines (with `prod-fibre-point-preimage` and ST6 at 150–250, after the red team); track G (G0 to G5) 1290–2180, of which new analysis (G1, G3, G4′, G5) is 840–1400. The algebraic alternative to G4′ (`smooth-locus-descent`, `mem_smoothLocus_of_comp_of_smooth` in scratch) needs Mathlib material absent at the pin; size unknown, estimated over 800. Do not post it.
 
 ### First instance
 
-pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹, x = `infty`, x′ = `p1p1FibreFst`, with the scheme-level `hpre` that red team change 6 asks for. ST5 re-derives FC4a (`pullbackCoh_prodFst_infty`) and ST6 at `prod.braiding projectiveLine projectiveLine` gives σ^*[{∞} × ℙ¹] = [ℙ¹ × {∞}] (both `example`s elaborate in scratch). ST4 is tested against the scratch `tiedChartPair_prodFst` of `fibre-class-pullback`; G3 at pr₁ (r = d = 1) against `prodChart`. Weak spot: Z = {∞} has Z_sing = ∅, so ST3 is trivially true there. A stronger test needs a singular Z, e.g. a nodal cubic in ℙ² under pr₁ : ℙ² × ℙ¹ ⟶ ℙ² (no rung yet).
+pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹, x = `infty`, x′ = `p1p1FibreFst`, with the scheme-level `hpre` that red team change 6 asks for. The scheme-level `hpre` comes from `prod-fibre-point-preimage`; the `example`s in scratch take it as a hypothesis until then. ST5 re-derives FC4a (`pullbackCoh_prodFst_infty`) and ST6 at `prod.braiding projectiveLine projectiveLine` gives σ^*[{∞} × ℙ¹] = [ℙ¹ × {∞}] (both `example`s elaborate in scratch). ST4 is tested against the scratch `tiedChartPair_prodFst` of `fibre-class-pullback`; G3 at pr₁ (r = d = 1) against `prodChart`. Weak spot: `prod-fst-smooth-locus` (ST3) is tested only at Z = {∞} ⊆ ℙ¹, where Z_sing = ∅ and the conclusion holds because the ambient open is everything. No integral Z with Z_sing ≠ ∅ is checked at the pin; the cheapest guard is the cuspidal cubic y²z = x³ in ℙ² with [0 : 0 : 1] ∉ `cycleComponentSmoothSupportAmbientOpen` (open rung `p2-cusp-singular-point` states that point; no ST3 test rung yet). The proof route uses no smoothness of Z.
 
 ### Signs
 
@@ -83,7 +84,7 @@ None expected, and none can enter through these rungs: each concludes `TiedChart
 
 Consumers of `fibre-class-pullback` in the ledger: none depends on it directly. Its own non-vacuity test (red team change 6) is pr₁ on ℙ¹ × ℙ¹; `cup-positive-degree-test` and `fibre-class-pullback-p1p1` use pr₁, pr₂ in chart form; option O2 of `weil-space` (factor swap of ℙ¹ × ℙ¹) is an isomorphism; the T1 chain on E × E pulls back H¹ classes along projections and uses `[i] × [i]³`, an automorphism. No posted rung needs a general smooth g. Future users (isogenies of abelian varieties, projective bundles in M4) would.
 
-Kill: stop track G and leave `smooth-tied-charts` open if G2 passes 700 lines, if G4′ passes 900, or if new analysis in track G passes about 1500. Recommendation: post track P (ST0 to ST7) now; post G0 and G1 as standalone foundations; post G2 to G5 when an étale or projective-bundle consumer is posted. An étale-only case (r = 0, where G4′ reduces to composing e₀ with a local inverse of g, about 100 lines) is the natural first step of track G.
+Kill: stop track G and leave `smooth-tied-charts` and `fibre-class-pullback` open, with a ledger note giving the measured size, if `smooth-etale-coordinates` (G2) passes 700 lines, if `smooth-slice-adapted-chart` (G4′) passes 900 lines, or if G1, G3, G4′ and G5 together pass 1500 lines, counted as in the sizes column (Lean lines including docstrings, in the rung's own modules, at the prover's last commit). Recommendation: post track P (ST0 to ST7 and `prod-fibre-point-preimage`) now; post G0 and G1 as standalone foundations; post G2 to G5 when an étale or projective-bundle consumer is posted. An étale-only case (r = 0, where G4′ reduces to composing e₀ with a local inverse of g, about 100 lines) is the natural first step of track G.
 
 ## Sources
 

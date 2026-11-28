@@ -6529,7 +6529,7 @@
         "cup-product"
       ],
       "contributors": [],
-      "note": "Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md. pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty by pullbackCoh_cycleComponentSheafClass_of_charts at d = 1, d′ = 2, with chart families fstChartAt j = p1p1StdChart 0 j then fstSplit and sndChartAt i = p1p1StdChart i 0 then sndSplit ((v₀, v₁) ↦ ((v₀), (v₁))), e = lineAdaptedChart on ℙ¹, cover by exists_mem_projectiveChart_source; tiedChartPair_prodFst, tiedChartPair_prodSnd. Non-vacuity: p1p1FibreFst_class_ne_zero and p1p1FibreSnd_class_ne_zero from p1p1Fibres_cup_ne_zero with add_cup, cup_add, so a sign −1 would force a class to vanish over ℚ. Pulls back the class of infty, pr₁ before pr₂ (row Point ∞ of ℙ¹ and the fibres of ℙ¹ × ℙ¹). Codimension equal on ambient dimensions 1 and 2: checks against an ambient-dimension-dependent sign. Composed in scratch with the standard axioms at 2ead713. Call the `_of_dim` wrapper by its qualified name if both `HodgeLadder.Tests` and `HodgeLadder.Fibre` are opened; the supported form is already nonzero at pr₁ by `supportedPullback_fst_infty_ne_zero` (#318)."
+      "note": "Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md. pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty by pullbackCoh_cycleComponentSheafClass_of_charts at d = 1, d′ = 2, with chart families fstChartAt j = p1p1StdChart 0 j then fstSplit and sndChartAt i = p1p1StdChart i 0 then sndSplit ((v₀, v₁) ↦ ((v₀), (v₁))), e = lineAdaptedChart on ℙ¹, cover by exists_mem_projectiveChart_source; tiedChartPair_prodFst, tiedChartPair_prodSnd. Non-vacuity: p1p1FibreFst_class_ne_zero and p1p1FibreSnd_class_ne_zero from p1p1Fibres_cup_ne_zero with add_cup, cup_add, so a sign −1 would force a class to vanish over ℚ. Pulls back the class of infty, pr₁ before pr₂ (row Point ∞ of ℙ¹ and the fibres of ℙ¹ × ℙ¹). Codimension equal on ambient dimensions 1 and 2: checks against an ambient-dimension-dependent sign. Composed in scratch with the standard axioms at 2ead713. Call the `_of_dim` wrapper by its qualified name if both `HodgeLadder.Tests` and `HodgeLadder.Fibre` are opened; the supported form is already nonzero at pr₁ by `supportedPullback_fst_infty_ne_zero` (#318). Second route (red team docs/sketches/smooth-tied-charts.redteam.md, finding 10): fibre-class-pullback-prod and fibre-class-pullback-prod-snd at X = Y = projectiveLine, x = infty, with hpre from prod-fibre-point-preimage. Either route closes this rung; its depends_on is unchanged."
     },
     {
       "id": "holomorphic-adapted-chart",
@@ -6561,6 +6561,162 @@
       "note": "Checked 2026-11-28. exists_holomorphicAdaptedChart (x) (hx : Order.coheight x = p) (y) (hyZ : y ∈ Z) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen X x) : ∃ e : OpenPartialHomeomorph (ComplexPoint X) ((Fin (dim X.left - p) → ℂ) × (Fin p → ℂ)), ∃ L : _ ≃L[ℂ] (Fin (dim X.left) → ℂ), e.trans L ∈ IsManifold.maximalAtlas 𝓘(ℂ, Fin (dim X.left) → ℂ) ω ∧ (∀ z ∈ e.source, z ∈ Z ↔ (e z).2 = 0) ∧ y ∈ e.source: the hypotheses he, hS, hy of transport_supportedClass_eq_chartNormalProjectionCoclass with E = ℂ^{d−p}. Construction duplicated from the proof of germ_smoothSupportSection_eq (Germ.lean is not edited): upstream's closedImmersionHolomorphicFlatteningChart of the smooth locus in X ∖ Z_sing, lifted along cycleComponentSmoothClosedLiftAmbientMap; exists_adaptedChart_of_smoothLocus at tangent dimension m, normal dimension q = dim X − m; normal dimension cast by upstream cycleComponentSmoothClosedLift_codimension. Full atlas condition (the proof in Germ.lean used analyticity of transitions at one point only): the flattening chart is localChart then biAnalyticRestrict of closedImmersionNormalCoordinateChange, restricted to an open; biAnalyticRestrict_trans_mem_contDiffGroupoid (bi-analytic restriction then a continuous linear equivalence is in contDiffGroupoid ω), then trans_mem_maximalAtlas, restr_mem_maximalAtlas, lift_mem_maximalAtlas_smoothSupportAmbient. L = ContinuousLinearEquiv.ofFinrankEq. No sign enters (existence of charts). Non-vacuity: exists_mem_support_inter_smoothSupportAmbientOpen (Z ∩ U has a point on every component) and exists_transport_supportedClass_eq_chartNormalProjectionCoclass (cycle-class-germ's identity holds near every point of Z ∩ U, every codimension); test HodgeLadder.Tests.AdaptedChartP1p1 at p = 1, d = 2 on the fibre {∞} × ℙ¹ (every point of the fibre, the corner (∞, ∞), and the germ identity there). Degeneracy test (red team finding 6): exists_mem_source_not_mem_of_adapted (for p ≥ 1 an adapted chart with a source point has a source point off Z, from e.open_target), instance exists_holomorphicAdaptedChart_p1p1CornerPoint_nondegenerate. Red team docs/sketches/holomorphic-adapted-chart.redteam.md, pass with changes. Input to smooth-tied-charts. Drift list: closedImmersionHolomorphicFlatteningChart (unfolded by rfl), closedImmersionStandardFlatteningChart, closedImmersionNormalCoordinateChange, OpenPartialHomeomorph.biAnalyticRestrict, biAnalyticRestrict_mem_source_iff, biAnalyticRestrict_symm_apply, closedImmersionHolomorphicFlatteningChart_mem_range_iff, closedImmersionHolomorphicFlatteningChart_mem_source, cycleComponentSmoothClosedLiftAmbientMap_support, cycleComponentSmoothClosedLiftAmbientMap_imageOpen, cycleComponentSmoothClosedLiftAmbientMap_isOpenEmbedding, cycleComponentSmoothLocusOver_hom_smoothOfRelativeDimension, cycleComponentSmoothClosedLift_codimension, cycleComponentSmoothLocusOver_nonempty (upstream Other)."
     },
     {
+      "id": "fibre-preimage-support",
+      "title": "On complex points, g⁻¹ closure {x} = closure {x′} on scheme points gives g⁻¹ Z(ℂ) = Z′(ℂ)",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.Preimage",
+      "declarations": [],
+      "depends_on": [],
+      "contributors": [],
+      "note": "Sketch docs/sketches/smooth-tied-charts.md (ST0); red team docs/sketches/smooth-tied-charts.redteam.md. preimage_cycleComponentAnalyticClosedSupport (g : X′ ⟶ X) (x x′) (hpre : ⇑g.left ⁻¹' closure {x} = closure {x′}) : ⇑(Point.continuousMap g) ⁻¹' (cycleComponentAnalyticClosedSupport X x : Set _) = cycleComponentAnalyticClosedSupport X′ x′, an equality; closed in scratch in four lines by upstream Point.underlying_map (rfl). Supplies hZ of fibre-class-pullback-charts. No sign."
+    },
+    {
+      "id": "cycle-component-lift",
+      "title": "A morphism from a reduced scheme with range in closure {t} factors through cycleComponentι T t",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.General.CycleComponentLift",
+      "declarations": [],
+      "depends_on": [],
+      "contributors": [],
+      "note": "Sketch ST1, restated by red team change 1 (docs/sketches/smooth-tied-charts.redteam.md, finding 4). exists_lift_cycleComponentι {W T : Scheme} [IsReduced W] (f : W ⟶ T) (t : T) (h : Set.range f ⊆ closure {t}) : ∃ l : W ⟶ cycleComponent T t, l ≫ cycleComponentι T t = f; corollary exists_cycleComponent_lift (f '' closure {s} ⊆ closure {t} ⇒ a lift cycleComponent S s ⟶ cycleComponent T t). Route: IsClosedImmersion.lift with Scheme.IdealSheafData.ker_subschemeι; vanishingIdeal (closure {t}) ≤ f.ker because sections vanishing on closure {t} pull back to sections vanishing at every point of the reduced W. General lemma kept local (decision 0011): docs/gaps.md row at landing. 60–100 lines."
+    },
+    {
+      "id": "smooth-locus-retract",
+      "title": "Smoothness at a point passes to a retract: σ ≫ q = 𝟙 and σ a ∈ (q ≫ f).smoothLocus give a ∈ f.smoothLocus",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.General.SmoothLocusRetract",
+      "declarations": [],
+      "depends_on": [],
+      "contributors": [],
+      "note": "Sketch ST2; red team finding 5. mem_smoothLocus_of_retract {Z Z′ B : Scheme} (f : Z ⟶ B) [LocallyOfFinitePresentation f] (q : Z′ ⟶ Z) [LocallyOfFinitePresentation (q ≫ f)] (σ : Z ⟶ Z′) (hσ : σ ≫ q = 𝟙 Z) (a : Z) (ha : σ a ∈ (q ≫ f).smoothLocus) : a ∈ f.smoothLocus. Mathlib smoothLocus is formal smoothness of stalk maps; the algebra retract lemma closes in five lines by Algebra.FormallySmooth.of_comp_surjective and comp_surjective (red team, finding 5); the rest is stalk transport along q (σ a) = a. General lemma kept local: docs/gaps.md row at landing. 60–120 lines."
+    },
+    {
+      "id": "prod-fibre-point-preimage",
+      "title": "The fibre of pr₁ : X ⨯ Y ⟶ X over a closed complex point a is closure of the image of the generic point of Y under b ↦ (a, b), on scheme points; the same for pr₂; instances on ℙ¹ × ℙ¹",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.PointPreimage",
+      "declarations": [],
+      "depends_on": [
+        "complex-points-prod",
+        "p1p1-fibres-transversal",
+        "projective-line-point"
+      ],
+      "contributors": [],
+      "note": "Red team change 2 (docs/sketches/smooth-tied-charts.redteam.md, finding 2): supplies the scheme-level hpre that the ℙ¹ × ℙ¹ tests of fibre-class-pullback-prod, -iso and -prod-snd need and that no rung had. preimage_fst_closure_underlying {X Y} [IsIntegral Y.left] (a : ComplexPoint X) (ha : IsClosed ({a.underlying} : Set X.left)) : ⇑(prod.fst : X ⨯ Y ⟶ X).left ⁻¹' closure {a.underlying} = closure {(prod.lift ((Over.homMk Y.hom : Y ⟶ Over.mk (𝟙 (Spec ↧ℂ))) ≫ a) (𝟙 Y)).left (genericPoint Y.left)}, and preimage_snd_closure_underlying. Instances in HodgeLadder.Tests.P1p1FibrePreimage: preimage_fst_closure_infty (⇑(prod.fst : p1p1 ⟶ projectiveLine).left ⁻¹' closure {infty} = closure {p1p1FibreFst}; four lines from the general lemma in scratch: rw [inftyPoint_underlying] at h; rw [h]; congr 2) and preimage_snd_closure_infty. Route: the fibre square over a is a pullback (isPullback_prod pasted with a; Mathlib Scheme.Pullback.range_fst), so pr₁⁻¹{a} is the range of the section, which lies in the closure of the image of the generic point. Positive-dimensional Z (irreducibility of Z × Y) is not covered. 60–120 lines."
+    },
+    {
+      "id": "prod-fst-smooth-locus",
+      "title": "pr₁ : X ⨯ Y ⟶ X maps Z′(ℂ) ∖ Z′_sing(ℂ) into X(ℂ) ∖ Z_sing(ℂ) when pr₁⁻¹ closure {x} = closure {x′}",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.ProdSmoothLocus",
+      "declarations": [],
+      "depends_on": [
+        "fibre-preimage-support",
+        "cycle-component-lift",
+        "smooth-locus-retract",
+        "complex-points-prod"
+      ],
+      "contributors": [],
+      "note": "Sketch ST3; red team findings 6, 7. map_fst_mem_smoothSupportAmbientOpen (x) (x′) (hpre) (y) (hy : y ∈ Z′(ℂ)) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen (X ⨯ Y) x′) : Point.map prod.fst y ∈ cycleComponentSmoothSupportAmbientOpen X x. Route: q : Z′ ⟶ Z lifting pr₁, σ : Z ⟶ Z′ lifting (ι_x, constant pr₂ y), σ ≫ q = 𝟙 (ι_x mono), the lift of the complex point pr₁ y pins σ (a) = w; then smooth-locus-retract. No identification Z′ ≅ Z ×_ℂ Y is used. Known weakness (docs/gaps.md): the first instance Z = {∞} has Z_sing = ∅, so the test does not reach the retract argument; no singular integral Z is checked at the pin. Inclusion; the equality it steps toward is fibre-class-pullback-prod. 120–180 lines."
+    },
+    {
+      "id": "prod-fst-tied-charts",
+      "title": "At every point of Z′(ℂ) ∖ Z′_sing(ℂ), an adapted chart of X at pr₁ y times upstream's chart of Y at pr₂ y is a tied chart pair for pr₁",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.ProdCharts",
+      "declarations": [],
+      "depends_on": [
+        "fibre-preimage-support",
+        "prod-fst-smooth-locus",
+        "holomorphic-adapted-chart",
+        "complex-points-prod",
+        "fibre-class-pullback-charts"
+      ],
+      "contributors": [],
+      "note": "Sketch ST4; red team finding 8. tiedChartPair_prodFst {d e} [SmoothOfRelativeDimension d X.hom] [SmoothOfRelativeDimension e Y.hom] (x x′) (hx : Order.coheight x = p) (hpre) (y) (hy) (hyU) : TiedChartPair (prod.fst : X ⨯ Y ⟶ X) d (d + e) p Z Z′ y. e′ = prodChart X Y (e.trans L) (localChart Y e (pr₂ y)) reassociated with the normal block ℂ^p second; prodChart_mem_maximalAtlas; the tie by definition; adaptedness by fibre-preimage-support; e at pr₁ y from exists_holomorphicAdaptedChart, which needs prod-fst-smooth-locus. Reorderings only in the tangent block, no sign. Test against the scratch tiedChartPair_prodFst of fibre-class-pullback-p1p1. 100–150 lines."
+    },
+    {
+      "id": "fibre-class-pullback-prod",
+      "title": "pr₁^*[Z] = [pr₁⁻¹ Z] in H^{2p}(X ⨯ Y; ℚ) for smooth projective integral X, Y with integral product, when pr₁⁻¹ closure {x} = closure {x′} on scheme points; exact, sign +",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.Prod",
+      "declarations": [],
+      "depends_on": [
+        "prod-fst-tied-charts",
+        "fibre-class-pullback-charts",
+        "prod-fibre-point-preimage",
+        "p1p1-point-class-nonzero"
+      ],
+      "contributors": [],
+      "note": "Sketch ST5 (track P of docs/sketches/smooth-tied-charts.md); red team findings 1, 8, 16. pullbackCoh_cycleComponentSheafClass_prodFst (x) (x′) (hx : Order.coheight x = p) (hx′ : Order.coheight x′ = p) (hpre : ⇑(prod.fst : X ⨯ Y ⟶ X).left ⁻¹' closure {x} = closure {x′}) : pullbackCoh prod.fst (2 * p) (cycleComponentSheafClass X x hx) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, for X, Y with [IsIntegral _] [Smooth _.hom] [IsProjective _.hom] and [IsIntegral (X ⨯ Y).left]. FC6 of fibre-class-pullback at g = pr₁, with no chart hypothesis; does not discharge fibre-class-pullback. Route: d, e by upstream Smooth.exists_smoothOfRelativeDimension, FC2 (pullbackCoh_cycleComponentSheafClass_of_charts) with hZ from fibre-preimage-support and hcharts from prod-fst-tied-charts. Test HodgeLadder.Tests.pullbackCoh_prodFst_infty_of_prod (FC4a, no hypothesis; hpre by preimage_fst_closure_infty; right side nonzero from p1p1Fibres_cup_ne_zero, so a −1 is caught). Literature: compatibility of the cycle map with flat pullback [Fulton1998 §1.7, ch. 19; numbering unverified]. 20–30 lines plus the test."
+    },
+    {
+      "id": "fibre-class-pullback-iso",
+      "title": "An isomorphism φ : X′ ≅ X over ℂ pulls [Z] back to [φ⁻¹ Z], exact, sign +",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.Iso",
+      "declarations": [],
+      "depends_on": [
+        "fibre-preimage-support",
+        "cycle-component-lift",
+        "smooth-locus-retract",
+        "holomorphic-adapted-chart",
+        "fibre-class-pullback-charts",
+        "p1p1-point-class-nonzero"
+      ],
+      "contributors": [],
+      "note": "Sketch ST6; red team findings 2, 9, 16. pullbackCoh_cycleComponentSheafClass_of_iso (φ : X′ ≅ X) (x x′) (hx hx′) (hpre : ⇑φ.hom.left ⁻¹' closure {x} = closure {x′}) : pullbackCoh φ.hom (2 * p) (cycleComponentSheafClass X x hx) = cycleComponentSheafClass X′ x′ hx′. Also preimage_closure_singleton_of_iso (φ) (x) : ⇑φ.hom.left ⁻¹' closure {x} = closure {φ.inv.left x} (closed in scratch, five lines). Route: iso lifts of the cycle components (cycle-component-lift), smooth loci matched by smooth-locus-retract with σ the inverse lift, e′ = e ∘ Point.map φ in the ω-maximal atlas by upstream analyticAt_localChart_symm_map for φ and φ⁻¹, FC2. Test HodgeLadder.Tests.pullbackCoh_braiding_p1p1FibreFst (σ^*[{∞} × ℙ¹] = [ℙ¹ × {∞}], no hypothesis, both classes nonzero). Input to weil-space option O2. Conventions row Factor swap and the second projection. 150–250 lines."
+    },
+    {
+      "id": "fibre-class-pullback-prod-snd",
+      "title": "pr₂^*[W] = [pr₂⁻¹ W] in H^{2p}(X ⨯ Y; ℚ), from fibre-class-pullback-prod and -iso through the braiding; exact, sign +",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.ProdSnd",
+      "declarations": [],
+      "depends_on": [
+        "fibre-class-pullback-prod",
+        "fibre-class-pullback-iso",
+        "pullback-functorial",
+        "prod-fibre-point-preimage"
+      ],
+      "contributors": [],
+      "note": "Sketch ST7; red team findings 9, 16. pullbackCoh_cycleComponentSheafClass_prodSnd (w : Y.left) (x′ : (X ⨯ Y).left) (hw hx′) (hpre : ⇑(prod.snd : X ⨯ Y ⟶ Y).left ⁻¹' closure {w} = closure {x′}) : pullbackCoh prod.snd (2 * p) (cycleComponentSheafClass Y w hw) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, with no binder [IsIntegral (Y ⨯ X).left] (derived in four lines by isIntegral_of_isOpenImmersion; red team change 4). Route: prod.snd = (prod.braiding X Y).hom ≫ prod.fst, pullbackCoh_comp, fibre-class-pullback-prod on Y ⨯ X at (prod.braiding X Y).hom.left x′, fibre-class-pullback-iso with preimage_closure_singleton_of_iso. Test: the pr₂ instance on ℙ¹ × ℙ¹ (pr₂^*[∞] = [ℙ¹ × {∞}], hpre by preimage_snd_closure_infty). With fibre-class-pullback-prod this is a second route to fibre-class-pullback-p1p1. 40–80 lines."
+    },
+    {
+      "id": "smooth-relative-dimension",
+      "title": "A smooth morphism g : X′ ⟶ X of smooth integral varieties over ℂ of dimensions d, d′ has d ≤ d′ and SmoothOfRelativeDimension (d′ − d) g.left",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.General.SmoothRelativeDimension",
+      "declarations": [],
+      "depends_on": [],
+      "contributors": [],
+      "note": "Sketch G0; red team finding 11. smoothOfRelativeDimension_sub (g : X′ ⟶ X) [Smooth g.left] {d d′} [SmoothOfRelativeDimension d X.hom] [SmoothOfRelativeDimension d′ X′.hom] : d ≤ d′ ∧ SmoothOfRelativeDimension (d′ − d) g.left. Needed: upstream Smooth.exists_smoothOfRelativeDimension and isStandardSmoothOfRelativeDimension_eq cover only maps to Spec ℂ. Route: g is locally standard smooth of some n; after a basic-open shrink (upstream isStandardSmoothOfRelativeDimension_appLE_basicOpen) the composite is standard smooth of n + d (Mathlib RingHom.IsStandardSmoothOfRelativeDimension.comp), and uniqueness on X′ gives n + d = d′. No track P consumer; first consumer smooth-etale-coordinates (deferred). Test: pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹ (relative dimension 2 − 1). General lemma kept local: docs/gaps.md row at landing. 100–180 lines."
+    },
+    {
+      "id": "etale-coordinates-chart",
+      "title": "The analytic chart of any LocalEtaleCoordinates system on a smooth variety lies in the ω-maximal atlas of X(ℂ)",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Normalization.EtaleChart",
+      "declarations": [],
+      "depends_on": [
+        "affine-chart-analytic",
+        "complex-points-prod"
+      ],
+      "contributors": [],
+      "note": "Sketch G1; red team finding 12. localEtaleChart_mem_maximalAtlas {d} [SmoothOfRelativeDimension d X.hom] {x} (D : LocalEtaleCoordinates X d x) (w) : (D.ambientProjectionChart w).lift_openEmbedding (Point.isOpen_overOpen D.neighborhood).isOpenEmbedding_subtypeVal ∈ IsManifold.maximalAtlas 𝓘(ℂ, Fin d → ℂ) ω (ComplexPoint X). Generalizes the atlas membership of upstream's localChart (which is this chart at the chosen localEtaleCoordinates) to any étale coordinates. Route as affineChart_mem_maximalAtlas: ambientAnalyticCoordinates_apply_eq_evaluate, analyticAt_evaluate_symm_of_mem_maximalAtlas (HodgeLadder/Normalization/ProductChart.lean), analyticAt_ambientProjectionChart_symm_evaluate (upstream). No track P consumer; first consumer smooth-normal-form (deferred). No sign (atlas membership). 120–200 lines."
+    },
+    {
       "id": "smooth-tied-charts",
       "title": "For a smooth morphism g of smooth projective varieties and g⁻¹ closure {x} = closure {x′} on scheme points, g⁻¹ Z(ℂ) ⊆ Z′(ℂ) and a tied chart pair exists at every point of Z′(ℂ) ∖ Z′_sing(ℂ)",
       "status": "open",
@@ -6570,10 +6726,13 @@
       "depends_on": [
         "fibre-class-pullback-charts",
         "holomorphic-adapted-chart",
-        "cycle-class-germ"
+        "cycle-class-germ",
+        "fibre-preimage-support",
+        "smooth-relative-dimension",
+        "etale-coordinates-chart"
       ],
       "contributors": [],
-      "note": "Sketch FC5; red team docs/sketches/fibre-class-pullback.redteam.md, findings 10 to 12. Sub-parts, split when attempted: (a) the differential of Point.map g is surjective for smooth g (holomorphy itself is upstream analyticAt_localChart_symm_map, AnalyticMap.lean); (b) upstream's cycleComponent X′ x′ is the reduced base change Z ×_X X′ and g maps Z′ ∖ Z′_sing into Z ∖ Z_sing (smoothness over ℂ descends along flat local homomorphisms; Stacks, tags unverified); (c) the holomorphic inverse function theorem (Mathlib ContDiffAt.toOpenPartialHomeomorph at n = ω) gives e′ with (e′ ·).2 = (e ·).2 ∘ g; (d) is holomorphic-adapted-chart. Alternative to (a) and (c): smooth g is étale-locally V → 𝔸^r_X (Stacks, tag unverified), giving e′ algebraically as in affine-chart-analytic. hZ follows from hpre by upstream underlying_map. Long pole, 600 lines or more."
+      "note": "Sketch FC5; red team docs/sketches/fibre-class-pullback.redteam.md, findings 10 to 12. Sub-parts, split when attempted: (a) the differential of Point.map g is surjective for smooth g (holomorphy itself is upstream analyticAt_localChart_symm_map, AnalyticMap.lean); (b) upstream's cycleComponent X′ x′ is the reduced base change Z ×_X X′ and g maps Z′ ∖ Z′_sing into Z ∖ Z_sing (smoothness over ℂ descends along flat local homomorphisms; Stacks, tags unverified); (c) the holomorphic inverse function theorem (Mathlib ContDiffAt.toOpenPartialHomeomorph at n = ω) gives e′ with (e′ ·).2 = (e ·).2 ∘ g; (d) is holomorphic-adapted-chart. Alternative to (a) and (c): smooth g is étale-locally V → 𝔸^r_X (Stacks, tag unverified), giving e′ algebraically as in affine-chart-analytic. hZ follows from hpre by upstream underlying_map. Long pole, 600 lines or more. Update 2026-11-28: sketch docs/sketches/smooth-tied-charts.md, red team docs/sketches/smooth-tied-charts.redteam.md (pass with changes). Track G: G0 smooth-relative-dimension and G1 etale-coordinates-chart posted; G2 smooth-etale-coordinates, G3 smooth-normal-form, G4′ smooth-slice-adapted-chart (replaces sub-part (b): no reference to Z_sing) and G5 this rung are posted when an étale or projective-bundle consumer is posted. Kill: stop track G and leave this rung and fibre-class-pullback open, with a note giving the measured size, if G2 passes 700 lines, if G4′ passes 900, or if G1, G3, G4′ and G5 together pass 1500 (Lean lines including docstrings, in the rungs' own modules). Projections and isomorphisms go through track P (fibre-class-pullback-prod, -prod-snd, -iso), which does not use this rung."
     },
     {
       "id": "fibre-class-pullback",
@@ -6587,7 +6746,7 @@
         "smooth-tied-charts"
       ],
       "contributors": [],
-      "note": "Statement (elaborates at 2ead713): pullbackCoh_cycleComponentSheafClass_of_smooth (g : X′ ⟶ X) [Smooth g.left] (x x′) (hx hx′) (hpre : ⇑g.left ⁻¹' closure {x} = closure {x′}) : pullbackCoh g (2 * p) [Z] = [Z′]. FC2 composed with FC5. Literature: compatibility of the cycle map with flat pullback [Fulton1998 §1.7 and ch. 19; numbering unverified]; Thom-class naturality for transversal maps [Iversen1986; MilnorStasheff1974; sections unverified]. hpre is set-level and is right because smooth g makes g⁻¹Z reduced; with Flat in place of Smooth the statement is false (z ↦ z² on ℙ¹, g^*[∞] = 2[∞]). hx′ is redundant for flat g. Non-vacuity test: FC4a re-derived from this theorem at pr₁, with Smooth (prod.fst).left by MorphismProperty.of_isPullback along isPullback_prod and hpre at the scheme level. Sub-rungs: fibre-class-pullback-charts, fibre-class-pullback-p1p1 (the ℙ¹ × ℙ¹ instances, which cup-positive-degree-test uses), holomorphic-adapted-chart, smooth-tied-charts. Sketch docs/sketches/fibre-class-pullback.md; red team docs/sketches/fibre-class-pullback.redteam.md (pass with changes). Earlier history: docs/sketches/cycle-class-multiplicative.md, docs/sketches/supported-class-pullback.redteam.md finding 9. Update 2026-11-28 (red team of supported-pullback-transport-test, finding 7): the exact local identity at pr₁ compiles in scratch, standard axioms, no option: on p1p1FstChart.source, relativeCohomologyMap ℚ (2 * 1) (neighborhoodSupportInclusionPairMap (W := p1p1FstChart.source) (V := ⊤) _ _) of complexSupportInjectiveSectionCohomologyEquiv p1p1 _ ⊤ (2 * 1) (rationalSupportAddEquivSupportedInjectiveHomology p1p1 _ (2 * 1) (supportedPullback prod.fst _ _ _ (2 * 1) [∞])) equals the same of cycleComponentSupportedInjectiveClass p1p1 p1p1FibreFst coheight_p1p1FibreFst, sign +; proof transport_supportedPullback, restrict_pullback_eq_chartNormalProjectionCoclass with infty_transport_eq_lineAdaptedChart_coclass, simp only [ht], p1p1FibreFst_transport_eq_p1p1FstChart_coclass. Full text in docs/sketches/supported-pullback-transport-test.redteam.md. Checked as HodgeLadder.Tests.restrict_transport_supportedPullback_fst_infty (rung supported-pullback-transport-test, optional change O1)."
+      "note": "Statement (elaborates at 2ead713): pullbackCoh_cycleComponentSheafClass_of_smooth (g : X′ ⟶ X) [Smooth g.left] (x x′) (hx hx′) (hpre : ⇑g.left ⁻¹' closure {x} = closure {x′}) : pullbackCoh g (2 * p) [Z] = [Z′]. FC2 composed with FC5. Literature: compatibility of the cycle map with flat pullback [Fulton1998 §1.7 and ch. 19; numbering unverified]; Thom-class naturality for transversal maps [Iversen1986; MilnorStasheff1974; sections unverified]. hpre is set-level and is right because smooth g makes g⁻¹Z reduced; with Flat in place of Smooth the statement is false (z ↦ z² on ℙ¹, g^*[∞] = 2[∞]). hx′ is redundant for flat g. Non-vacuity test: FC4a re-derived from this theorem at pr₁, with Smooth (prod.fst).left by MorphismProperty.of_isPullback along isPullback_prod and hpre at the scheme level. Sub-rungs: fibre-class-pullback-charts, fibre-class-pullback-p1p1 (the ℙ¹ × ℙ¹ instances, which cup-positive-degree-test uses), holomorphic-adapted-chart, smooth-tied-charts. Sketch docs/sketches/fibre-class-pullback.md; red team docs/sketches/fibre-class-pullback.redteam.md (pass with changes). Earlier history: docs/sketches/cycle-class-multiplicative.md, docs/sketches/supported-class-pullback.redteam.md finding 9. Update 2026-11-28 (red team of supported-pullback-transport-test, finding 7): the exact local identity at pr₁ compiles in scratch, standard axioms, no option: on p1p1FstChart.source, relativeCohomologyMap ℚ (2 * 1) (neighborhoodSupportInclusionPairMap (W := p1p1FstChart.source) (V := ⊤) _ _) of complexSupportInjectiveSectionCohomologyEquiv p1p1 _ ⊤ (2 * 1) (rationalSupportAddEquivSupportedInjectiveHomology p1p1 _ (2 * 1) (supportedPullback prod.fst _ _ _ (2 * 1) [∞])) equals the same of cycleComponentSupportedInjectiveClass p1p1 p1p1FibreFst coheight_p1p1FibreFst, sign +; proof transport_supportedPullback, restrict_pullback_eq_chartNormalProjectionCoclass with infty_transport_eq_lineAdaptedChart_coclass, simp only [ht], p1p1FibreFst_transport_eq_p1p1FstChart_coclass. Full text in docs/sketches/supported-pullback-transport-test.redteam.md. Checked as HodgeLadder.Tests.restrict_transport_supportedPullback_fst_infty (rung supported-pullback-transport-test, optional change O1). Update 2026-11-28: projections and isomorphisms are covered by fibre-class-pullback-prod (pr₁), fibre-class-pullback-prod-snd (pr₂) and fibre-class-pullback-iso (track P of docs/sketches/smooth-tied-charts.md); they do not discharge this rung, which stays open for general smooth g. The scheme-level hpre of the non-vacuity test is HodgeLadder.Tests.preimage_fst_closure_infty (rung prod-fibre-point-preimage)."
     },
     {
       "id": "p1p1-point-class-nonzero",
