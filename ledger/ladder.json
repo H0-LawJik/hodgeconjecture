@@ -6914,19 +6914,29 @@
     {
       "id": "prod-fst-tied-charts",
       "title": "At every point of Z′(ℂ) ∖ Z′_sing(ℂ), an adapted chart of X at pr₁ y times upstream's chart of Y at pr₂ y is a tied chart pair for pr₁",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.ProdCharts",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.prodNormalReorder",
+        "HodgeLadder.Fibre.prodNormalReorder_symm_apply_snd",
+        "HodgeLadder.Fibre.prodNormalReorder_symm_apply_fst",
+        "HodgeLadder.Fibre.tiedChartPair_prodFst",
+        "HodgeLadder.Tests.tiedChartPair_prodFst_of_general",
+        "HodgeLadder.Tests.pullbackCoh_prodFst_infty_of_general"
+      ],
       "depends_on": [
         "fibre-preimage-support",
         "prod-fst-smooth-locus",
         "holomorphic-adapted-chart",
         "complex-points-prod",
-        "fibre-class-pullback-charts"
+        "fibre-class-pullback-charts",
+        "local-class-pullback-submersion-p1p1"
       ],
-      "contributors": [],
-      "note": "Sketch ST4; red team finding 8. tiedChartPair_prodFst {d e} [SmoothOfRelativeDimension d X.hom] [SmoothOfRelativeDimension e Y.hom] (x x′) (hx : Order.coheight x = p) (hpre) (y) (hy) (hyU) : TiedChartPair (prod.fst : X ⨯ Y ⟶ X) d (d + e) p Z Z′ y. e′ = prodChart X Y (e.trans L) (localChart Y e (pr₂ y)) reassociated with the normal block ℂ^p second; prodChart_mem_maximalAtlas; the tie by definition; adaptedness by fibre-preimage-support; e at pr₁ y from exists_holomorphicAdaptedChart, which needs prod-fst-smooth-locus. Reorderings only in the tangent block, no sign. Test against the scratch tiedChartPair_prodFst of fibre-class-pullback-p1p1. 100–150 lines."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. tiedChartPair_prodFst with the binders [IsIntegral X.left], [Smooth _.hom] [IsProjective _.hom] on X and Y, [IsIntegral (X ⨯ Y).left] (the posted [IsIntegral Y.left] is unused and dropped, red team change 1), {d e} with [SmoothOfRelativeDimension d X.hom] [SmoothOfRelativeDimension e Y.hom]) (x) (x′) (hx : Order.coheight x = p) (hpre : pr₁⁻¹ closure {x} = closure {x′}) (y) (hy : y ∈ Z′(ℂ)) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen (X ⨯ Y) x′) : TiedChartPair (prod.fst : X ⨯ Y ⟶ X) d (d + e) p Z Z′ y. Proof as routed: d = dim X.left by SmoothOfRelativeDimension.dim_eq; pr₁ y ∈ Z(ℂ) by fibre-preimage-support and ∈ the smooth ambient open of Z by map_fst_mem_smoothSupportAmbientOpen (prod-fst-smooth-locus); φ, L from exists_holomorphicAdaptedChart at pr₁ y; P = prodChart X Y (φ ≫ L) (localChart Y e (pr₂ y)) in the maximal atlas by prodChart_mem_maximalAtlas; e′ = P ≫ M⁻¹ with M = prodNormalReorder L : ℂ^(d−p+e) × ℂ^p ≃L ℂ^(d+e), (s ++ w, t) ↦ L (s, t) ++ w, and e′ ≫ M ≈ P on sources (mem_maximalAtlas_of_eqOnSource); the tie (e′ z).2 = (φ (pr₁ z)).2 for every z by prodNormalReorder_symm_apply_snd, and the tangent block is φ(pr₁ z).1 ++ ψ(pr₂ z) by prodNormalReorder_symm_apply_fst (red team O1); adaptedness of e′ from that of φ through pr₁⁻¹ Z(ℂ) = Z′(ℂ). Sign: none, the tie is an equality of normal coordinates; M reorders only the tangent block. Test (HodgeLadder.Tests.ProdChartsP1p1): tiedChartPair_prodFst_of_general re-derives the hand-built tied pair of fibre-class-pullback-p1p1 at every point of {∞} × ℙ¹ (d = e = 1, p = 1, hpre by preimage_fst_closure_infty, hyU by mem_smoothSupportAmbientOpen_p1p1FibreFst), and pullbackCoh_prodFst_infty_of_general re-derives pr₁^*[∞] = [{∞} × ℙ¹] from it, an equality of nonzero classes (p1p1FibreFst_class_ne_zero). As for ST3, every checked instance has Z_sing = ∅. Sketch ST4; red team finding 8. About 150 lines with the test. Red team pass with changes (docs/sketches/prod-fst-tied-charts.redteam.md)."
     },
     {
       "id": "fibre-class-pullback-prod",

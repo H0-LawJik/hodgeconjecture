@@ -286,3 +286,5 @@ public import HodgeLadder.Tests.BraidingP1p1
 public import HodgeLadder.Weierstrass.LatticeScaled
 public import HodgeLadder.Tests.EllipticCurveCMPoints
 public import HodgeLadder.Tests.EllipticUniformizationMap
+public import HodgeLadder.Fibre.ProdCharts
+public import HodgeLadder.Tests.ProdChartsP1p1
