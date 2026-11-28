@@ -252,3 +252,6 @@ public import HodgeLadder.Hodge.FunctionsSurjectiveZero
 public import HodgeLadder.Tests.FunctionsSurjectiveP1
 public import HodgeLadder.Supported.PullbackTransport
 public import HodgeLadder.Tests.SupportedPullbackTransport
+public import HodgeLadder.General.SingleComplex
+public import HodgeLadder.Hodge.CurveOneFormClass
+public import HodgeLadder.Tests.EllipticOmegaClass
