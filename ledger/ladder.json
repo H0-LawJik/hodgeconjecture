@@ -6661,13 +6661,23 @@
     {
       "id": "cycle-component-lift",
       "title": "A morphism from a reduced scheme with range in closure {t} factors through cycleComponentι T t",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.General.CycleComponentLift",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.exists_lift_cycleComponentι",
+        "HodgeLadder.existsUnique_lift_cycleComponentι",
+        "HodgeLadder.exists_cycleComponent_lift",
+        "HodgeLadder.vanishingIdeal_le_ker_of_range_subset",
+        "HodgeLadder.Tests.not_exists_lift_cycleComponentι_dualNumber",
+        "HodgeLadder.Tests.mem_prime_dualNumber_iff",
+        "HodgeLadder.Tests.subsingleton_primeSpectrum_dualNumber"
+      ],
       "depends_on": [],
-      "contributors": [],
-      "note": "Sketch ST1, restated by red team change 1 (docs/sketches/smooth-tied-charts.redteam.md, finding 4). exists_lift_cycleComponentι {W T : Scheme} [IsReduced W] (f : W ⟶ T) (t : T) (h : Set.range f ⊆ closure {t}) : ∃ l : W ⟶ cycleComponent T t, l ≫ cycleComponentι T t = f; corollary exists_cycleComponent_lift (f '' closure {s} ⊆ closure {t} ⇒ a lift cycleComponent S s ⟶ cycleComponent T t). Route: IsClosedImmersion.lift with Scheme.IdealSheafData.ker_subschemeι; vanishingIdeal (closure {t}) ≤ f.ker because sections vanishing on closure {t} pull back to sections vanishing at every point of the reduced W. General lemma kept local (decision 0011): docs/gaps.md row at landing. 60–100 lines."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. exists_lift_cycleComponentι {W T : Scheme} [IsReduced W] (f : W ⟶ T) (t : T) (h : Set.range f ⊆ closure {t}) : ∃ l : W ⟶ cycleComponent T t, l ≫ cycleComponentι T t = f (sketch ST1 in the form of red team change 1, docs/sketches/smooth-tied-charts.redteam.md, finding 4), by IsClosedImmersion.lift with Scheme.IdealSheafData.ker_subschemeι; corollary exists_cycleComponent_lift {S T} (f : S ⟶ T) (s t) (h : ⇑f '' closure {s} ⊆ closure {t}) : ∃ l, l ≫ cycleComponentι T t = cycleComponentι S s ≫ f, through range_cycleComponentι. The kernel step vanishingIdeal_le_ker_of_range_subset (W reduced, Set.range f ⊆ Z closed ⇒ vanishingIdeal Z ≤ f.ker) uses eq_zero_of_basicOpen_eq_bot and IsAffineOpen.fromSpec_preimage_basicOpen, with no quasi-compactness of f. Uniqueness existsUnique_lift_cycleComponentι by cancel_mono (red team option O2). Test HodgeLadder.Tests.not_exists_lift_cycleComponentι_dualNumber (module HodgeLadder.Tests.CycleComponentLiftNonreduced, red team finding 3 and option O1): on Spec ℂ[ε] the identity has range in closure {t} and admits no lift, so [IsReduced W] is needed and upstream's cycleComponent carries the reduced structure. Red team pass with changes (docs/sketches/cycle-component-lift.redteam.md), changes 1 to 3 applied. General lemmas kept local (decision 0011), docs/gaps.md row; the equality form for the closure of the range is HodgeLadder.Tests.ker_eq_vanishingIdeal_of_isReduced (HodgeLadder.Tests.P1p1Fibres)."
     },
     {
       "id": "smooth-locus-retract",
@@ -6718,7 +6728,7 @@
         "complex-points-prod"
       ],
       "contributors": [],
-      "note": "Sketch ST3; red team findings 6, 7. map_fst_mem_smoothSupportAmbientOpen (x) (x′) (hpre) (y) (hy : y ∈ Z′(ℂ)) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen (X ⨯ Y) x′) : Point.map prod.fst y ∈ cycleComponentSmoothSupportAmbientOpen X x. Route: q : Z′ ⟶ Z lifting pr₁, σ : Z ⟶ Z′ lifting (ι_x, constant pr₂ y), σ ≫ q = 𝟙 (ι_x mono), the lift of the complex point pr₁ y pins σ (a) = w; then smooth-locus-retract. No identification Z′ ≅ Z ×_ℂ Y is used. Known weakness (docs/gaps.md): the first instance Z = {∞} has Z_sing = ∅, so the test does not reach the retract argument; no singular integral Z is checked at the pin. Inclusion; the equality it steps toward is fibre-class-pullback-prod. 120–180 lines."
+      "note": "Sketch ST3; red team findings 6, 7. map_fst_mem_smoothSupportAmbientOpen (x) (x′) (hpre) (y) (hy : y ∈ Z′(ℂ)) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen (X ⨯ Y) x′) : Point.map prod.fst y ∈ cycleComponentSmoothSupportAmbientOpen X x. Route: q : Z′ ⟶ Z lifting pr₁, σ : Z ⟶ Z′ lifting (ι_x, constant pr₂ y), σ ≫ q = 𝟙 (ι_x mono), the lift of the complex point pr₁ y pins σ (a) = w; then smooth-locus-retract. No identification Z′ ≅ Z ×_ℂ Y is used. Known weakness (docs/gaps.md): the first instance Z = {∞} has Z_sing = ∅, so the test does not reach the retract argument; no singular integral Z is checked at the pin. Inclusion; the equality it steps toward is fibre-class-pullback-prod. 120–180 lines. The complex point lift needs `haveI : IsReduced (Over.mk (𝟙 (Spec ↧ℂ))).left := inferInstanceAs (IsReduced (Spec (CommRingCat.of ℂ)))`; Set.range a.left ⊆ closure {x} follows from a.underlying ∈ closure {x} by `@Subsingleton.elim (PrimeSpectrum ℂ)` (red team of `cycle-component-lift`, finding 2)."
     },
     {
       "id": "prod-fst-tied-charts",

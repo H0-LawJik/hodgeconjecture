@@ -272,3 +272,5 @@ public import HodgeLadder.General.SmoothLocusRetract
 public import HodgeLadder.Tests.SmoothLocusRetract
 public import HodgeLadder.General.SmoothRelativeDimension
 public import HodgeLadder.Tests.SmoothRelativeDimensionP1p1
+public import HodgeLadder.General.CycleComponentLift
+public import HodgeLadder.Tests.CycleComponentLiftNonreduced
