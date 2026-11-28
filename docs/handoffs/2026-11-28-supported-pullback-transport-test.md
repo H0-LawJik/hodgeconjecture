@@ -1,0 +1,8 @@
+# Handoff 2026-11-28: `supported-pullback-transport-test`
+
+- Checked: `HodgeLadder/Tests/SupportedPullbackTransportP1P1.lean`, imported from `HodgeLadder.lean`; declarations `HodgeLadder.Tests.supportedPullback_fst_infty_ne_zero` and `HodgeLadder.Tests.restrict_transport_supportedPullback_fst_infty`, standard axioms only. Issue #308; statement as posted in `docs/sketches/supported-pullback-transport.md`.
+- Result: along pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹ the supported pullback of upstream's `cycleComponentSupportedInjectiveClass projectiveLine infty` to H²_{{∞} × ℙ¹}(ℙ¹ × ℙ¹; ℚ) is nonzero. Positive degree and proper support for the R6 transport.
+- Proof: `transport_supportedPullback` at ⊤, restriction to `p1p1FstChart.source` by `restrict_pullback_eq_chartNormalProjectionCoclass` with `infty_transport_eq_lineAdaptedChart_coclass`, then `p1p1Fst_chartNormalProjectionCoclass_pullback_source_ne_zero`. `simp only [h, map_zero]` in place of `rw` (which hits `maxRecDepth`); no option. Kernel type checking about 21 s for the test, about 35 s for the file with the identity below.
+- New leaf module; R6's degree-0 test file is unchanged.
+- Red team: `docs/sketches/supported-pullback-transport-test.redteam.md`, pass with changes. Finding 7: the exact identity res(transport(pr₁^*[∞])) = res(transport([{∞} × ℙ¹])) on `p1p1FstChart.source` compiles from the same lemmas, sign +. Changes A to D applied; optional change O1 landed as `restrict_transport_supportedPullback_fst_infty`.
+- Next: `fibre-class-pullback` at pr₁ (second chart pair at (∞, [0 : 1]), gluing, upstream uniqueness, `forgetSupport_supportedPullback`); `supported-pullback-functorial`.
