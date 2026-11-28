@@ -6489,10 +6489,16 @@
     {
       "id": "fibre-class-pullback-charts",
       "title": "Chart form of cycle-class pullback: if near every point of Z′_reg a morphism g has holomorphic charts of X adapted to Z and of X′ adapted to Z′ with the normal coordinates tied, (e (g z)).2 = (e′ z).2, then pullbackCoh g [Z] = [Z′], exact",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.Charts",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.transport_supportedClass_eq_chartNormalProjectionCoclass_source_of_dim",
+        "HodgeLadder.Fibre.eq_supportedInjectiveClass_of_charts",
+        "HodgeLadder.Fibre.TiedChartPair",
+        "HodgeLadder.Fibre.supportedPullback_cycleClass_of_charts",
+        "HodgeLadder.Fibre.pullbackCoh_cycleComponentSheafClass_of_charts"
+      ],
       "depends_on": [
         "cycle-class-germ",
         "cycle-class-germ-no-reg",
@@ -6500,8 +6506,10 @@
         "local-class-pullback-submersion",
         "supported-class-pullback"
       ],
-      "contributors": [],
-      "note": "Sketch docs/sketches/fibre-class-pullback.md (FC1, FC2); red team docs/sketches/fibre-class-pullback.redteam.md (pass with changes). Statements: eq_supportedInjectiveClass_of_charts (FC1: a supported class whose restriction to the source of a holomorphic adapted chart is chartNormalProjectionCoclass near every point of Z ∩ U is the supported cycle class), TiedChartPair (Prop over existing objects, decision 0003), supportedPullback_cycleClass_of_charts and pullbackCoh_cycleComponentSheafClass_of_charts (FC2, hypotheses hZ and hcharts), and the dim wrapper transport_supportedClass_eq_chartNormalProjectionCoclass_source_of_dim restated here (no import of a Tests module). Composed in scratch with the standard axioms at 2ead713. Exact, sign +: the tie makes the coclass pullback an equality of pair maps (pullbackPairMap_comp_chartNormalProjectionPair). Conventions row Tied chart pair. Drift list: supportRelativeCohomologyGerm_restrict, supportRelativeCohomologyGerm_eq_zero_of_not_mem, cycleComponentSheafClass_eq_forgetSupport, SmoothOfRelativeDimension.dim_eq, openParacompactSpace."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28, statements as posted; the module imports no Tests module and edits no frozen hub. Sketch docs/sketches/fibre-class-pullback.md (FC1, FC2); red team docs/sketches/fibre-class-pullback.redteam.md (pass with changes); checked-file red team docs/sketches/fibre-class-pullback-charts.redteam.md (pass with changes). Statements: eq_supportedInjectiveClass_of_charts (FC1: a supported class whose restriction to the source of a holomorphic adapted chart is chartNormalProjectionCoclass near every point of Z ∩ U is the supported cycle class), TiedChartPair (Prop over existing objects, decision 0003), supportedPullback_cycleClass_of_charts and pullbackCoh_cycleComponentSheafClass_of_charts (FC2, hypotheses hZ and hcharts), and the dim wrapper transport_supportedClass_eq_chartNormalProjectionCoclass_source_of_dim restated here (no import of a Tests module). Standard axioms on all five names (tools/check.py) at 2ead713; kernel type checking about 38 s of the module's 46 s. Exact, sign +: the tie makes the coclass pullback an equality of pair maps (pullbackPairMap_comp_chartNormalProjectionPair). Conventions row Tied chart pair. Drift list: supportRelativeCohomologyGerm_restrict, supportRelativeCohomologyGerm_eq_zero_of_not_mem, cycleComponentSheafClass_eq_forgetSupport, SmoothOfRelativeDimension.dim_eq, openParacompactSpace."
     },
     {
       "id": "fibre-class-pullback-p1p1",
@@ -6521,7 +6529,7 @@
         "cup-product"
       ],
       "contributors": [],
-      "note": "Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md. pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty by pullbackCoh_cycleComponentSheafClass_of_charts at d = 1, d′ = 2, with chart families fstChartAt j = p1p1StdChart 0 j then fstSplit and sndChartAt i = p1p1StdChart i 0 then sndSplit ((v₀, v₁) ↦ ((v₀), (v₁))), e = lineAdaptedChart on ℙ¹, cover by exists_mem_projectiveChart_source; tiedChartPair_prodFst, tiedChartPair_prodSnd. Non-vacuity: p1p1FibreFst_class_ne_zero and p1p1FibreSnd_class_ne_zero from p1p1Fibres_cup_ne_zero with add_cup, cup_add, so a sign −1 would force a class to vanish over ℚ. Pulls back the class of infty, pr₁ before pr₂ (row Point ∞ of ℙ¹ and the fibres of ℙ¹ × ℙ¹). Codimension equal on ambient dimensions 1 and 2: checks against an ambient-dimension-dependent sign. Composed in scratch with the standard axioms at 2ead713."
+      "note": "Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md. pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty by pullbackCoh_cycleComponentSheafClass_of_charts at d = 1, d′ = 2, with chart families fstChartAt j = p1p1StdChart 0 j then fstSplit and sndChartAt i = p1p1StdChart i 0 then sndSplit ((v₀, v₁) ↦ ((v₀), (v₁))), e = lineAdaptedChart on ℙ¹, cover by exists_mem_projectiveChart_source; tiedChartPair_prodFst, tiedChartPair_prodSnd. Non-vacuity: p1p1FibreFst_class_ne_zero and p1p1FibreSnd_class_ne_zero from p1p1Fibres_cup_ne_zero with add_cup, cup_add, so a sign −1 would force a class to vanish over ℚ. Pulls back the class of infty, pr₁ before pr₂ (row Point ∞ of ℙ¹ and the fibres of ℙ¹ × ℙ¹). Codimension equal on ambient dimensions 1 and 2: checks against an ambient-dimension-dependent sign. Composed in scratch with the standard axioms at 2ead713. Call the `_of_dim` wrapper by its qualified name if both `HodgeLadder.Tests` and `HodgeLadder.Fibre` are opened; the supported form is already nonzero at pr₁ by `supportedPullback_fst_infty_ne_zero` (#318)."
     },
     {
       "id": "holomorphic-adapted-chart",
