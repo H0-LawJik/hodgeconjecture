@@ -1,0 +1,10 @@
+# Handoff 2026-11-28: `prod-fibre-point-preimage`
+
+- Checked: `HodgeLadder/Fibre/PointPreimage.lean` (layer 1, imports `HodgeLadder.General.ComplexPointProd` and Mathlib `PullbackCarrier`) and the test `HodgeLadder/Tests/P1p1FibrePreimage.lean`, both imported from `HodgeLadder.lean`; 12 declarations in the ledger, standard axioms only.
+- `preimage_fst_closure_underlying` has the red team's statement verbatim (change 2 of `docs/sketches/smooth-tied-charts.redteam.md`). `preimage_snd_closure_underlying` is the mirror; its set literal carries one pair of outer parentheses, since `{(prod.lift (𝟙 X) …).left …}` fails to parse at the pin.
+- Route: `isPullback_prodLift_fst` / `_snd` paste `isPullback_prod` with the identity square (`IsPullback.of_right`, `IsPullback.id_horiz`; `a ≫ X.hom = 𝟙` is `Over.w a`). The general `preimage_closure_eq_closure_of_isPullback` then follows from Mathlib `Scheme.exists_preimage_of_isPullback` and `genericPoint_specializes`. `Scheme.Pullback.range_fst` was not needed.
+- Instances, no hypothesis: `preimage_fst_closure_infty`, `preimage_snd_closure_infty` on ℙ¹ × ℙ¹; `ha` from `closure_infty`. Each needed only a rewrite by `inftyPoint_underlying` and `exact`; the sections and `genericPoint = ⊤` agree by definition.
+- No sign or normalization enters. Positive-dimensional Z is not covered.
+- Size: 155 lines in the main module, 65 in the test. Each file elaborates in under 40 s wall with imports.
+- Red team: `docs/sketches/prod-fibre-point-preimage.redteam.md`, pass with changes; R1 to R5 and O1 applied. `ha` and `hb` are redundant (every complex point is closed, `isClosed_singleton_underlying` by Mathlib `isClosedImmersion_of_comp_eq_id`); `preimage_fst_closure_point`, `preimage_snd_closure_point` drop them; the swap test `p1p1FibreSnd_not_mem_preimage_fst_closure_infty` guards the ℙ¹ × ℙ¹ pairing; the earlier claim in `docs/sketches/smooth-tied-charts.redteam.md` is corrected.
+- Gaps row added (algebraic geometry, layer 1). Next: `fibre-class-pullback-prod` and `-prod-snd` tests can drop their `hpre` hypotheses.

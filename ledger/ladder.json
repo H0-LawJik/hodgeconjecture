@@ -6702,17 +6702,32 @@
     {
       "id": "prod-fibre-point-preimage",
       "title": "The fibre of pr₁ : X ⨯ Y ⟶ X over a closed complex point a is closure of the image of the generic point of Y under b ↦ (a, b), on scheme points; the same for pr₂; instances on ℙ¹ × ℙ¹",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.PointPreimage",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.preimage_fst_closure_underlying",
+        "HodgeLadder.Fibre.preimage_snd_closure_underlying",
+        "HodgeLadder.Fibre.preimage_closure_eq_closure_of_isPullback",
+        "HodgeLadder.Fibre.isPullback_prodLift_fst",
+        "HodgeLadder.Fibre.isPullback_prodLift_snd",
+        "HodgeLadder.Tests.isClosed_inftyPoint_underlying",
+        "HodgeLadder.Tests.preimage_fst_closure_infty",
+        "HodgeLadder.Tests.preimage_snd_closure_infty",
+        "HodgeLadder.Fibre.isClosed_singleton_underlying",
+        "HodgeLadder.Fibre.preimage_fst_closure_point",
+        "HodgeLadder.Fibre.preimage_snd_closure_point",
+        "HodgeLadder.Tests.p1p1FibreSnd_not_mem_preimage_fst_closure_infty"
+      ],
       "depends_on": [
         "complex-points-prod",
         "p1p1-fibres-transversal",
         "projective-line-point"
       ],
-      "contributors": [],
-      "note": "Red team change 2 (docs/sketches/smooth-tied-charts.redteam.md, finding 2): supplies the scheme-level hpre that the ℙ¹ × ℙ¹ tests of fibre-class-pullback-prod, -iso and -prod-snd need and that no rung had. preimage_fst_closure_underlying {X Y} [IsIntegral Y.left] (a : ComplexPoint X) (ha : IsClosed ({a.underlying} : Set X.left)) : ⇑(prod.fst : X ⨯ Y ⟶ X).left ⁻¹' closure {a.underlying} = closure {(prod.lift ((Over.homMk Y.hom : Y ⟶ Over.mk (𝟙 (Spec ↧ℂ))) ≫ a) (𝟙 Y)).left (genericPoint Y.left)}, and preimage_snd_closure_underlying. Instances in HodgeLadder.Tests.P1p1FibrePreimage: preimage_fst_closure_infty (⇑(prod.fst : p1p1 ⟶ projectiveLine).left ⁻¹' closure {infty} = closure {p1p1FibreFst}; four lines from the general lemma in scratch: rw [inftyPoint_underlying] at h; rw [h]; congr 2) and preimage_snd_closure_infty. Route: the fibre square over a is a pullback (isPullback_prod pasted with a; Mathlib Scheme.Pullback.range_fst), so pr₁⁻¹{a} is the range of the section, which lies in the closure of the image of the generic point. Positive-dimensional Z (irreducibility of Z × Y) is not covered. 60–120 lines."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. preimage_fst_closure_underlying {X Y : Over (Spec ↧ℂ)} [IsIntegral Y.left] (a : ComplexPoint X) (ha : IsClosed ({a.underlying} : Set X.left)) : ⇑(prod.fst : X ⨯ Y ⟶ X).left ⁻¹' closure {a.underlying} = closure {(prod.lift ((Over.homMk Y.hom : Y ⟶ Over.mk (𝟙 (Spec ↧ℂ))) ≫ a) (𝟙 Y)).left (genericPoint Y.left)}, as posted by the red team (docs/sketches/smooth-tied-charts.redteam.md, change 2); mirror preimage_snd_closure_underlying [IsIntegral X.left] (b : ComplexPoint Y) (hb) : ⇑(prod.snd : X ⨯ Y ⟶ Y).left ⁻¹' closure {b.underlying} = closure {((prod.lift (𝟙 X) ((Over.homMk X.hom : X ⟶ Over.mk (𝟙 (Spec ↧ℂ))) ≫ b)).left (genericPoint X.left))} (the element is parenthesized: without the outer parentheses the set literal fails to parse at the pin). Route: isPullback_prodLift_fst (the section s, Y.hom, pr₁ and a form a pullback of schemes: IsPullback.of_right with isPullback_prod flipped and IsPullback.id_horiz, since s ≫ pr₂ = 𝟙 and a ≫ X.hom = 𝟙 by Over.w); then the general preimage_closure_eq_closure_of_isPullback (B irreducible, a constant at a closed point x: q⁻¹ closure {x} = closure {s (genericPoint B)}) by Mathlib Scheme.exists_preimage_of_isPullback and genericPoint_specializes; Scheme.Pullback.range_fst is not needed. No sign or normalization enters. Instances in HodgeLadder.Tests.P1p1FibrePreimage, with no hypothesis: preimage_fst_closure_infty : ⇑(prod.fst : p1p1 ⟶ projectiveLine).left ⁻¹' closure {infty} = closure {p1p1FibreFst} and preimage_snd_closure_infty (closure {p1p1FibreSnd}); ha by isClosed_inftyPoint_underlying from closure_infty; the sections are fibreSectionFst, fibreSectionSnd and genericPoint = ⊤ by definition. These supply hpre for the ℙ¹ × ℙ¹ tests of fibre-class-pullback-prod, -iso (through the braiding) and -prod-snd. Positive-dimensional Z (irreducibility of Z × Y) is not covered. General lemmas kept local: docs/gaps.md row (layer 1). Red team 2026-11-28 (docs/sketches/prod-fibre-point-preimage.redteam.md): pass with changes; ha and hb are redundant, every complex point being closed (isClosed_singleton_underlying, by Mathlib isClosedImmersion_of_comp_eq_id), and preimage_fst_closure_point, preimage_snd_closure_point state the fibres with no closedness hypothesis; instances checked against a swap (p1p1FibreSnd_not_mem_preimage_fst_closure_infty, option O1)."
     },
     {
       "id": "prod-fst-smooth-locus",
