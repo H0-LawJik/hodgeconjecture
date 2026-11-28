@@ -7031,18 +7031,23 @@
     {
       "id": "fibre-class-pullback-prod-snd",
       "title": "pr₂^*[W] = [pr₂⁻¹ W] in H^{2p}(X ⨯ Y; ℚ), from fibre-class-pullback-prod and -iso through the braiding; exact, sign +",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.ProdSnd",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.pullbackCoh_cycleComponentSheafClass_prodSnd",
+        "HodgeLadder.Tests.pullbackCoh_prodSnd_infty_of_prodSnd"
+      ],
       "depends_on": [
         "fibre-class-pullback-prod",
         "fibre-class-pullback-iso",
         "pullback-functorial",
         "prod-fibre-point-preimage"
       ],
-      "contributors": [],
-      "note": "Sketch ST7; red team findings 9, 16. pullbackCoh_cycleComponentSheafClass_prodSnd (w : Y.left) (x′ : (X ⨯ Y).left) (hw hx′) (hpre : ⇑(prod.snd : X ⨯ Y ⟶ Y).left ⁻¹' closure {w} = closure {x′}) : pullbackCoh prod.snd (2 * p) (cycleComponentSheafClass Y w hw) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, with no binder [IsIntegral (Y ⨯ X).left] (derived in four lines by isIntegral_of_isOpenImmersion; red team change 4). Route: prod.snd = (prod.braiding X Y).hom ≫ prod.fst, pullbackCoh_comp, fibre-class-pullback-prod on Y ⨯ X at (prod.braiding X Y).hom.left x′, fibre-class-pullback-iso with preimage_closure_singleton_of_iso. Test: the pr₂ instance on ℙ¹ × ℙ¹ (pr₂^*[∞] = [ℙ¹ × {∞}], hpre by preimage_snd_closure_infty). With fibre-class-pullback-prod this is a second route to fibre-class-pullback-p1p1. 40–80 lines. Coheight input (red team of fibre-class-pullback-iso, finding 8): ST5 is applied at t = (prod.braiding X Y).hom.left x′ and needs Order.coheight t = p; it follows from Mathlib Order.coheight_orderIso with the order isomorphism (Scheme.homeoOfIso _).symm (Scheme.le_iff_specializes, IsInducing.specializes_iff), `HodgeLadder.Fibre.coheight_inv_left`. With ST5 as a hypothesis the composition closes in scratch in about 20 lines."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. pullbackCoh_cycleComponentSheafClass_prodSnd (w : Y.left) (x′ : (X ⨯ Y).left) (hw : Order.coheight w = p) (hx′ : Order.coheight x′ = p) (hpre : ⇑(prod.snd : X ⨯ Y ⟶ Y).left ⁻¹' closure {w} = closure {x′}) : pullbackCoh prod.snd (2 * p) (cycleComponentSheafClass Y w hw) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, for X, Y with [IsIntegral _.left] [Smooth _.hom] [IsProjective _.hom] and [IsIntegral (X ⨯ Y).left], the posted statement unchanged, with no binder [IsIntegral (Y ⨯ X).left] (derived by isIntegral_of_isOpenImmersion along (prod.braiding Y X).hom.left; red team change 4). Proof as routed (about 20 lines): σ = prod.braiding X Y, prod.snd = σ.hom ≫ prod.fst by simp, t = σ.hom.left x′ with Order.coheight t = p from coheight_inv_left σ.symm, σ.hom.left ⁻¹' closure {t} = closure {x′} from preimage_closure_singleton_of_iso, pr₁⁻¹ closure {w} = closure {t} on Y ⨯ X by Set.preimage_injective along the surjective σ.hom.left, then Pullback.pullbackCoh_comp, pullbackCoh_cycleComponentSheafClass_prodFst (fibre-class-pullback-prod) on Y ⨯ X at t and pullbackCoh_cycleComponentSheafClass_of_iso (fibre-class-pullback-iso) for σ. Sign +, no scalar: a composite of two exact identities and exact functoriality. Test (HodgeLadder.Tests.FibrePullbackProdSndP1p1): pullbackCoh_prodSnd_infty_of_prodSnd, pr₂^*[∞] = [ℙ¹ × {∞}] on ℙ¹ × ℙ¹ with hpre by preimage_snd_closure_infty and no other hypothesis, the statement of the chart-form pullbackCoh_prodSnd_infty; the right side is nonzero (p1p1FibreSnd_class_ne_zero), so a −1 is caught. With fibre-class-pullback-prod this is a second route to fibre-class-pullback-p1p1. Sketch ST7 (track P of docs/sketches/smooth-tied-charts.md); red team findings 9, 16; coheight input from docs/sketches/fibre-class-pullback-iso.redteam.md, finding 8."
     },
     {
       "id": "smooth-relative-dimension",
