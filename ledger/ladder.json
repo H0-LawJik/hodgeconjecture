@@ -1225,17 +1225,33 @@
     {
       "id": "weierstrass-order-sum",
       "title": "∃ F : Finset ℂ of pairwise incongruent c-points off Λ covering every c-class with Σ_{u ∈ F} divisor (℘ − c) u = 2 (ω₁ = 1, Im ω₂ > 0)",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Weierstrass.OrderSum",
+      "declarations": [
+        "HodgeLadder.weierstrassP_sub_order_sum",
+        "HodgeLadder.weierstrassP_sub_order_sum_card",
+        "HodgeLadder.meromorphicOrderAt_weierstrassP_sub_of_mem",
+        "HodgeLadder.meromorphicOrderAt_weierstrassP_sub_ne_top",
+        "HodgeLadder.countable_weierstrassP_eq",
+        "HodgeLadder.divisor_weierstrassP_sub_of_mem",
+        "HodgeLadder.divisor_weierstrassP_sub_ne_zero_iff",
+        "HodgeLadder.divisor_weierstrassP_sub_pos",
+        "HodgeLadder.logDeriv_weierstrassP_sub_add_coe",
+        "HodgeLadder.gaussianPair_order_sum_zero",
+        "HodgeLadder.add_card_erase_le_of_sum_eq_two",
+        "HodgeLadder.weierstrassP_sub_order_sum_quarter",
+        "HodgeLadder.gaussianPair_order_sum_quarter"
+      ],
       "depends_on": [
         "rect-argument-principle",
         "rect-periodic",
         "lattice-fundamental-rectangle"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/weierstrass-two-to-one.md (sub-rung 7); the stated counting sub-rung the inherited kill criterion asks for. Failed so far: nothing (new). Size: medium. Using rect-periodic: its left side is rectIntegral by rfl at default transparency only, so apply it as a term (exact/refine), and rw or simp with it will not fire on rectIntegral; periodicity of logDeriv (℘ − c) under 1 and ω₂ at every point follows from PeriodPair.weierstrassP_add_coe and deriv_comp_add_const; the corners (a + 1 + ω₂.im * I).re = a.re + 1 and .im = a.im + ω₂.im are by simp (docs/sketches/rect-periodic.redteam.md, finding 4). Using lattice-fundamental-rectangle with S = Λ ∪ {z ∉ Λ | ℘ z = c} (Λ-invariant by weierstrassP_add_coe): the points of S in the open rectangle are a complete, irredundant set of representatives of S mod Λ by existsUnique_shift_mem_Ico, mem_Ioo_of_boundary_avoids (l = −shift) and eq_of_sub_mem_lattice; the corner in hand has exactly one lattice point in the open rectangle by existsUnique_shift_mem_Ico at z = 0 and mem_Ioo_of_boundary_avoids (lattice_point_mem_Ioo chooses its own corner and does not apply); countability of the c-points follows the pattern of MeromorphicOn.countable_compl_analyticAt_inter (countable_of_isDiscrete, isDiscrete_of_codiscreteWithin); the boundary set equals rectIntegral's at w = a + 1 + L.ω₂.im * I by simp, not rfl (docs/sketches/lattice-fundamental-rectangle.redteam.md, finding 3). Consumer note from rect-argument-principle (red team O3): get hf for ℘ − c by fun_prop (PeriodPair.meromorphic_weierstrassP is tagged fun_prop); hord from Meromorphic.exists_meromorphicOrderAt_ne_top_iff_forall (Mathlib.Analysis.Meromorphic.RCLike) at u = 0, where meromorphicOrderAt_add_eq_left_of_lt and PeriodPair.order_weierstrassP give order −2 (or use rectIntegral_logDeriv_of_meromorphic, which needs neither hord nor the corner order); hre, him from 0 < 1 and 0 < ω₂.im at the corners a, a + 1 + ω₂.im * I; finite support for the ℤ-valued Finset sum from MeromorphicOn.divisor_support_finite_of_subset on a closed ball."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/weierstrass-two-to-one.md (sub-rung 7). weierstrassP_sub_order_sum (L) (h₁ : L.ω₁ = 1) (h₂ : 0 < L.ω₂.im) (c) : ∃ F : Finset ℂ, (∀ u ∈ F, u ∉ L.lattice ∧ L.weierstrassP u = c) ∧ (∀ u ∈ F, ∀ v ∈ F, u - v ∈ L.lattice → u = v) ∧ (∀ z ∉ L.lattice, L.weierstrassP z = c → ∃ u ∈ F, z - u ∈ L.lattice) ∧ ∑ u ∈ F, divisor (fun p ↦ L.weierstrassP p - c) univ u = 2, the sketch's statement unchanged. Proof: S = Λ ∪ {z ∉ Λ | ℘ z = c} (countable: the zeros of ℘ − c are discrete by MeromorphicOn.eventually_codiscreteWithin_apply_ne_zero, order finite everywhere from order −2 at 0; Λ-invariant by weierstrassP_add_coe); corner a by exists_fundamental_rect; rectIntegral_logDeriv_of_meromorphic at a, w = a + 1 + L.ω₂.im * I (boundary analytic and nonzero from the boundary clause at l = 0); rectIntegral_eq_zero_of_periodic applied as a term with periods 1 and ω₂ (logDeriv_weierstrassP_sub_add_coe, by deriv_comp_add_const); finite support in the open rectangle from divisor_support_finite_of_subset on a closed ball (rect_subset_ball); the unique lattice point l₀ of the open rectangle (existsUnique_lattice_mem_Ioo) has divisor −2 (order_weierstrassP), the remaining support is the c-points there (divisor_weierstrassP_sub_ne_zero_iff), which form F; classes by mem_Ioo_representatives. Signs: zeros positive, poles negative (row \"Divisor and logarithmic derivative\"); the total 2 is forced against −2 at Λ, and the rectangle orientation drops out since the integral is 0. Corollary weierstrassP_sub_order_sum_card: 1 ≤ F.card ≤ 2 (each term ≥ 1, divisor_weierstrassP_sub_pos). Test gaussianPair_order_sum_zero: at (1, i) and c = 0, one or two classes of zeros of ℘ off ℤ[i] with total order 2; the value 2 for every c is the content. Mathlib and ladder Rect/Period modules only. Test weierstrassP_sub_order_sum_quarter: at c = ℘(1/4), F.card = 2 and every divisor is 1 (1/4 and −1/4 are distinct classes). Red team: pass with changes (docs/sketches/weierstrass-order-sum.redteam.md)."
     },
     {
       "id": "weierstrass-two-to-one",
@@ -1250,7 +1266,7 @@
         "weierstrass-surjective"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C2. Largest analytic gap of the elliptic route (docs/sketches/cup-odd-degree-test.md §5). Kill criterion (inherited from cup-odd-degree-test): released twice without a stated counting sub-rung marks the elliptic route dead, with T1 left at weil-surface-reduction. Failed so far: nothing (new). Size: large. Update 2026-11-28: thinker sketch docs/sketches/weierstrass-two-to-one.md, argument principle on a period rectangle; sub-rungs weierstrass-surjective, rect-winding, rect-argument-principle, rect-periodic, lattice-fundamental-rectangle, period-pair-normalize, weierstrass-order-sum; this rung adds two_le_divisor_of_two_mul_mem and the test ℘(ω₁/2) ≠ ℘(ω₂/2)."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C2. Largest analytic gap of the elliptic route (docs/sketches/cup-odd-degree-test.md §5). Kill criterion (inherited from cup-odd-degree-test): released twice without a stated counting sub-rung marks the elliptic route dead, with T1 left at weil-surface-reduction. Failed so far: nothing (new). Size: large. Update 2026-11-28: thinker sketch docs/sketches/weierstrass-two-to-one.md, argument principle on a period rectangle; sub-rungs weierstrass-surjective, rect-winding, rect-argument-principle, rect-periodic, lattice-fundamental-rectangle, period-pair-normalize, weierstrass-order-sum; this rung adds two_le_divisor_of_two_mul_mem and the test ℘(ω₁/2) ≠ ℘(ω₂/2). Consumer note from weierstrass-order-sum (red team, finding 5 and Appendix): the forward direction for ω₁ = 1, Im ω₂ > 0 takes F for c = ℘ w and representatives of w, −w and z; if 2w ∈ Λ the divisor at the representative of w is at least 2 and F has one element, otherwise the two representatives of ±w are distinct and F has no third; the general pair by Period.exists_normalized. Needs three lemmas, all elaborated in scratch: divisor_add_coe (Λ-periodicity of the divisor of ℘ − c, by meromorphicOrderAt_fun_comp_add_const_eq_meromorphicOrderAt), derivWeierstrassP_eq_zero_of_two_mul_mem (derivWeierstrassP_add_coe at −w, derivWeierstrassP_neg), two_le_divisor_of_two_mul_mem (natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero, iteratedDeriv_one, deriv_sub_const, PeriodPair.deriv_weierstrassP); the test ℘(ω₁/2) ≠ ℘(ω₂/2) by mul_ω₁_add_mul_ω₂_mem_lattice at (1/2, ∓1/2). About 150 lines; module HodgeLadder.Weierstrass.TwoToOne."
     },
     {
       "id": "elliptic-curve-uniformization",
