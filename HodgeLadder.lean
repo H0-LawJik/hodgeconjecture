@@ -267,3 +267,4 @@ public import HodgeLadder.Fibre.Preimage
 public import HodgeLadder.Normalization.AdaptedChart
 public import HodgeLadder.Tests.AdaptedChartP1p1
 public import HodgeLadder.Tests.P1p1FibrePullback
+public import HodgeLadder.Tests.CupPositiveDegreeP1p1

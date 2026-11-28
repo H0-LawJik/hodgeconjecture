@@ -5316,10 +5316,12 @@
     {
       "id": "cup-positive-degree-test",
       "title": "On ℙ¹ × ℙ¹, pr₁*[pt] ∪ pr₂*[pt] ≠ 0",
-      "status": "open",
+      "status": "checked",
       "kind": "test",
       "module": "HodgeLadder.Tests.CupPositiveDegreeP1p1",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Tests.p1p1Pullbacks_cup_ne_zero"
+      ],
       "depends_on": [
         "cup-pullback",
         "cycle-class-multiplicative",
@@ -5327,8 +5329,10 @@
         "fibre-class-pullback-p1p1",
         "p1p1-point-class-nonzero"
       ],
-      "contributors": [],
-      "note": "Closes the vacuity gap of cup-product: its checked laws also hold for the square-zero product (red team on front cup). The square-zero gap is closed in degrees (1, 1) by cup-odd-degree-gm2 (affine 𝔾ₘ²). This rung keeps its own content: even degrees, a projective variety, and the cycle-class input. Ordered after cup-positive-degree-test-p2 (decision 0010). Route: cycle-class-multiplicative-p1p1, the instances pr₁*[∞] = [{∞} × ℙ¹] and pr₂*[∞] = [ℙ¹ × {∞}] of fibre-class-pullback-p1p1 (both needed; after them the proof is a rewrite into p1p1Fibres_cup_ne_zero), p1p1-point-class-nonzero (docs/sketches/cycle-class-multiplicative.md). Statement (closes at 2ead713 in the red team scratch of fibre-class-pullback-p1p1, standard axioms, in a module importing only HodgeLadder.Tests.P1p1FibrePullback): theorem p1p1Pullbacks_cup_ne_zero : HodgeLadder.Cup.cup (pullbackCoh (prod.fst : p1p1 ⟶ projectiveLine) (2 * 1) (cycleComponentSheafClass projectiveLine infty coheight_infty')) (pullbackCoh (prod.snd : p1p1 ⟶ projectiveLine) (2 * 1) (cycleComponentSheafClass projectiveLine infty coheight_infty')) (2 * (1 + 1)) (by ring) ≠ 0, proof rw [pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty]; exact p1p1Fibres_cup_ne_zero."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28, statement as posted. p1p1Pullbacks_cup_ne_zero: cup (pullbackCoh prod.fst (2 * 1) [∞]) (pullbackCoh prod.snd (2 * 1) [∞]) (2 * (1 + 1)) ≠ 0 on p1p1, by rewriting with pullbackCoh_prodFst_infty and pullbackCoh_prodSnd_infty (fibre-class-pullback-p1p1, pr₁*[∞] = [{∞} × ℙ¹] and pr₂*[∞] = [ℙ¹ × {∞}], exact, sign +) into p1p1Fibres_cup_ne_zero (p1p1-point-class-nonzero); the factor order matches, first factor {∞} × ℙ¹, so no commutativity lemma is used. Proof text from change 5 of the checked-file red team of fibre-class-pullback-p1p1 (docs/sketches/fibre-class-pullback-p1p1.redteam.md), which elaborated it in scratch at 2ead713 with standard axioms. Closes the vacuity gap of cup-product: its checked laws also hold for the square-zero product (red team on front cup). The square-zero gap is closed in degrees (1, 1) by cup-odd-degree-gm2 (affine 𝔾ₘ²) and in degrees (2, 2) on ℙ² by cup-positive-degree-test-p2. This rung keeps its own content: even degrees, a projective product variety, pullbacks along both projections, and the cycle-class input. It does not test the sign (−[pt] would also be nonzero). Ordered after cup-positive-degree-test-p2 (decision 0010). Route: cycle-class-multiplicative-p1p1, fibre-class-pullback-p1p1, p1p1-point-class-nonzero (docs/sketches/cycle-class-multiplicative.md)."
     },
     {
       "id": "cup-graded-commutative",
