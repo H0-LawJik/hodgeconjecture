@@ -283,3 +283,4 @@ public import HodgeLadder.General.PointMapAnalytic
 public import HodgeLadder.Fibre.Iso
 public import HodgeLadder.Tests.BraidingP1p1
 public import HodgeLadder.Weierstrass.LatticeScaled
+public import HodgeLadder.Tests.EllipticCurveCMPoints
