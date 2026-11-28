@@ -1025,13 +1025,31 @@
     {
       "id": "weierstrass-lattice-i",
       "title": "The square lattice ℤ[i]: for the PeriodPair (1, i), g₃ = 0, g₂ ≠ 0, ℘(iz) = −℘(z) and ℘'(iz) = i ℘'(z)",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
-      "depends_on": [],
-      "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C1. Mathlib only. Known: g₃(ℤ[i]) = 0, g₂(ℤ[i]) ≠ 0 (Silverman2009 ch. VI, unverified locator). Failed so far: nothing (new). Size: medium. Three conjuncts follow in a few lines from period-pair-normalize: ℘(iz) = −℘(z) is weierstrassP_gaussianPair_I_mul, ℘′(iz) = i℘′(z) is derivWeierstrassP_gaussianPair_I_mul, and g₃ = 0 follows from G_smul at μ = i (i⁻⁶ = −1; checked in the red team's scratch). The content left is g₂(ℤ[i]) ≠ 0."
+      "module": "HodgeLadder.Weierstrass.LatticeI",
+      "declarations": [
+        "HodgeLadder.Weierstrass.gaussianPair_lattice_i",
+        "HodgeLadder.Weierstrass.G_congr",
+        "HodgeLadder.Weierstrass.g₃_gaussianPair",
+        "HodgeLadder.Weierstrass.derivWeierstrassP_gaussianPair_half",
+        "HodgeLadder.Weierstrass.weierstrassP_gaussianPair_half_ne_zero",
+        "HodgeLadder.Weierstrass.g₂_gaussianPair_eq",
+        "HodgeLadder.Weierstrass.g₂_gaussianPair_ne_zero",
+        "HodgeLadder.Weierstrass.conj_mem_gaussianPair_lattice",
+        "HodgeLadder.Weierstrass.conjLatticeEquiv",
+        "HodgeLadder.Weierstrass.conj_weierstrassP_gaussianPair",
+        "HodgeLadder.Weierstrass.weierstrassP_gaussianPair_half_im",
+        "HodgeLadder.Weierstrass.exists_real_scale"
+      ],
+      "depends_on": [
+        "period-pair-normalize",
+        "weierstrass-two-to-one"
+      ],
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. gaussianPair_lattice_i : gaussianPair.g₃ = 0 ∧ gaussianPair.g₂ ≠ 0 ∧ (∀ z : ℂ, gaussianPair.weierstrassP (Complex.I * z) = -gaussianPair.weierstrassP z) ∧ (∀ z : ℂ, gaussianPair.derivWeierstrassP (Complex.I * z) = Complex.I * gaussianPair.derivWeierstrassP z), on the merged HodgeLadder.Period.gaussianPair (1, i), with the posted signs. The last two conjuncts are weierstrassP_gaussianPair_I_mul and derivWeierstrassP_gaussianPair_I_mul (period-pair-normalize). g₃ = 0: g₃_smul at μ = i, the lattice equality smul_I_gaussianPair_lattice through G_congr (G n depends only on the lattice), and i⁻⁶ = −1. g₂ ≠ 0 through the exact identity g₂_gaussianPair_eq, g₂ = 4 ℘(1/2)²: ℘′(1/2) = 0 by derivWeierstrassP_eq_zero_of_two_mul_mem, Mathlib's derivWeierstrassP_sq (℘′² = 4℘³ − g₂℘ − g₃ off Λ) with g₃ = 0 gives ℘(1/2)(4℘(1/2)² − g₂) = 0, and ℘(1/2) ≠ 0 since ℘(i/2) = −℘(1/2) and ℘(1/2) ≠ ℘(i/2) (weierstrassP_half_ne). Real scale for C3 (red team O1): conjugation maps ℤ[i] to itself (conj_mem_gaussianPair_lattice, conjLatticeEquiv), so conj (℘ (conj z)) = ℘ z (conj_weierstrassP_gaussianPair) and ℘(1/2) ∈ ℝ (weierstrassP_gaussianPair_half_im); exists_real_scale : ∃ c : ℝ, 0 < c ∧ (gaussianPair.g₂ / 4 : ℂ) = (c : ℂ) ^ 4, with c = √|℘(1/2)|. Positivity of ℘(1/2) is unchecked and unneeded (red team O3). Plan: docs/notes/2026-11-27-t1-plan.md, node C1. Known: Silverman2009 ch. VI (unverified locator). Red team: pass with changes (docs/sketches/weierstrass-lattice-i.redteam.md), R1 to R6, O1 and O2 applied."
     },
     {
       "id": "weierstrass-surjective",
@@ -1301,7 +1319,7 @@
         "elliptic-curve-witness"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C3. Proposed in docs/sketches/cup-odd-degree-test.md §5 (same id, adopted for the specific cubic). Known: Silverman2009 ch. VI (locators unverified). Failed so far: nothing (new). Size: medium. Needs CompactSpace (ℂ ⧸ L.lattice.toAddSubgroup), not inferred at the pin (route: Mathlib's IsZLattice.isCompact_range_of_periodic), and ℘/℘' → 0, 1/℘' → 0 at Λ for continuity in the chart y ≠ 0 (red team of elliptic-curve-points, finding 10). Basis (red team period-pair-normalize, finding 7): build Φ on the PeriodPair (c, ic) with c > 0 real; normalize keeps it with μ = c⁻¹ (normalize_of_eq_I_mul). From (c, −ic), normalize swaps to (−ic, c) with μ = i c⁻¹, and ℘, ℘′ pick up −c² and i c³ (the automorphism [i]). Fix c through g₂_smul: g₂(cℤ[i]) = c⁻⁴ g₂(ℤ[i]). Injectivity input (red team of weierstrass-two-to-one): HodgeLadder.weierstrassP_derivWeierstrassP_eq_iff, for every PeriodPair and z, w ∉ Λ, ℘ z = ℘ w ∧ ℘′ z = ℘′ w ↔ z − w ∈ Λ (unchanged under ℘′ ↦ ℘′/2); surjectivity input weierstrassP_surjOn with the sign choice ±z; zeros of ℘′ by derivWeierstrassP_eq_zero_iff."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C3. Proposed in docs/sketches/cup-odd-degree-test.md §5 (same id, adopted for the specific cubic). Known: Silverman2009 ch. VI (locators unverified). Failed so far: nothing (new). Size: medium. Needs CompactSpace (ℂ ⧸ L.lattice.toAddSubgroup), not inferred at the pin (route: Mathlib's IsZLattice.isCompact_range_of_periodic), and ℘/℘' → 0, 1/℘' → 0 at Λ for continuity in the chart y ≠ 0 (red team of elliptic-curve-points, finding 10). Basis and scale (red teams of period-pair-normalize, finding 7, and weierstrass-lattice-i, finding 6): build Φ on HodgeLadder.Period.smul c hc gaussianPair = (c, ic) for any c ≠ 0 with c ^ 4 = gaussianPair.g₂ / 4, which is ℘_{ℤ[i]}(1/2)² by g₂_gaussianPair_eq; then g₂ = 4 by g₂_smul and g₂_gaussianPair_ne_zero, g₃ = 0 by g₃_smul and g₃_gaussianPair, and (℘′/2)² = ℘³ − ℘ off Λ (all three checked in the red team's scratch). normalize keeps (c, ic) with μ = c⁻¹ for every c ≠ 0 (normalize_of_eq_I_mul). The four roots c·iᵏ give one lattice, one ℘ and one Φ, so the root is immaterial for Φ and for Φ (I * z) = ellipticI (Φ z); it fixes only the basis Mathlib's latticeBasis reads and the 2-torsion labels: ℘_Λ(c/2) = c⁻²℘_{ℤ[i]}(1/2) is 1 when c² = ℘(1/2) and −1 when c² = −℘(1/2), and ℘_Λ((1 + i)c/2) = 0 for every root. A real c > 0 needs only ℘_{ℤ[i]}(1/2) ∈ ℝ (conjugation symmetry of ℤ[i], about 25 lines, text in docs/sketches/weierstrass-lattice-i.redteam.md, O1); c² = ℘(1/2) (the lemniscate constant ϖ ≈ 2.622) needs ℘_{ℤ[i]}(1/2) > 0, unchecked and unneeded here. From (c, −ic), normalize swaps to (−ic, c) with μ = i c⁻¹, and ℘, ℘′ pick up −c² and i c³ (the automorphism [i]). Injectivity input (red team of weierstrass-two-to-one): HodgeLadder.weierstrassP_derivWeierstrassP_eq_iff, for every PeriodPair and z, w ∉ Λ, ℘ z = ℘ w ∧ ℘′ z = ℘′ w ↔ z − w ∈ Λ (unchanged under ℘′ ↦ ℘′/2); surjectivity input weierstrassP_surjOn with the sign choice ±z; zeros of ℘′ by derivWeierstrassP_eq_zero_iff."
     },
     {
       "id": "elliptic-curve-torus-data",

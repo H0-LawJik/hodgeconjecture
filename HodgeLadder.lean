@@ -240,6 +240,7 @@ public import HodgeLadder.General.WeierstrassSurjective
 public import HodgeLadder.Rect.Periodic
 public import HodgeLadder.Weierstrass.OrderSum
 public import HodgeLadder.Weierstrass.TwoToOne
+public import HodgeLadder.Weierstrass.LatticeI
 public import HodgeLadder.Supported.PullbackSection
 public import HodgeLadder.Tests.SupportedPullbackSection
 public import HodgeLadder.Tests.EllipticCurveCoordinates
