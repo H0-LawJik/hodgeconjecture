@@ -1,0 +1,10 @@
+# Handoff 2026-11-28: `prod-fst-tied-charts`
+
+- Checked: `HodgeLadder/Fibre/ProdCharts.lean` (149 lines) and the test leaf `HodgeLadder/Tests/ProdChartsP1p1.lean` (53 lines), both imported from `HodgeLadder.lean`, six declarations in the ledger, standard axioms only. ST4 of `docs/sketches/smooth-tied-charts.md`.
+- `tiedChartPair_prodFst`: the posted statement without the unused binder `[IsIntegral Y.left]` (red team change 1); a tied chart pair for pr₁ : X ⨯ Y ⟶ X at every point of Z′(ℂ) ∖ Z′_sing(ℂ) when pr₁⁻¹ closure {x} = closure {x′}.
+- Route as posted: `SmoothOfRelativeDimension.dim_eq` substitutes d = dim X.left first, so the adapted chart's L lands in `Fin d → ℂ`; ST0 and ST3 put pr₁ y in Z ∩ U; `exists_holomorphicAdaptedChart` gives φ, L; e′ = prodChart (φ ≫ L) (localChart Y e (pr₂ y)) followed by the inverse of `prodNormalReorder L`, (s ++ w, t) ↦ L (s, t) ++ w. Atlas membership by `mem_maximalAtlas_of_eqOnSource` against the product chart (two `simp` calls, as in the ℙ¹ × ℙ¹ test); the tie is `prodNormalReorder_symm_apply_snd`, one `simp` with `← finAppendEquiv_apply`.
+- No sign: the tie is an equality of normal coordinates; the reordering permutes the tangent block only.
+- Test: `tiedChartPair_prodFst_of_general` re-derives the hand-built pair of `fibre-class-pullback-p1p1`, and `pullbackCoh_prodFst_infty_of_general` re-derives pr₁^*[∞] = [{∞} × ℙ¹] through FC2. The instance `d + e = 1 + 1` unifies with p1p1's dimension 2 by defeq. As for ST3, the instance has Z_sing = ∅.
+- Timing: each file elaborates in about 6 s wall, imports included.
+- Red team: `docs/sketches/prod-fst-tied-charts.redteam.md`, pass with changes; changes 1 to 3 applied (binder dropped, `docs/gaps.md` row for `prodNormalReorder` at layer 28, conventions row "Tied chart pair" extended), options O1 (`prodNormalReorder_symm_apply_fst`, the tangent block), O2 (`local-class-pullback-submersion-p1p1` in `depends_on`) and O3 (Known weaknesses row) taken. ST5 closes in the verdict's scratch and lands as its own rung.
+- Next: `fibre-class-pullback-prod` (ST5), FC2 with `hZ` from ST0 and `hcharts` from this theorem.
