@@ -1990,17 +1990,23 @@
     {
       "id": "curve-hodge-filtration-section",
       "title": "On a compact curve (dim X.left = 1 as a hypothesis), a nonzero global holomorphic 1-form gives F^1 H_dR^1(X) ≠ ⊥",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Hodge.CurveHodgeFiltration",
+      "declarations": [
+        "HodgeLadder.curveHodgeFiltrationOneAddEquiv",
+        "HodgeLadder.curveHodgeFiltrationOneAddEquiv_apply",
+        "HodgeLadder.hodgeFiltration_one_one_ne_bot_of_section"
+      ],
       "depends_on": [
         "de-rham-functions-surjective-zero",
         "filtered-one-injective",
         "curve-one-form-class"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-holomorphic-form.md (S6). Failed so far: nothing (new). Size: small."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/elliptic-curve-holomorphic-form.md (S6); text from docs/sketches/curve-one-form-class.redteam.md (follow-ups). On a compact curve (hX : dim X.left = 1), curveHodgeFiltrationOneAddEquiv : Γ(X(ℂ), Ω¹) ≃+ F^1 H_dR^1(X), the exact identification F¹H¹ = H⁰(Ω¹) (Voisin2002, locator unverified): curveOneFormAddEquiv followed by filteredOneOneEquivHodgeFiltrationComplexSubmodule with hypothesis deRhamToHolomorphicFunctionCohomology_zero_surjective. _apply equal by rfl to filteredToDeRhamCohomology X 1 1 ∘ curveOneFormClass; the ledger title is hodgeFiltration_one_one_ne_bot_of_section. No sign (row \"Curve one-form class\"). No test in this module: the hypotheses need a compact curve with a nonzero global form, which rung elliptic-curve-holomorphic-form (D5) supplies on E."
     },
     {
       "id": "elliptic-curve-holomorphic-form",
