@@ -5202,11 +5202,11 @@
         "cup-pullback",
         "cycle-class-multiplicative",
         "cycle-class-multiplicative-p1p1",
-        "fibre-class-pullback",
+        "fibre-class-pullback-p1p1",
         "p1p1-point-class-nonzero"
       ],
       "contributors": [],
-      "note": "Closes the vacuity gap of cup-product: its checked laws also hold for the square-zero product (red team on front cup). The square-zero gap is closed in degrees (1, 1) by cup-odd-degree-gm2 (affine 𝔾ₘ²). This rung keeps its own content: even degrees, a projective variety, and the cycle-class input. Ordered after cup-positive-degree-test-p2 (decision 0010). Route: cycle-class-multiplicative-p1p1, the instance pr₁*[∞] = [{∞} × ℙ¹] of fibre-class-pullback (applied here), p1p1-point-class-nonzero (docs/sketches/cycle-class-multiplicative.md)."
+      "note": "Closes the vacuity gap of cup-product: its checked laws also hold for the square-zero product (red team on front cup). The square-zero gap is closed in degrees (1, 1) by cup-odd-degree-gm2 (affine 𝔾ₘ²). This rung keeps its own content: even degrees, a projective variety, and the cycle-class input. Ordered after cup-positive-degree-test-p2 (decision 0010). Route: cycle-class-multiplicative-p1p1, the instances pr₁*[∞] = [{∞} × ℙ¹] and pr₂*[∞] = [ℙ¹ × {∞}] of fibre-class-pullback-p1p1 (both needed; after them the proof is a rewrite into p1p1Fibres_cup_ne_zero), p1p1-point-class-nonzero (docs/sketches/cycle-class-multiplicative.md)."
     },
     {
       "id": "cup-graded-commutative",
@@ -6419,20 +6419,83 @@
       "note": "Checked 2026-11-27. Instance of local-class-pullback-submersion at pr₁, the first use named by fibre-class-pullback. e = lineAdaptedChart (lineChart with an empty tangent block, ℂ^0 × ℂ^1), e′ = p1p1FstChart = p1p1Chart followed by fstSplit (v₀, v₁) ↦ ((v₁), (v₀)): tangent block the second factor's coordinate, normal block the first's; hn is p1p1FstChart_apply_snd. fstSplit enters cycle-class-germ only as L = fstSplit.symm in he; it does not occur in either coclass. Non-vacuity: p1p1Fst_chartNormalProjectionCoclass_pullback_source_ne_zero (both sides nonzero at W = lineAdaptedChart.source, W′ = p1p1FstChart.source). The product chart misses (∞, [0 : 1]); fibre-class-pullback needs a second chart pair there. Red team: docs/sketches/local-class-pullback-submersion.redteam.md. Optional change O3 of the red team, taken: transport_supportedClass_eq_chartNormalProjectionCoclass_source_of_dim states cycle-class-germ's source form (HodgeLadder.Normalization.transport_supportedClass_eq_chartNormalProjectionCoclass_source, no smooth-locus hypothesis) with he over Fin d → ℂ for any d certifying smoothness (upstream SmoothOfRelativeDimension.dim_eq); infty_transport_eq_lineAdaptedChart_coclass and p1p1FibreFst_transport_eq_p1p1FstChart_coclass feed both charts to it, so on each chart source the chart coclass is the restriction of the transported supported class [∞], respectively [{∞} × ℙ¹]. Exact, no sign."
     },
     {
-      "id": "fibre-class-pullback",
-      "title": "Cycle classes pull back along a smooth morphism: pullbackCoh f [Z] = [f⁻¹ Z] when f⁻¹ Z is integral of the same codimension (first use: pr₁*[∞] = [{∞} × ℙ¹] on ℙ¹ × ℙ¹)",
+      "id": "fibre-class-pullback-charts",
+      "title": "Chart form of cycle-class pullback: if near every point of Z′_reg a morphism g has holomorphic charts of X adapted to Z and of X′ adapted to Z′ with the normal coordinates tied, (e (g z)).2 = (e′ z).2, then pullbackCoh g [Z] = [Z′], exact",
       "status": "open",
       "kind": "foundation",
-      "module": null,
+      "module": "HodgeLadder.Fibre.Charts",
       "declarations": [],
       "depends_on": [
-        "supported-class-pullback",
+        "cycle-class-germ",
+        "cycle-class-germ-no-reg",
         "supported-pullback-transport",
         "local-class-pullback-submersion",
+        "supported-class-pullback"
+      ],
+      "contributors": [],
+      "note": "Sketch docs/sketches/fibre-class-pullback.md (FC1, FC2); red team docs/sketches/fibre-class-pullback.redteam.md (pass with changes). Statements: eq_supportedInjectiveClass_of_charts (FC1: a supported class whose restriction to the source of a holomorphic adapted chart is chartNormalProjectionCoclass near every point of Z ∩ U is the supported cycle class), TiedChartPair (Prop over existing objects, decision 0003), supportedPullback_cycleClass_of_charts and pullbackCoh_cycleComponentSheafClass_of_charts (FC2, hypotheses hZ and hcharts), and the dim wrapper transport_supportedClass_eq_chartNormalProjectionCoclass_source_of_dim restated here (no import of a Tests module). Composed in scratch with the standard axioms at 2ead713. Exact, sign +: the tie makes the coclass pullback an equality of pair maps (pullbackPairMap_comp_chartNormalProjectionPair). Conventions row Tied chart pair. Drift list: supportRelativeCohomologyGerm_restrict, supportRelativeCohomologyGerm_eq_zero_of_not_mem, cycleComponentSheafClass_eq_forgetSupport, SmoothOfRelativeDimension.dim_eq, openParacompactSpace."
+    },
+    {
+      "id": "fibre-class-pullback-p1p1",
+      "title": "On ℙ¹ × ℙ¹, pr₁*[∞] = [{∞} × ℙ¹] and pr₂*[∞] = [ℙ¹ × {∞}] in H²(ℙ¹ × ℙ¹; ℚ), both classes nonzero",
+      "status": "open",
+      "kind": "test",
+      "module": "HodgeLadder.Tests.P1p1FibrePullback",
+      "declarations": [],
+      "depends_on": [
+        "fibre-class-pullback-charts",
+        "local-class-pullback-submersion-p1p1",
+        "p1p1-fibres-transversal",
+        "p1p1-point-class-nonzero",
+        "projective-line-point",
+        "affine-chart-analytic-p2",
+        "complex-points-prod",
+        "cup-product"
+      ],
+      "contributors": [],
+      "note": "Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md. pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty by pullbackCoh_cycleComponentSheafClass_of_charts at d = 1, d′ = 2, with chart families fstChartAt j = p1p1StdChart 0 j then fstSplit and sndChartAt i = p1p1StdChart i 0 then sndSplit ((v₀, v₁) ↦ ((v₀), (v₁))), e = lineAdaptedChart on ℙ¹, cover by exists_mem_projectiveChart_source; tiedChartPair_prodFst, tiedChartPair_prodSnd. Non-vacuity: p1p1FibreFst_class_ne_zero and p1p1FibreSnd_class_ne_zero from p1p1Fibres_cup_ne_zero with add_cup, cup_add, so a sign −1 would force a class to vanish over ℚ. Pulls back the class of infty, pr₁ before pr₂ (row Point ∞ of ℙ¹ and the fibres of ℙ¹ × ℙ¹). Codimension equal on ambient dimensions 1 and 2: checks against an ambient-dimension-dependent sign. Composed in scratch with the standard axioms at 2ead713."
+    },
+    {
+      "id": "holomorphic-adapted-chart",
+      "title": "At every point of Z(ℂ) ∖ Z_sing(ℂ) there is a holomorphic chart of X adapted to Z in the format of cycle-class-germ: e : X(ℂ) ⇀ ℂ^m × ℂ^p, e followed by a ℂ-linear L in the ω-maximal atlas, Z = {(e ·).2 = 0} on e.source",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Normalization.AdaptedChart",
+      "declarations": [],
+      "depends_on": [
         "cycle-class-germ"
       ],
       "contributors": [],
-      "note": "A foundation with sub-rungs (red team finding 15): pullback of supported classes compatible with forgetSupport (supported-class-pullback) and with upstream's normalization (supported-pullback-transport, local-class-pullback-submersion). Literature: compatibility of the cycle map with flat pullback [Fulton1998 ch. 19; numbering unverified]. Only the ℙ¹ × ℙ¹ path needs it (decision 0010). Not attempted. Sketch: docs/sketches/cycle-class-multiplicative.md. local-class-pullback-submersion checked 2026-11-27 (chart form, any continuous f with tied normal coordinates). Red team finding 11: the local identity at pr₁ composes in scratch from cycle-class-germ (no-reg form) on ℙ¹ and on ℙ¹ × ℙ¹ and restrict_pullback_eq_chartNormalProjectionCoclass at ⊤. Remaining at pr₁: supported-class-pullback; supported-pullback-transport in the pair-map spelling above; a second chart pair at (∞, [0 : 1]), which p1p1FstChart misses; germs to sections on Y ∖ T_sing = Y, then cycleComponentSupportedInjectiveClass_unique and forgetSupport. A general smooth f also needs charts e′ with (e′ ·).2 = (e ·).2 ∘ f (holomorphic submersion normal form; unverified at the pin). Remaining after supported-class-pullback: supported-pullback-transport, local-class-pullback-submersion, an adapted chart on X' in which g is a coordinate projection (complex-points-prod for pr₁), germ-to-section and cycleComponentSupportedInjectiveClass_unique; red team docs/sketches/supported-class-pullback.redteam.md, finding 9."
+      "note": "Red team on fibre-class-pullback, finding 11 (FC5(d)). The construction exists inside germ_smoothSupportSection_eq (HodgeLadder/Normalization/Germ.lean): upstream's closedImmersionHolomorphicFlatteningChart for the smooth-locus lift, in the maximal atlas by lift_mem_maximalAtlas_smoothSupportAmbient; extract it as a lemma and cast the normal dimension dim X − m to p. Write it in a new leaf module; do not edit Germ.lean (frozen hub). Gives the general non-vacuity of cycle-class-germ's hypotheses (adaptedChart_closedPoint and adaptedChart_genericPoint cover p = dim X and p = 0 only). Input to smooth-tied-charts."
+    },
+    {
+      "id": "smooth-tied-charts",
+      "title": "For a smooth morphism g of smooth projective varieties and g⁻¹ closure {x} = closure {x′} on scheme points, g⁻¹ Z(ℂ) ⊆ Z′(ℂ) and a tied chart pair exists at every point of Z′(ℂ) ∖ Z′_sing(ℂ)",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.SmoothCharts",
+      "declarations": [],
+      "depends_on": [
+        "fibre-class-pullback-charts",
+        "holomorphic-adapted-chart",
+        "cycle-class-germ"
+      ],
+      "contributors": [],
+      "note": "Sketch FC5; red team docs/sketches/fibre-class-pullback.redteam.md, findings 10 to 12. Sub-parts, split when attempted: (a) the differential of Point.map g is surjective for smooth g (holomorphy itself is upstream analyticAt_localChart_symm_map, AnalyticMap.lean); (b) upstream's cycleComponent X′ x′ is the reduced base change Z ×_X X′ and g maps Z′ ∖ Z′_sing into Z ∖ Z_sing (smoothness over ℂ descends along flat local homomorphisms; Stacks, tags unverified); (c) the holomorphic inverse function theorem (Mathlib ContDiffAt.toOpenPartialHomeomorph at n = ω) gives e′ with (e′ ·).2 = (e ·).2 ∘ g; (d) is holomorphic-adapted-chart. Alternative to (a) and (c): smooth g is étale-locally V → 𝔸^r_X (Stacks, tag unverified), giving e′ algebraically as in affine-chart-analytic. hZ follows from hpre by upstream underlying_map. Long pole, 600 lines or more."
+    },
+    {
+      "id": "fibre-class-pullback",
+      "title": "Cycle classes pull back along a smooth morphism: pullbackCoh g [Z] = [g⁻¹ Z] when g⁻¹ Z is irreducible on scheme points with generic point x′ of the same codimension",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Fibre.Smooth",
+      "declarations": [],
+      "depends_on": [
+        "fibre-class-pullback-charts",
+        "smooth-tied-charts"
+      ],
+      "contributors": [],
+      "note": "Statement (elaborates at 2ead713): pullbackCoh_cycleComponentSheafClass_of_smooth (g : X′ ⟶ X) [Smooth g.left] (x x′) (hx hx′) (hpre : ⇑g.left ⁻¹' closure {x} = closure {x′}) : pullbackCoh g (2 * p) [Z] = [Z′]. FC2 composed with FC5. Literature: compatibility of the cycle map with flat pullback [Fulton1998 §1.7 and ch. 19; numbering unverified]; Thom-class naturality for transversal maps [Iversen1986; MilnorStasheff1974; sections unverified]. hpre is set-level and is right because smooth g makes g⁻¹Z reduced; with Flat in place of Smooth the statement is false (z ↦ z² on ℙ¹, g^*[∞] = 2[∞]). hx′ is redundant for flat g. Non-vacuity test: FC4a re-derived from this theorem at pr₁, with Smooth (prod.fst).left by MorphismProperty.of_isPullback along isPullback_prod and hpre at the scheme level. Sub-rungs: fibre-class-pullback-charts, fibre-class-pullback-p1p1 (the ℙ¹ × ℙ¹ instances, which cup-positive-degree-test uses), holomorphic-adapted-chart, smooth-tied-charts. Sketch docs/sketches/fibre-class-pullback.md; red team docs/sketches/fibre-class-pullback.redteam.md (pass with changes). Earlier history: docs/sketches/cycle-class-multiplicative.md, docs/sketches/supported-class-pullback.redteam.md finding 9."
     },
     {
       "id": "p1p1-point-class-nonzero",
