@@ -6129,7 +6129,7 @@
         "supported-pullback-transport"
       ],
       "contributors": [],
-      "note": "Statements (elaborate at 2ead713, red team docs/sketches/supported-class-pullback.redteam.md, finding 10): theorem supportedPullback_id {X : Over (Spec ↧ℂ)} (Z : Closeds (ComplexPoint X)) (n : ℕ) (α : H_[Z]^n(X; ℚ)) : supportedPullback (𝟙 X) Z Z (fun _ h => h) n α = α; theorem supportedPullback_comp {X X' X'' : Over (Spec ↧ℂ)} (h : X'' ⟶ X') (g : X' ⟶ X) (Z : Closeds (ComplexPoint X)) (Z' : Closeds (ComplexPoint X')) (Z'' : Closeds (ComplexPoint X'')) (hZ : ⇑(Point.continuousMap g) ⁻¹' (Z : Set (ComplexPoint X)) ⊆ Z') (hZ' : ⇑(Point.continuousMap h) ⁻¹' (Z' : Set (ComplexPoint X')) ⊆ Z'') (n : ℕ) (α : H_[Z]^n(X; ℚ)) : supportedPullback (h ≫ g) Z Z'' (fun _ ha => hZ' (hZ ha)) n α = supportedPullback h Z' Z'' hZ' n (supportedPullback g Z Z' hZ n α). Missing input: Mathlib at the pin has no identity or composition isomorphism for TopCat.Sheaf.pullback; build pullback (h ≫ g) ≅ pullback g ⋙ pullback h from leftAdjointUniq with its compatibility with pullbackConstantSheafIso and freePullback. Not on the route of fibre-class-pullback; with Z = ⊤ in positive degree it is the first positive-degree value test of supported-class-pullback. Not attempted. Update 2026-11-27: the transport sketch derives identity and composition from supported-pullback-transport, since supportedEquivPair is an equivalence; depends on it."
+      "note": "Statements (elaborate at 2ead713, red team docs/sketches/supported-class-pullback.redteam.md, finding 10): theorem supportedPullback_id {X : Over (Spec ↧ℂ)} (Z : Closeds (ComplexPoint X)) (n : ℕ) (α : H_[Z]^n(X; ℚ)) : supportedPullback (𝟙 X) Z Z (fun _ h => h) n α = α; theorem supportedPullback_comp {X X' X'' : Over (Spec ↧ℂ)} (h : X'' ⟶ X') (g : X' ⟶ X) (Z : Closeds (ComplexPoint X)) (Z' : Closeds (ComplexPoint X')) (Z'' : Closeds (ComplexPoint X'')) (hZ : ⇑(Point.continuousMap g) ⁻¹' (Z : Set (ComplexPoint X)) ⊆ Z') (hZ' : ⇑(Point.continuousMap h) ⁻¹' (Z' : Set (ComplexPoint X')) ⊆ Z'') (n : ℕ) (α : H_[Z]^n(X; ℚ)) : supportedPullback (h ≫ g) Z Z'' (fun _ ha => hZ' (hZ ha)) n α = supportedPullback h Z' Z'' hZ' n (supportedPullback g Z Z' hZ n α). Missing input: Mathlib at the pin has no identity or composition isomorphism for TopCat.Sheaf.pullback; build pullback (h ≫ g) ≅ pullback g ⋙ pullback h from leftAdjointUniq with its compatibility with pullbackConstantSheafIso and freePullback. Not on the route of fibre-class-pullback; with Z = ⊤ in positive degree it is the first positive-degree value test of supported-class-pullback. Not attempted. Update 2026-11-27: the transport sketch derives identity and composition from supported-pullback-transport, since supportedEquivPair is an equivalence; depends on it. Update 2026-11-28: all dependencies checked (supported-pullback-transport)."
     },
     {
       "id": "singular-cochain-pullback",
@@ -6280,10 +6280,18 @@
     {
       "id": "supported-pullback-transport",
       "title": "Through upstream's singular transport on (X, X ∖ S) and (Y, Y ∖ f⁻¹ S), the supported pullback is relativeCohomologyMap along the map of pairs induced by f, with no sign",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Supported.PullbackTransport",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Supported.supportedEquivPair_supportedPullback",
+        "HodgeLadder.Supported.singular_pullbackCoh",
+        "HodgeLadder.Supported.transport_supportedPullback",
+        "HodgeLadder.Supported.topPairIso_hom_comp_openPairPullback",
+        "HodgeLadder.Supported.mapHomologyIso_cls_relPullback",
+        "HodgeLadder.Supported.transport_eq_supportedEquivPair",
+        "HodgeLadder.Tests.relativeCohomologyMap_prodFst_supportedEquivPair_ne_zero"
+      ],
       "depends_on": [
         "supported-class-pullback",
         "supported-pair-forget",
@@ -6291,22 +6299,24 @@
         "supported-pullback-named",
         "supported-pullback-section"
       ],
-      "contributors": [],
-      "note": "Sub-rung of fibre-class-pullback: the normalization side of the pullback. Not attempted. Sketch: docs/sketches/cycle-class-multiplicative.md. State the map of pairs as HodgeLadder.LocalClassPullback.neighborhoodSupportPullbackPairMap (Point.map f) (Point.continuous_map _) with W′ := ((⊤ : Opens (ComplexPoint Y)) : Set (ComplexPoint Y)), W := ((⊤ : Opens (ComplexPoint X)) : Set (ComplexPoint X)), hWW := fun _ _ => trivial, against complexSupportInjectiveSectionCohomologyEquiv at ⊤ on both sides, so that restrict_pullback_eq_chartNormalProjectionCoclass applies by term (red team of local-class-pullback-submersion, finding 11). Statement: supportedEquivPair X' Z' n (supportedPullback g Z Z' hZ n α) = relativeCohomologyMap ℚ n (TopPair.ofSubsetHom (pointMap g) (fun _ ha => compl_le_of_preimage_subset g Z Z' hZ ha)) (supportedEquivPair X Z n α), for X, X' integral, smooth, T2 and paracompact on opens (elaborates at 2ead713). Missing input: a cochain map f⁻¹𝒮•_X ⟶ 𝒮•_Y of sheafified singular cochains over the augmentations, and naturality of upstream's flasque supported-sections model for it; split before proving. Absolute case: Ψ_{X'} (pullbackCoh g n β) = cohomologyMap ℚ n (pointMap g) (Ψ_X β). Update 2026-11-27: split into sub-rungs R1 to R5 per docs/sketches/supported-pullback-transport.md (singular-cochain-pullback, ext-map-cocycle, supported-pair-named, supported-pullback-named, supported-pullback-section); this rung is R6, with the test supported-pullback-transport-test. Order: R1, R2, R5 in parallel, then R3, R4, R6. If any of R3 to R6 passes 600 s of kernel type checking, split it; if the total passes 1500 lines, re-plan. Update 2026-11-28: all three statements compiled in scratch from R3, R4 and R5 (standard axioms, no sign, about 65 s); Lean text in docs/sketches/supported-pullback-section.redteam.md, change H."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/supported-pullback-transport.md (sub-rung R6, closing step), statements as posted. For g : X' ⟶ X over Spec ℂ, integral, smooth, T2 and paracompact on opens, closed Z, Z' with g⁻¹ Z ⊆ Z' and α ∈ H^n_Z(X; ℚ): supportedEquivPair X' Z' n (supportedPullback g Z Z' hZ n α) = relativeCohomologyMap ℚ n (TopPair.ofSubsetHom (pointMap g) _) (supportedEquivPair X Z n α); the absolute case singular_pullbackCoh (Ψ_{X'} ∘ pullbackCoh g n = cohomologyMap ℚ n (pointMap g) ∘ Ψ_X); for projective X, X', transport_supportedPullback through complexSupportInjectiveSectionCohomologyEquiv at ⊤ on both sides along neighborhoodSupportPullbackPairMap (Point.map g) at W′ = W = ⊤, the form restrict_pullback_eq_chartNormalProjectionCoclass takes by term. Exact, no sign, no scalar: R3 names g^*α by pullbackCocycle, R4 rewrites it to supCocycle (rawMap (relPullback x)), R5 reads both named classes as singular classes, upstream's relativeDualCochainCohomologyEquiv_naturality and the pair maps agreeing by rfl on points close it. Non-vacuity: relativeCohomologyMap_prodFst_supportedEquivPair_ne_zero (pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹, support ⊤, degree 0); positive degree and proper support are supported-pullback-transport-test. No heartbeat option; kernel type checking about 44 s for the file. Red team docs/sketches/supported-pullback-transport.redteam.md."
     },
     {
       "id": "supported-pullback-transport-test",
       "title": "Along pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹ the supported pullback of [∞] is nonzero in degree 2",
       "status": "open",
       "kind": "test",
-      "module": null,
+      "module": "HodgeLadder.Tests.SupportedPullbackTransport",
       "declarations": [],
       "depends_on": [
         "supported-pullback-transport",
         "local-class-pullback-submersion-p1p1"
       ],
       "contributors": [],
-      "note": "Sketch: docs/sketches/supported-pullback-transport.md (sub-rung test). Failed so far: nothing (new). Size: 30 to 60 lines."
+      "note": "Sketch: docs/sketches/supported-pullback-transport.md (sub-rung test). Failed so far: nothing (new). Size: 30 to 60 lines. Update 2026-11-28: all dependencies checked. Statement (elaborates at 2ead713 with the proof left open, red team of supported-pullback-transport, finding 7): theorem supportedPullback_fst_infty_ne_zero : supportedPullback (prod.fst : p1p1 ⟶ projectiveLine) (cycleComponentAnalyticClosedSupport projectiveLine infty) (cycleComponentAnalyticClosedSupport p1p1 p1p1FibreFst) (fun z hz => (map_fst_mem_infty_support_iff z).mp hz) (2 * 1) (cycleComponentSupportedInjectiveClass projectiveLine infty (by rw [Nat.cast_one]; exact coheight_infty)) ≠ 0, in namespace HodgeLadder.Tests with attribute [local instance] p1p1_openParacompactSpace, importing HodgeLadder.Supported.PullbackTransport, HodgeLadder.Tests.P1p1FstPullback and HodgeLadder.Tests.SupportedPullback. Proof route in the sketch: transport_supportedPullback, restrict to the two chart sources (inclusion_comp_pullbackPairMap), infty_transport_eq_lineAdaptedChart_coclass, p1p1Fst_chartNormalProjectionCoclass_pullback_source_ne_zero."
     },
     {
       "id": "local-class-pullback-submersion",
