@@ -5296,7 +5296,7 @@
       "title": "On ℙ¹ × ℙ¹, pr₁*[pt] ∪ pr₂*[pt] ≠ 0",
       "status": "open",
       "kind": "test",
-      "module": null,
+      "module": "HodgeLadder.Tests.CupPositiveDegreeP1p1",
       "declarations": [],
       "depends_on": [
         "cup-pullback",
@@ -5306,7 +5306,7 @@
         "p1p1-point-class-nonzero"
       ],
       "contributors": [],
-      "note": "Closes the vacuity gap of cup-product: its checked laws also hold for the square-zero product (red team on front cup). The square-zero gap is closed in degrees (1, 1) by cup-odd-degree-gm2 (affine 𝔾ₘ²). This rung keeps its own content: even degrees, a projective variety, and the cycle-class input. Ordered after cup-positive-degree-test-p2 (decision 0010). Route: cycle-class-multiplicative-p1p1, the instances pr₁*[∞] = [{∞} × ℙ¹] and pr₂*[∞] = [ℙ¹ × {∞}] of fibre-class-pullback-p1p1 (both needed; after them the proof is a rewrite into p1p1Fibres_cup_ne_zero), p1p1-point-class-nonzero (docs/sketches/cycle-class-multiplicative.md)."
+      "note": "Closes the vacuity gap of cup-product: its checked laws also hold for the square-zero product (red team on front cup). The square-zero gap is closed in degrees (1, 1) by cup-odd-degree-gm2 (affine 𝔾ₘ²). This rung keeps its own content: even degrees, a projective variety, and the cycle-class input. Ordered after cup-positive-degree-test-p2 (decision 0010). Route: cycle-class-multiplicative-p1p1, the instances pr₁*[∞] = [{∞} × ℙ¹] and pr₂*[∞] = [ℙ¹ × {∞}] of fibre-class-pullback-p1p1 (both needed; after them the proof is a rewrite into p1p1Fibres_cup_ne_zero), p1p1-point-class-nonzero (docs/sketches/cycle-class-multiplicative.md). Statement (closes at 2ead713 in the red team scratch of fibre-class-pullback-p1p1, standard axioms, in a module importing only HodgeLadder.Tests.P1p1FibrePullback): theorem p1p1Pullbacks_cup_ne_zero : HodgeLadder.Cup.cup (pullbackCoh (prod.fst : p1p1 ⟶ projectiveLine) (2 * 1) (cycleComponentSheafClass projectiveLine infty coheight_infty')) (pullbackCoh (prod.snd : p1p1 ⟶ projectiveLine) (2 * 1) (cycleComponentSheafClass projectiveLine infty coheight_infty')) (2 * (1 + 1)) (by ring) ≠ 0, proof rw [pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty]; exact p1p1Fibres_cup_ne_zero."
     },
     {
       "id": "cup-graded-commutative",
@@ -6551,10 +6551,28 @@
     {
       "id": "fibre-class-pullback-p1p1",
       "title": "On ℙ¹ × ℙ¹, pr₁*[∞] = [{∞} × ℙ¹] and pr₂*[∞] = [ℙ¹ × {∞}] in H²(ℙ¹ × ℙ¹; ℚ), both classes nonzero",
-      "status": "open",
+      "status": "checked",
       "kind": "test",
       "module": "HodgeLadder.Tests.P1p1FibrePullback",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Tests.fstChartAt",
+        "HodgeLadder.Tests.fstChartAt_source",
+        "HodgeLadder.Tests.fstChartAt_apply_snd",
+        "HodgeLadder.Tests.fstChartAt_holomorphic",
+        "HodgeLadder.Tests.fstChartAt_adapted",
+        "HodgeLadder.Tests.tiedChartPair_prodFst",
+        "HodgeLadder.Tests.pullbackCoh_prodFst_infty",
+        "HodgeLadder.Tests.sndSplit",
+        "HodgeLadder.Tests.sndChartAt",
+        "HodgeLadder.Tests.sndChartAt_source",
+        "HodgeLadder.Tests.sndChartAt_apply_snd",
+        "HodgeLadder.Tests.sndChartAt_holomorphic",
+        "HodgeLadder.Tests.sndChartAt_adapted",
+        "HodgeLadder.Tests.tiedChartPair_prodSnd",
+        "HodgeLadder.Tests.pullbackCoh_prodSnd_infty",
+        "HodgeLadder.Tests.p1p1FibreFst_class_ne_zero",
+        "HodgeLadder.Tests.p1p1FibreSnd_class_ne_zero"
+      ],
       "depends_on": [
         "fibre-class-pullback-charts",
         "local-class-pullback-submersion-p1p1",
@@ -6565,8 +6583,10 @@
         "complex-points-prod",
         "cup-product"
       ],
-      "contributors": [],
-      "note": "Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md. pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty by pullbackCoh_cycleComponentSheafClass_of_charts at d = 1, d′ = 2, with chart families fstChartAt j = p1p1StdChart 0 j then fstSplit and sndChartAt i = p1p1StdChart i 0 then sndSplit ((v₀, v₁) ↦ ((v₀), (v₁))), e = lineAdaptedChart on ℙ¹, cover by exists_mem_projectiveChart_source; tiedChartPair_prodFst, tiedChartPair_prodSnd. Non-vacuity: p1p1FibreFst_class_ne_zero and p1p1FibreSnd_class_ne_zero from p1p1Fibres_cup_ne_zero with add_cup, cup_add, so a sign −1 would force a class to vanish over ℚ. Pulls back the class of infty, pr₁ before pr₂ (row Point ∞ of ℙ¹ and the fibres of ℙ¹ × ℙ¹). Codimension equal on ambient dimensions 1 and 2: checks against an ambient-dimension-dependent sign. Composed in scratch with the standard axioms at 2ead713. Call the `_of_dim` wrapper by its qualified name if both `HodgeLadder.Tests` and `HodgeLadder.Fibre` are opened; the supported form is already nonzero at pr₁ by `supportedPullback_fst_infty_ne_zero` (#318). Second route (red team docs/sketches/smooth-tied-charts.redteam.md, finding 10): fibre-class-pullback-prod and fibre-class-pullback-prod-snd at X = Y = projectiveLine, x = infty, with hpre from prod-fibre-point-preimage. Either route closes this rung; its depends_on is unchanged."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md. pullbackCoh_prodFst_infty, pullbackCoh_prodSnd_infty by pullbackCoh_cycleComponentSheafClass_of_charts at d = 1, d′ = 2, with chart families fstChartAt j = p1p1StdChart 0 j then fstSplit and sndChartAt i = p1p1StdChart i 0 then sndSplit ((v₀, v₁) ↦ ((v₀), (v₁))), e = lineAdaptedChart on ℙ¹, cover by exists_mem_projectiveChart_source; tiedChartPair_prodFst, tiedChartPair_prodSnd. Non-vacuity: p1p1FibreFst_class_ne_zero and p1p1FibreSnd_class_ne_zero from p1p1Fibres_cup_ne_zero with add_cup, cup_add, so a sign −1 would force a class to vanish over ℚ. Pulls back the class of infty, pr₁ before pr₂ (row Point ∞ of ℙ¹ and the fibres of ℙ¹ × ℙ¹). Codimension equal on ambient dimensions 1 and 2: checks against an ambient-dimension-dependent sign. Composed in scratch with the standard axioms at 2ead713. Call the `_of_dim` wrapper by its qualified name if both `HodgeLadder.Tests` and `HodgeLadder.Fibre` are opened; the supported form is already nonzero at pr₁ by `supportedPullback_fst_infty_ne_zero` (#318). Second route (red team docs/sketches/smooth-tied-charts.redteam.md, finding 10): fibre-class-pullback-prod and fibre-class-pullback-prod-snd at X = Y = projectiveLine, x = infty, with hpre from prod-fibre-point-preimage. Either route closes this rung; its depends_on is unchanged. Checked 2026-11-28, statements as posted. Sketch FC3, FC4; red team docs/sketches/fibre-class-pullback.redteam.md (statement pass); checked-file red team docs/sketches/fibre-class-pullback-p1p1.redteam.md (pass with changes): a sign −1, or any scalar c ≠ 1, on either identity refuted in scratch from the nonzero lemmas. Checked: standard axioms on all named declarations (tools/check.py) at 2ead713; kernel type checking about 15 s of the module's 20 s. The supported form is already nonzero at pr₁ by `supportedPullback_fst_infty_ne_zero` (#318)."
     },
     {
       "id": "holomorphic-adapted-chart",
