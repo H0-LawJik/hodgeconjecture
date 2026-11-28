@@ -1434,16 +1434,22 @@
     {
       "id": "elliptic-uniformization-continuous",
       "title": "uniformizationFun : ℂ → ellipticCurve(ℂ) and uniformizationQuot are continuous, at Λ through the chart y ≠ 0",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Tests.EllipticUniformizationContinuous",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Tests.continuousAt_uniformizationFun_of_mem",
+        "HodgeLadder.Tests.continuous_uniformizationFun",
+        "HodgeLadder.Tests.continuous_uniformizationQuot"
+      ],
       "depends_on": [
         "elliptic-uniformization-map",
         "weierstrass-pole-limits"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U6, steps 6 and 7); statements continuousAt_uniformizationFun_of_mem, continuous_uniformizationFun, continuous_uniformizationQuot (Continuous.quotient_lift), closed in scratch. Off Λ: open set (isClosed_lattice), affinePoint ∘ (℘, ℘′/2) with differentiableOn_weierstrassP, differentiableOn_derivWeierstrassP. At l ∈ Λ: the map equals infinityPoint ∘ infinityCoord on 𝓝 l (eventually_derivWeierstrassP_ne_zero), and infinityCoord tends to (0, 0) = its junk value at l (continuousWithinAt_compl_self, the two limits of weierstrass-pole-limits times 2). No sign. Size: medium (about 55 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U6, steps 6 and 7); statements continuousAt_uniformizationFun_of_mem (hl : l ∈ Λ), continuous_uniformizationFun, continuous_uniformizationQuot (Continuous.quotient_lift) in namespace HodgeLadder.Tests. Off Λ: open set (isClosed_lattice), affinePoint ∘ (℘, ℘′/2) with differentiableOn_weierstrassP, differentiableOn_derivWeierstrassP. At l ∈ Λ: the map equals infinityPoint ∘ infinityCoord on 𝓝 l (eventually_derivWeierstrassP_ne_zero, uniformizationFun_eq_infinityPoint), and infinityCoord tends to (0, 0) = its junk value at l (continuousWithinAt_compl_self, the two limits of weierstrass-pole-limits times 2). No sign. No general lemma. Size: medium (about 60 lines). Red team: docs/sketches/elliptic-curve-uniformization.redteam.md (statement pass; proof closed in scratch by the red team)."
     },
     {
       "id": "elliptic-curve-uniformization",
