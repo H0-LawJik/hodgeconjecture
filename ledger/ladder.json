@@ -2069,16 +2069,20 @@
     {
       "id": "curve-hodge-filtration-proper",
       "title": "On a curve (dim X.left = 1 as a hypothesis), a nonzero deRhamCup x y 2 for x y : H_dR^1(X) forces F^1 H_dR^1(X) ≠ ⊤",
-      "status": "open",
+      "status": "checked",
       "kind": "reduction",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Hodge.CurveHodgeFiltrationProper",
+      "declarations": [
+        "HodgeLadder.hodgeFiltration_one_one_ne_top_of_cup"
+      ],
       "depends_on": [
         "cup-hodge-filtration",
         "de-rham-cup-exact"
       ],
-      "contributors": [],
-      "note": "Optional change O1 of docs/sketches/curve-one-form-class.redteam.md, split from elliptic-curve-holomorphic-form by its red team (docs/sketches/elliptic-curve-holomorphic-form.redteam.md, finding 7); the proof (hodgeFiltration_one_one_ne_top_of_cup, module HodgeLadder.Hodge.CurveHodgeFiltrationProper) passed tools/check.py on the D5 candidate and lands in its own pull request. If F^1 H_dR^1(X) = ⊤, x ∪ y lies in F^2 H_dR^2(X) by deRhamCup_mem_hodgeFiltration, which is ⊥ above the dimension by upstream's hodgeFiltration_eq_bot_of_lt (Other). The hypothesis is necessary: on ℙ¹, H¹ = 0 and F¹H¹ = ⊤. No instance of the hypothesis at the pin; on E it comes from the torus data of elliptic-curve-torus-data through cup-odd-degree-transfer (hodgeFiltration_one_one_ne_top_of_torus, elaborated in that red team's scratch). No sign: a nonvanishing hypothesis and a properness conclusion, unchanged under the sign and factor order of the cup product (row \"Hodge filtration\")."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Optional change O1 of docs/sketches/curve-one-form-class.redteam.md, split from elliptic-curve-holomorphic-form by its red team (docs/sketches/elliptic-curve-holomorphic-form.redteam.md, finding 7). If F^1 H_dR^1(X) = ⊤, x ∪ y lies in F^2 H_dR^2(X) by deRhamCup_mem_hodgeFiltration, which is ⊥ above the dimension by upstream's hodgeFiltration_eq_bot_of_lt (Other). The hypothesis is necessary: on ℙ¹, H¹ = 0 and F¹H¹ = ⊤. No instance of the hypothesis at the pin; on E it comes from the torus data of elliptic-curve-torus-data through cup-odd-degree-transfer (hodgeFiltration_one_one_ne_top_of_torus, elaborated in that red team's scratch). No sign: a nonvanishing hypothesis and a properness conclusion, unchanged under the sign and factor order of the cup product (row \"Hodge filtration\"). Red team: attack 2 of the elliptic-curve-holomorphic-form red team (findings 3, 4, 7 and 10 of docs/sketches/elliptic-curve-holomorphic-form.redteam.md), which checked this proof on the D5 candidate: correct, every hypothesis used, hX necessary (ℙ¹), no sign."
     },
     {
       "id": "elliptic-curve-hodge-filtration-proper",
