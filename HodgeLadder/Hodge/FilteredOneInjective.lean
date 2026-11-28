@@ -13,8 +13,10 @@ is used; its sign plays no role.
 
 The hypothesis holds at `Spec ℂ`, where `Ω^•` is `𝒪` in degree zero, and there the conclusion
 is degenerate (`HodgeLadder.Tests.deRhamToHolomorphicFunctionCohomology_point_surjective`). On a
-compact `X(ℂ)` of positive dimension, sub-rung S2a of `elliptic-curve-holomorphic-form`
-(`de-rham-functions-surjective-zero`, open) is to supply it.
+compact `X(ℂ)`, sub-rung S2a of `elliptic-curve-holomorphic-form`
+(`de-rham-functions-surjective-zero`, checked) supplies it:
+`HodgeLadder.filteredToDeRhamCohomology_one_one_injective_of_compact` in
+`HodgeLadder.Hodge.FunctionsSurjectiveZero`.
 
 ## Main results
 
