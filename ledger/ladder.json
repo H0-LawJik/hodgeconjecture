@@ -1810,13 +1810,36 @@
     {
       "id": "curve-one-form-class",
       "title": "For dim X.left = 1 (as a hypothesis), an additive map Γ(Ω¹) →+ ℍ¹(X; F¹Ω•) and its injectivity",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
-      "depends_on": [],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-holomorphic-form.md (S3, long pole). Kill criterion: released twice without a stated replacement ends route (a). Failed so far: nothing (new). Size: medium."
+      "module": "HodgeLadder.Hodge.CurveOneFormClass",
+      "declarations": [
+        "HodgeLadder.cochainIsoSingleOfIsZero",
+        "HodgeLadder.singleFunctors_shiftIso_one_zero_hom_f_zero",
+        "HodgeLadder.singleShiftZeroOneIso",
+        "HodgeLadder.singleShiftZeroOneIso_hom",
+        "HodgeLadder.hypercohomologySingleShiftAddEquiv",
+        "HodgeLadder.isZero_hodgeFilteredDeRhamComplex_one_X",
+        "HodgeLadder.hodgeFilteredDeRhamComplexOneXOneIso",
+        "HodgeLadder.hodgeFilteredDeRhamComplexOneIsoSingle",
+        "HodgeLadder.curveOneFormAddEquiv",
+        "HodgeLadder.curveOneFormClass",
+        "HodgeLadder.curveOneFormClass_apply",
+        "HodgeLadder.curveOneFormClass_injective",
+        "HodgeLadder.curveOneFormClass_surjective",
+        "HodgeLadder.curveOneFormClass_ne_zero",
+        "HodgeLadder.Tests.curveOneFormClass_ellipticOmega_ne_zero"
+      ],
+      "depends_on": [
+        "de-rham-functions-surjective-zero",
+        "rational-hypercohomology-equiv",
+        "elliptic-curve-witness",
+        "elliptic-omega"
+      ],
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/elliptic-curve-holomorphic-form.md (S3). For X smooth integral with hX : dim X.left = 1 (a hypothesis, no cast), curveOneFormClass X hX : Γ(X(ℂ), Ω¹) →+ ℍ¹(X; F¹Ω•) is the additive map of an additive bijection curveOneFormAddEquiv, so injective and onto. Steps: F¹Ω• ≅ Ω¹ placed in degree one (hodgeFilteredDeRhamComplexOneIsoSingle: upstream's stupid truncation vanishes below degree one, and Ω^q = 0 for q > dim = 1 by upstream's holomorphicDeRhamComplexInt_isZero_X_of_lt; general cochainIsoSingleOfIsZero); ℍ¹(X; F[-1]) ≃+ ℍ⁰(X; F[0]) by postcomposition with Mathlib's singleFunctors.shiftIso 1 0 1 (hypercohomologySingleShiftAddEquiv); ℍ⁰(X; F[0]) ≃+ Γ(X(ℂ), F) (hypercohomologyZeroAddEquivGlobalSections, rung de-rham-functions-surjective-zero). No sign: the shift is eqToHom in degree zero (singleFunctors_shiftIso_one_zero_hom_f_zero, rfl), and its derived form is Q of it followed by Q.commShiftIso 1 (singleShiftZeroOneIso_hom). Test on the plane cubic E (HodgeLadder.Tests.EllipticOmegaClass): the class of ω = dx/y (rung elliptic-omega) is nonzero in ℍ¹(E; F¹Ω•), so that group is nontrivial. The de Rham class of ω and F^1 H_dR^1(E) ≠ ⊥ are rungs curve-hodge-filtration-section and elliptic-curve-holomorphic-form (docs/sketches/curve-one-form-class.redteam.md, follow-ups). Red team: pass with changes (docs/sketches/curve-one-form-class.redteam.md)."
     },
     {
       "id": "elliptic-coordinate-functions",
