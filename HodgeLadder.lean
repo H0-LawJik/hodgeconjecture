@@ -293,3 +293,4 @@ public import HodgeLadder.Tests.EllipticUniformizationBijective
 public import HodgeLadder.Fibre.Prod
 public import HodgeLadder.Tests.FibrePullbackProdP1p1
 public import HodgeLadder.Tests.EllipticQuotientTorus
+public import HodgeLadder.Tests.EllipticCurveUniformization
