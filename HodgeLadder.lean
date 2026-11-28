@@ -260,3 +260,5 @@ public import HodgeLadder.Hodge.CurveHodgeFiltration
 public import HodgeLadder.Tests.EllipticOmegaClass
 public import HodgeLadder.Tests.SupportedPullbackTransportP1P1
 public import HodgeLadder.Fibre.Charts
+public import HodgeLadder.Normalization.AdaptedChart
+public import HodgeLadder.Tests.AdaptedChartP1p1
