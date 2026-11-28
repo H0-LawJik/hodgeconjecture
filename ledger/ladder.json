@@ -1392,16 +1392,29 @@
     {
       "id": "elliptic-uniformization-map",
       "title": "The map ℂ → ellipticCurve(ℂ): O on Λ and [℘ z : ℘′ z / 2 : 1] off Λ, equal to [℘/(℘′/2) : 1 : 1/(℘′/2)] on Λ ∪ {℘′ ≠ 0}, Λ-periodic, descended to ℂ ⧸ Λ",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Tests.EllipticUniformizationMap",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Tests.affineCoord_mem",
+        "HodgeLadder.Tests.infinityCoord_mem",
+        "HodgeLadder.Tests.uniformizationFun",
+        "HodgeLadder.Tests.uniformizationFun_of_mem",
+        "HodgeLadder.Tests.uniformizationFun_of_not_mem",
+        "HodgeLadder.Tests.uniformizationFun_eq_infinityPoint",
+        "HodgeLadder.Tests.uniformizationFun_add_mem",
+        "HodgeLadder.Tests.uniformizationQuot",
+        "HodgeLadder.Tests.uniformizationQuot_mk",
+        "HodgeLadder.Tests.uniformizationFun_half_ne_infinityPoint"
+      ],
       "depends_on": [
         "elliptic-lattice-scaled",
         "elliptic-curve-points"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U5); statements affineCoord_mem, infinityCoord_mem, uniformizationFun, uniformizationFun_of_mem, uniformizationFun_of_not_mem, uniformizationFun_eq_infinityPoint (hz : z ∈ Λ ∨ ℘′ z ≠ 0), uniformizationFun_add_mem, uniformizationQuot, uniformizationQuot_mk, all closed in scratch. Junk values: (℘, ℘′/2) = (0, 0) on Λ is the origin, so the map branches on Λ; the infinity-chart form is O wherever ℘′ = 0 by x/0 = 0, so its identity with the map needs the disjunct (false at c/2, test in the parent rung). Conventions row \"Uniformization Φ of E\". Size: medium (about 75 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U5); statements affineCoord_mem, infinityCoord_mem, uniformizationFun, uniformizationFun_of_mem, uniformizationFun_of_not_mem, uniformizationFun_eq_infinityPoint (hz : z ∈ Λ ∨ ℘′ z ≠ 0), uniformizationFun_add_mem, uniformizationQuot, uniformizationQuot_mk (rfl) in namespace HodgeLadder.Tests, with Λ, ℘, ℘′ those of Weierstrass.ellipticPeriods. Junk values: (℘, ℘′/2) = (0, 0) on Λ is the origin, so the map branches on Λ; the infinity-chart form is O wherever ℘′ = 0 by x/0 = 0, so its identity with the map needs the disjunct. Test uniformizationFun_half_ne_infinityPoint: at c/2 (∉ Λ, ℘′ = 0 since ℘′ is odd and Λ-periodic) the infinity-chart form is O while Φ(c/2) is an affine point; it lives in this module, and the parent rung elliptic-curve-uniformization cites it from here. Conventions row \"Uniformization Φ of E\". Size: medium (about 75 lines). No sign. Red team: docs/sketches/elliptic-curve-uniformization.redteam.md (statement pass; proof closed in scratch by the red team)."
     },
     {
       "id": "elliptic-uniformization-bijective",
