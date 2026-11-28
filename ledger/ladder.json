@@ -1518,15 +1518,42 @@
     {
       "id": "elliptic-curve-torus-data",
       "title": "Torus data on ellipticCurve(ℂ): T : C(ℝ × ℝ, ComplexPoint ellipticCurve) of period 1 in each variable and nowhere vanishing g₁, g₂ with gₖ ∘ T the two angle characters, the hypotheses of cup-odd-degree-transfer",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
-      "depends_on": [
-        "elliptic-curve-uniformization"
+      "module": "HodgeLadder.Tests.EllipticCurveTorusData",
+      "declarations": [
+        "HodgeLadder.Tests.ellipticTorusMap",
+        "HodgeLadder.Tests.ellipticAngleOne",
+        "HodgeLadder.Tests.ellipticAngleTwo",
+        "HodgeLadder.Tests.ellipticTorusMap_apply",
+        "HodgeLadder.Tests.ellipticTorusMap_one_left",
+        "HodgeLadder.Tests.ellipticTorusMap_one_right",
+        "HodgeLadder.Tests.ellipticAngleOne_ne_zero",
+        "HodgeLadder.Tests.ellipticAngleTwo_ne_zero",
+        "HodgeLadder.Tests.ellipticAngleOne_mk",
+        "HodgeLadder.Tests.ellipticAngleTwo_mk",
+        "HodgeLadder.Tests.ellipticAngleOne_torusMap",
+        "HodgeLadder.Tests.ellipticAngleTwo_torusMap",
+        "HodgeLadder.Tests.elliptic_curve_torus_data",
+        "HodgeLadder.Tests.ellipticTorusMap_zero",
+        "HodgeLadder.Tests.ellipticAngleOne_torusMap_half",
+        "HodgeLadder.Tests.ellipticAngleOne_torusMap_quarter",
+        "HodgeLadder.Tests.ellipticAngleTwo_torusMap_quarter",
+        "HodgeLadder.Tests.unitAngle_eq_fourier_one",
+        "HodgeLadder.Tests.ellipticTorusHomeo",
+        "HodgeLadder.Tests.ellipticAngleOne_eq_coordChar",
+        "HodgeLadder.Tests.ellipticAngleTwo_eq_coordChar",
+        "HodgeLadder.Tests.rationalCohomology_sheafWindingClass_angleOne",
+        "HodgeLadder.Tests.rationalCohomology_sheafWindingClass_angleTwo"
       ],
-      "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C4. Proposed in docs/sketches/cup-odd-degree-test.md §5 (same id, adopted); closes cup-odd-degree-test. Failed so far: nothing (new). Size: small."
+      "depends_on": [
+        "elliptic-curve-uniformization",
+        "elliptic-quotient-torus"
+      ],
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. T = ellipticTorusMap, (s, t) ↦ Φ (ψ⁻¹ (s, t)) with Φ = ellipticUniformization and ψ = ellipticQuotientTorus, so T (s, t) = Φ (mk (sc + t·ic)) (ellipticTorusMap_apply); period 1 in each variable from (1 : ℝ / ℤ) = 0. g₁ = ellipticAngleOne, g₂ = ellipticAngleTwo: θ ∘ pr_k ∘ ψ ∘ Φ.symm with θ = AddCircle.toCircle on ℝ / ℤ coerced to ℂ (unit circle, so nowhere zero); g₁ (Φ (mk z)) = exp (2πi Re z / c), g₂ (Φ (mk z)) = exp (2πi Im z / c) (ellipticAngleOne_mk, ellipticAngleTwo_mk). Along T: g₁ (T p) = exp (twoPiI * p.1), g₂ (T p) = exp (twoPiI * p.2), syntactically the hypotheses h₁, h₂ of HodgeLadder.Cup.torusEval_cup_sheafWinding; one-Prop form elliptic_curve_torus_data : ∃ T g₁ g₂, hT₁ ∧ hT₂ ∧ hg₁ ∧ hg₂ ∧ h₁ ∧ h₂. Sign: orientation exp (+2πi s), the one cup-odd-degree-transfer asks for; sign tests g₁ (T (1/4, 0)) = i and g₂ (T (0, 1/4)) = i (the conjugate character gives −i). Tests: T (0, 0) = ellipticCurveInfinity, g₁ (T (1/2, 0)) = −1. Plan: docs/notes/2026-11-27-t1-plan.md, node C4. Proposed in docs/sketches/cup-odd-degree-test.md §5 (same id, adopted); supplies the torus data for cup-odd-degree-test, which closes by cup_sheafWinding_ne_zero applied to these declarations. Size: small. Bridge (red team O1, O2): unitAngle = fourier 1 (unitAngle_eq_fourier_one, by fourier_one); ellipticTorusHomeo = Φ.symm.trans ψ : TopCat.of E(ℂ) ≃ₜ Torus.torus 2, gₖ = Torus.coordChar k ∘ h by rfl, and Ψ (sheafWindingClass gₖ) = Torus.homeoWinding h k for k = 0, 1, so C4 and C7 name the same classes with g₁ ↔ index 0. Red team: pass with changes (docs/sketches/elliptic-curve-torus-data.redteam.md); conventions row \"Torus data on E\"."
     },
     {
       "id": "pullback-singular-naturality",
@@ -2290,10 +2317,12 @@
         "curve-hodge-filtration-proper",
         "elliptic-curve-torus-data",
         "cup-odd-degree-transfer",
-        "de-rham-cup-exact"
+        "de-rham-cup-exact",
+        "de-rham-injective",
+        "elliptic-curve-witness"
       ],
       "contributors": [],
-      "note": "Optional change O2 of docs/sketches/curve-one-form-class.redteam.md, posted by the red team of elliptic-curve-holomorphic-form (finding 8). With D5 (F^1 H_dR^1(E) ≠ ⊥, checked) this is the two-sided check that upstream's F¹ on H¹ of E is proper, the vacuity guard the T1 instance weil-elliptic-square lacks: the instance would hold for a degenerate reason if F¹ were ⊤. Route: hodgeFiltration_one_one_ne_top_of_cup with x, y the de Rham images ι (sheafWindingClass g₁), ι (sheafWindingClass g₂) of the torus data; deRhamCup x y 2 = ι (x₁ ∪ x₂) by fieldToDeRhamCohomology_cup, nonzero by cup_sheafWinding_ne_zero and fieldToDeRhamCohomology_rat_injective; general form hodgeFiltration_one_one_ne_top_of_torus (elaborated, finding 8 of that red team). Instances at E: IsProjective.complexPoint_t2Space, ComplexPoint.openParacompactSpace. Size: small once elliptic-curve-torus-data is checked. No sign. Not yet a dimension count: finrank F^1 H_dR^1(E) = 1 needs a ℂ-structure on Γ(Ω¹) and finrank H_dR^1(E) = 2 (elliptic-curve-cohomology), no rung."
+      "note": "Optional change O2 of docs/sketches/curve-one-form-class.redteam.md, posted by the red team of elliptic-curve-holomorphic-form (finding 8). With D5 (F^1 H_dR^1(E) ≠ ⊥, checked) this is the two-sided check that upstream's F¹ on H¹ of E is proper, the vacuity guard the T1 instance weil-elliptic-square lacks: the instance would hold for a degenerate reason if F¹ were ⊤. Route: hodgeFiltration_one_one_ne_top_of_cup with x, y the de Rham images ι (sheafWindingClass g₁), ι (sheafWindingClass g₂) of the torus data; deRhamCup x y 2 = ι (x₁ ∪ x₂) by fieldToDeRhamCohomology_cup, nonzero by cup_sheafWinding_ne_zero and fieldToDeRhamCohomology_rat_injective; general form hodgeFiltration_one_one_ne_top_of_torus (elaborated, finding 8 of that red team). Instances at E: IsProjective.complexPoint_t2Space, ComplexPoint.openParacompactSpace. Size: small once elliptic-curve-torus-data is checked. No sign. Not yet a dimension count: finrank F^1 H_dR^1(E) = 1 needs a ℂ-structure on Γ(Ω¹) and finrank H_dR^1(E) = 2 (elliptic-curve-cohomology), no rung. 2026-11-28: the proof also uses de-rham-injective (fieldToDeRhamCohomology_rat_injective) and elliptic-curve-witness (dim_ellipticCurve); closure elaborated in docs/sketches/elliptic-curve-torus-data.redteam.md, finding 6."
     },
     {
       "id": "elliptic-curve-h1-eigen",
@@ -3405,10 +3434,11 @@
       "declarations": [],
       "depends_on": [
         "cup-singular-comparison-absolute",
-        "elliptic-curve-torus-data"
+        "elliptic-curve-torus-data",
+        "cup-odd-degree-transfer"
       ],
       "contributors": [],
-      "note": "Red-team change: the smallest test that sees the sign (−1)^{pq} with p, q odd and rules out a square-zero product in positive degree. 2026-11-26: the weaker companion cup-odd-degree-gm2 is checked (𝔾ₘ², affine), through torus-cycle-pairing, winding-torus-cup and cup-odd-degree-transfer. This rung stays open: no curve of positive genus or abelian surface exists at the pin with the torus data cup-odd-degree-transfer asks for. Missing pieces and proposed sub-rungs (elliptic-curve-witness, elliptic-curve-uniformization, elliptic-curve-torus-data): docs/sketches/cup-odd-degree-test.md. Kill criterion (red team): mark dead when elliptic-curve-uniformization reaches needs-split (three releases) and the counting sub-rung out of the split is itself released. 2026-11-27: the elliptic sub-rungs of the sketch are in the ledger (elliptic-curve-witness, split into plane-cubic-subscheme, elliptic-curve-smooth, elliptic-curve-integral; elliptic-curve-points; elliptic-curve-uniformization; elliptic-curve-torus-data), shared with the T1 chain of docs/notes/2026-11-27-t1-plan.md; this rung now depends on elliptic-curve-torus-data, which supplies the hypotheses of cup-odd-degree-transfer on the plane cubic y²z = x³ − xz²."
+      "note": "Red-team change: the smallest test that depends on the sign (−1)^{pq} with p, q odd and rules out a square-zero product in positive degree. 2026-11-26: the weaker companion cup-odd-degree-gm2 is checked (𝔾ₘ², affine), through torus-cycle-pairing, winding-torus-cup and cup-odd-degree-transfer. Missing pieces and proposed sub-rungs (elliptic-curve-witness, elliptic-curve-uniformization, elliptic-curve-torus-data): docs/sketches/cup-odd-degree-test.md. Kill criterion (red team): mark dead when elliptic-curve-uniformization reaches needs-split (three releases) and the counting sub-rung out of the split is itself released. 2026-11-27: the elliptic sub-rungs of the sketch are in the ledger (elliptic-curve-witness, split into plane-cubic-subscheme, elliptic-curve-smooth, elliptic-curve-integral; elliptic-curve-points; elliptic-curve-uniformization; elliptic-curve-torus-data), shared with the T1 chain of docs/notes/2026-11-27-t1-plan.md; this rung now depends on elliptic-curve-torus-data, which supplies the hypotheses of cup-odd-degree-transfer on the plane cubic y²z = x³ − xz². 2026-11-28: elliptic-curve-torus-data supplies the torus data on ellipticCurve; the closure by cup_sheafWinding_ne_zero (with a local ParacompactSpace instance from openParacompactSpace ellipticCurve) is elaborated in docs/sketches/elliptic-curve-torus-data.redteam.md, finding 5."
     },
     {
       "id": "torus-cycle-pairing",
