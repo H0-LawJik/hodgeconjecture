@@ -6533,16 +6533,32 @@
     },
     {
       "id": "holomorphic-adapted-chart",
-      "title": "At every point of Z(ℂ) ∖ Z_sing(ℂ) there is a holomorphic chart of X adapted to Z in the format of cycle-class-germ: e : X(ℂ) ⇀ ℂ^m × ℂ^p, e followed by a ℂ-linear L in the ω-maximal atlas, Z = {(e ·).2 = 0} on e.source",
-      "status": "open",
+      "title": "At every point of Z(ℂ) ∖ Z_sing(ℂ) there is a holomorphic chart of X adapted to Z in the format of cycle-class-germ: e : X(ℂ) ⇀ ℂ^{d−p} × ℂ^p, e followed by a ℂ-linear L in the ω-maximal atlas, Z = {(e ·).2 = 0} on e.source",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Normalization.AdaptedChart",
-      "declarations": [],
-      "depends_on": [
-        "cycle-class-germ"
+      "declarations": [
+        "HodgeLadder.Normalization.exists_holomorphicAdaptedChart",
+        "HodgeLadder.Normalization.exists_adaptedChart_of_smoothLocus",
+        "HodgeLadder.Normalization.biAnalyticRestrict_trans_mem_contDiffGroupoid",
+        "HodgeLadder.Normalization.exists_mem_support_inter_smoothSupportAmbientOpen",
+        "HodgeLadder.Normalization.exists_transport_supportedClass_eq_chartNormalProjectionCoclass",
+        "HodgeLadder.Normalization.exists_mem_source_not_mem_of_adapted",
+        "HodgeLadder.Tests.mem_smoothSupportAmbientOpen_p1p1FibreFst",
+        "HodgeLadder.Tests.exists_holomorphicAdaptedChart_p1p1FibreFst",
+        "HodgeLadder.Tests.p1p1CornerPoint_mem_p1p1FibreFst",
+        "HodgeLadder.Tests.exists_holomorphicAdaptedChart_p1p1CornerPoint",
+        "HodgeLadder.Tests.exists_holomorphicAdaptedChart_p1p1CornerPoint_nondegenerate",
+        "HodgeLadder.Tests.exists_transport_eq_chartNormalProjectionCoclass_p1p1FibreFst"
       ],
-      "contributors": [],
-      "note": "Red team on fibre-class-pullback, finding 11 (FC5(d)). The construction exists inside germ_smoothSupportSection_eq (HodgeLadder/Normalization/Germ.lean): upstream's closedImmersionHolomorphicFlatteningChart for the smooth-locus lift, in the maximal atlas by lift_mem_maximalAtlas_smoothSupportAmbient; extract it as a lemma and cast the normal dimension dim X − m to p. Write it in a new leaf module; do not edit Germ.lean (frozen hub). Gives the general non-vacuity of cycle-class-germ's hypotheses (adaptedChart_closedPoint and adaptedChart_genericPoint cover p = dim X and p = 0 only). Input to smooth-tied-charts."
+      "depends_on": [
+        "cycle-class-germ",
+        "p1p1-fibres-transversal"
+      ],
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. exists_holomorphicAdaptedChart (x) (hx : Order.coheight x = p) (y) (hyZ : y ∈ Z) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen X x) : ∃ e : OpenPartialHomeomorph (ComplexPoint X) ((Fin (dim X.left - p) → ℂ) × (Fin p → ℂ)), ∃ L : _ ≃L[ℂ] (Fin (dim X.left) → ℂ), e.trans L ∈ IsManifold.maximalAtlas 𝓘(ℂ, Fin (dim X.left) → ℂ) ω ∧ (∀ z ∈ e.source, z ∈ Z ↔ (e z).2 = 0) ∧ y ∈ e.source: the hypotheses he, hS, hy of transport_supportedClass_eq_chartNormalProjectionCoclass with E = ℂ^{d−p}. Construction duplicated from the proof of germ_smoothSupportSection_eq (Germ.lean is not edited): upstream's closedImmersionHolomorphicFlatteningChart of the smooth locus in X ∖ Z_sing, lifted along cycleComponentSmoothClosedLiftAmbientMap; exists_adaptedChart_of_smoothLocus at tangent dimension m, normal dimension q = dim X − m; normal dimension cast by upstream cycleComponentSmoothClosedLift_codimension. Full atlas condition (the proof in Germ.lean used analyticity of transitions at one point only): the flattening chart is localChart then biAnalyticRestrict of closedImmersionNormalCoordinateChange, restricted to an open; biAnalyticRestrict_trans_mem_contDiffGroupoid (bi-analytic restriction then a continuous linear equivalence is in contDiffGroupoid ω), then trans_mem_maximalAtlas, restr_mem_maximalAtlas, lift_mem_maximalAtlas_smoothSupportAmbient. L = ContinuousLinearEquiv.ofFinrankEq. No sign enters (existence of charts). Non-vacuity: exists_mem_support_inter_smoothSupportAmbientOpen (Z ∩ U has a point on every component) and exists_transport_supportedClass_eq_chartNormalProjectionCoclass (cycle-class-germ's identity holds near every point of Z ∩ U, every codimension); test HodgeLadder.Tests.AdaptedChartP1p1 at p = 1, d = 2 on the fibre {∞} × ℙ¹ (every point of the fibre, the corner (∞, ∞), and the germ identity there). Degeneracy test (red team finding 6): exists_mem_source_not_mem_of_adapted (for p ≥ 1 an adapted chart with a source point has a source point off Z, from e.open_target), instance exists_holomorphicAdaptedChart_p1p1CornerPoint_nondegenerate. Red team docs/sketches/holomorphic-adapted-chart.redteam.md, pass with changes. Input to smooth-tied-charts. Drift list: closedImmersionHolomorphicFlatteningChart (unfolded by rfl), closedImmersionStandardFlatteningChart, closedImmersionNormalCoordinateChange, OpenPartialHomeomorph.biAnalyticRestrict, biAnalyticRestrict_mem_source_iff, biAnalyticRestrict_symm_apply, closedImmersionHolomorphicFlatteningChart_mem_range_iff, closedImmersionHolomorphicFlatteningChart_mem_source, cycleComponentSmoothClosedLiftAmbientMap_support, cycleComponentSmoothClosedLiftAmbientMap_imageOpen, cycleComponentSmoothClosedLiftAmbientMap_isOpenEmbedding, cycleComponentSmoothLocusOver_hom_smoothOfRelativeDimension, cycleComponentSmoothClosedLift_codimension, cycleComponentSmoothLocusOver_nonempty (upstream Other)."
     },
     {
       "id": "smooth-tied-charts",
