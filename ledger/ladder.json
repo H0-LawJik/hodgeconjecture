@@ -6899,20 +6899,36 @@
     {
       "id": "fibre-class-pullback-iso",
       "title": "An isomorphism φ : X′ ≅ X over ℂ pulls [Z] back to [φ⁻¹ Z], exact, sign +",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.Iso",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.pullbackCoh_cycleComponentSheafClass_of_iso",
+        "HodgeLadder.Fibre.pullbackCoh_cycleComponentSheafClass_of_iso_inv",
+        "HodgeLadder.Fibre.coheight_inv_left",
+        "HodgeLadder.Fibre.preimage_closure_singleton_of_iso",
+        "HodgeLadder.contMDiff_pointMap",
+        "HodgeLadder.isoMapHomeomorph_trans_mem_maximalAtlas",
+        "HodgeLadder.Fibre.map_mem_smoothSupportAmbientOpen_of_iso",
+        "HodgeLadder.Tests.fibreSectionFst_comp_braiding_inv",
+        "HodgeLadder.Tests.braiding_inv_p1p1FibreFst",
+        "HodgeLadder.Tests.preimage_braiding_closure_p1p1FibreFst",
+        "HodgeLadder.Tests.pullbackCoh_braiding_p1p1FibreFst",
+        "HodgeLadder.Tests.pullbackCoh_braiding_p1p1FibreFst_ne_neg"
+      ],
       "depends_on": [
         "fibre-preimage-support",
         "cycle-component-lift",
         "smooth-locus-retract",
         "holomorphic-adapted-chart",
         "fibre-class-pullback-charts",
-        "p1p1-point-class-nonzero"
+        "p1p1-point-class-nonzero",
+        "fibre-class-pullback-p1p1"
       ],
-      "contributors": [],
-      "note": "Sketch ST6; red team findings 2, 9, 16. pullbackCoh_cycleComponentSheafClass_of_iso (φ : X′ ≅ X) (x x′) (hx hx′) (hpre : ⇑φ.hom.left ⁻¹' closure {x} = closure {x′}) : pullbackCoh φ.hom (2 * p) (cycleComponentSheafClass X x hx) = cycleComponentSheafClass X′ x′ hx′. Also preimage_closure_singleton_of_iso (φ) (x) : ⇑φ.hom.left ⁻¹' closure {x} = closure {φ.inv.left x} (closed in scratch, five lines). Route: iso lifts of the cycle components (cycle-component-lift), smooth loci matched by smooth-locus-retract with σ the inverse lift, e′ = e ∘ Point.map φ in the ω-maximal atlas by upstream analyticAt_localChart_symm_map for φ and φ⁻¹, FC2. Test HodgeLadder.Tests.pullbackCoh_braiding_p1p1FibreFst (σ^*[{∞} × ℙ¹] = [ℙ¹ × {∞}], no hypothesis, both classes nonzero). Input to weil-space option O2. Conventions row Factor swap and the second projection. 150–250 lines."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Sketch ST6; red team findings 2, 9, 16. pullbackCoh_cycleComponentSheafClass_of_iso (φ : X′ ≅ X) (x x′) (hx hx′) (hpre : ⇑φ.hom.left ⁻¹' closure {x} = closure {x′}) : pullbackCoh φ.hom (2 * p) (cycleComponentSheafClass X x hx) = cycleComponentSheafClass X′ x′ hx′. Also preimage_closure_singleton_of_iso (φ) (x) : ⇑φ.hom.left ⁻¹' closure {x} = closure {φ.inv.left x} (closed in scratch, five lines). Route: iso lifts of the cycle components (cycle-component-lift), smooth loci matched by smooth-locus-retract with σ the inverse lift, e′ = e ∘ Point.map φ in the ω-maximal atlas by upstream analyticAt_localChart_symm_map for φ and φ⁻¹, FC2. Test HodgeLadder.Tests.pullbackCoh_braiding_p1p1FibreFst (σ^*[{∞} × ℙ¹] = [ℙ¹ × {∞}], no hypothesis, both classes nonzero). Input to weil-space option O2. Conventions row Factor swap and the second projection. 150–250 lines. Checked 2026-11-28: HodgeLadder.Fibre.Iso (pullbackCoh_cycleComponentSheafClass_of_iso by FC2 at d = d' = dim X, with X' smooth of relative dimension dim X through X'.hom = φ.hom.left ≫ X.hom; preimage_closure_singleton_of_iso; HodgeLadder.contMDiff_pointMap, Point.map of a morphism is holomorphic, from upstream analyticAt_localChart_symm_map, and HodgeLadder.isoMapHomeomorph_trans_mem_maximalAtlas, e ∘ φ in the ω-maximal atlas, both in the leaf HodgeLadder.General.PointMapAnalytic (red team O2); map_mem_smoothSupportAmbientOpen_of_iso, the cycle-component lifts l, l′ with l′ ≫ l = 𝟙 and mem_smoothLocus_of_retract_of_comp_eq). The tie (e (φ z)).2 = (e′ z).2 holds by rfl. Test module HodgeLadder.Tests.BraidingP1p1: hpre for the swap by preimage_closure_singleton_of_iso and fibreSectionFst ≫ σ.inv = fibreSectionSnd (prod.hom_ext), so σ^*[{∞} × ℙ¹] = [ℙ¹ × {∞}] with no hypothesis, and σ^*[{∞} × ℙ¹] ≠ -[ℙ¹ × {∞}] (sign check, from p1p1FibreSnd_class_ne_zero of fibre-class-pullback-p1p1, added to depends_on). Sign +1, no scalar. Red team 2026-11-28 (docs/sketches/fibre-class-pullback-iso.redteam.md): pass with changes; R1 to R4 applied (conventions rows Factor swap and Tied chart pair, ST7 coheight input, merge with main), O1 (coheight_inv_left by Order.coheight_orderIso, and the hypothesis-free pullbackCoh_cycleComponentSheafClass_of_iso_inv : φ^*[x] = [φ.inv.left x]) and O2 (the chart lemmas moved to a low-layer leaf)."
     },
     {
       "id": "fibre-class-pullback-prod-snd",
@@ -6928,7 +6944,7 @@
         "prod-fibre-point-preimage"
       ],
       "contributors": [],
-      "note": "Sketch ST7; red team findings 9, 16. pullbackCoh_cycleComponentSheafClass_prodSnd (w : Y.left) (x′ : (X ⨯ Y).left) (hw hx′) (hpre : ⇑(prod.snd : X ⨯ Y ⟶ Y).left ⁻¹' closure {w} = closure {x′}) : pullbackCoh prod.snd (2 * p) (cycleComponentSheafClass Y w hw) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, with no binder [IsIntegral (Y ⨯ X).left] (derived in four lines by isIntegral_of_isOpenImmersion; red team change 4). Route: prod.snd = (prod.braiding X Y).hom ≫ prod.fst, pullbackCoh_comp, fibre-class-pullback-prod on Y ⨯ X at (prod.braiding X Y).hom.left x′, fibre-class-pullback-iso with preimage_closure_singleton_of_iso. Test: the pr₂ instance on ℙ¹ × ℙ¹ (pr₂^*[∞] = [ℙ¹ × {∞}], hpre by preimage_snd_closure_infty). With fibre-class-pullback-prod this is a second route to fibre-class-pullback-p1p1. 40–80 lines."
+      "note": "Sketch ST7; red team findings 9, 16. pullbackCoh_cycleComponentSheafClass_prodSnd (w : Y.left) (x′ : (X ⨯ Y).left) (hw hx′) (hpre : ⇑(prod.snd : X ⨯ Y ⟶ Y).left ⁻¹' closure {w} = closure {x′}) : pullbackCoh prod.snd (2 * p) (cycleComponentSheafClass Y w hw) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, with no binder [IsIntegral (Y ⨯ X).left] (derived in four lines by isIntegral_of_isOpenImmersion; red team change 4). Route: prod.snd = (prod.braiding X Y).hom ≫ prod.fst, pullbackCoh_comp, fibre-class-pullback-prod on Y ⨯ X at (prod.braiding X Y).hom.left x′, fibre-class-pullback-iso with preimage_closure_singleton_of_iso. Test: the pr₂ instance on ℙ¹ × ℙ¹ (pr₂^*[∞] = [ℙ¹ × {∞}], hpre by preimage_snd_closure_infty). With fibre-class-pullback-prod this is a second route to fibre-class-pullback-p1p1. 40–80 lines. Coheight input (red team of fibre-class-pullback-iso, finding 8): ST5 is applied at t = (prod.braiding X Y).hom.left x′ and needs Order.coheight t = p; it follows from Mathlib Order.coheight_orderIso with the order isomorphism (Scheme.homeoOfIso _).symm (Scheme.le_iff_specializes, IsInducing.specializes_iff), `HodgeLadder.Fibre.coheight_inv_left`. With ST5 as a hypothesis the composition closes in scratch in about 20 lines."
     },
     {
       "id": "smooth-relative-dimension",
