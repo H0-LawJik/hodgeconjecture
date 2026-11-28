@@ -1,0 +1,10 @@
+# Handoff 2026-11-28: `lattice-fundamental-rectangle`
+
+- Checked: `HodgeLadder/Period/FundamentalRectangle.lean`, imported from `HodgeLadder.lean`, Mathlib only (`Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass`, `Mathlib.Topology.Algebra.Module.Cardinality`) plus `HodgeLadder.Period.Pair.Normalize` for the test pairs. Sub-rung 5 of `docs/sketches/weierstrass-two-to-one.md`, statement as posted (`exists_fundamental_rect`).
+- Unique shift for every corner `a` (`existsUnique_shift_mem_Ico`): `n` from `existsUnique_add_zsmul_mem_Ico` with period `Im ω₂`, then `m` with period `1` after the shear `n Re ω₂`; uniqueness compares lattice points directly, so ℝ-independence is not needed.
+- Boundary clause (`exists_boundary_avoids`): the corners to avoid have `a.re ∈ {(s − l).re, (s − l).re − 1}` or `a.im ∈ {(s − l).im, (s − l).im − Im ω₂}` for `s ∈ S`, `l ∈ Λ`, a countable union (`lattice_countable`, a wrapper of `countable_of_Lindelof_of_discrete`), whose complement is dense (`exists_real_notMem`, a wrapper of `Set.Countable.dense_compl`).
+- Counting forms for `weierstrass-order-sum`: `shift_mem_Ico_iff`, `eq_of_sub_mem_lattice`, `mem_Ioo_of_boundary_avoids`, and at the corner in hand `mem_Ioo_representatives` (Λ-invariant S) and `existsUnique_lattice_mem_Ioo` (0 ∈ S) (finding 4 (c), (d) of the `rect-periodic` red team; red team probes P1, P2).
+- Tests: `(1, i)` and the sheared `(1, 1/2 + i)` with exact shifts; the vertical guess `−ω₂` misses at the sheared pair; `(1, −i)` and `(2, i)` show `h₂` and `h₁` are used; `S = Λ` gives an interior lattice point; `S = univ` admits no corner and `a = 0` fails for `S = {0}`.
+- No sign or normalization convention. Elaboration about 4.5 s wall for the file.
+- Red team: pass with changes (docs/sketches/lattice-fundamental-rectangle.redteam.md): gaps row names `ZSpan.fundamentalDomain` and the two Mathlib one-liners, `Topology/Algebra/Module/Cardinality.lean` on the bump line, consumer recipe in the `weierstrass-order-sum` note; O1 to O3 applied.
+- Next: `weierstrass-order-sum` once `rect-argument-principle` lands.
