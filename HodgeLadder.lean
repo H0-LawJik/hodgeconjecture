@@ -235,6 +235,7 @@ public import HodgeLadder.Tests.EllipticCurvePoints
 public import HodgeLadder.Period.Pair.Normalize
 public import HodgeLadder.Period.FundamentalRectangle
 public import HodgeLadder.Rect.Winding
+public import HodgeLadder.Rect.ArgumentPrinciple
 public import HodgeLadder.General.WeierstrassSurjective
 public import HodgeLadder.Rect.Periodic
 public import HodgeLadder.Supported.PullbackSection
