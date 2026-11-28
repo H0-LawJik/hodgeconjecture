@@ -116,7 +116,7 @@ theorem supportedEquivPair_of_named (Z) (β : H_[Z]^p(X; ℚ)) (y : RelCochain X
       (relativeDualCochainCohomologyEquiv ℚ (openInclusionPair (TopCat.of (ComplexPoint X)) (Opens.infLELeft ⊤ Z.compl)) p
         ((ShortComplex.mapHomologyIso ((relativeDualCochainShortComplexInt ℚ (openInclusionPair (TopCat.of (ComplexPoint X))
           (Opens.infLELeft ⊤ Z.compl))).X₁.sc p) (forget₂ (ModuleCat ℚ) AddCommGrpCat)).hom (cls _ (p : ℤ) ((p : ℤ) + 1) (by simp) y hy)))
--- test (HodgeLadder.Tests.SupportedPullbackTransport), with attribute [local instance] p1p1_openParacompactSpace
+-- test (HodgeLadder.Tests.SupportedPullbackTransportP1P1, a new leaf; checked), with attribute [local instance] p1p1_openParacompactSpace
 theorem supportedPullback_fst_infty_ne_zero : supportedPullback (prod.fst : p1p1 ⟶ projectiveLine)
     (cycleComponentAnalyticClosedSupport projectiveLine infty) (cycleComponentAnalyticClosedSupport p1p1 p1p1FibreFst)
     (fun z hz => (map_fst_mem_infty_support_iff z).mp hz) (2 * 1)
