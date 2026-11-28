@@ -6642,13 +6642,17 @@
     {
       "id": "fibre-preimage-support",
       "title": "On complex points, g⁻¹ closure {x} = closure {x′} on scheme points gives g⁻¹ Z(ℂ) = Z′(ℂ)",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.Preimage",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.preimage_cycleComponentAnalyticClosedSupport"
+      ],
       "depends_on": [],
-      "contributors": [],
-      "note": "Sketch docs/sketches/smooth-tied-charts.md (ST0); red team docs/sketches/smooth-tied-charts.redteam.md. preimage_cycleComponentAnalyticClosedSupport (g : X′ ⟶ X) (x x′) (hpre : ⇑g.left ⁻¹' closure {x} = closure {x′}) : ⇑(Point.continuousMap g) ⁻¹' (cycleComponentAnalyticClosedSupport X x : Set _) = cycleComponentAnalyticClosedSupport X′ x′, an equality; closed in scratch in four lines by upstream Point.underlying_map (rfl). Supplies hZ of fibre-class-pullback-charts. No sign."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28, statement as posted. Sketch docs/sketches/smooth-tied-charts.md (ST0); red team docs/sketches/smooth-tied-charts.redteam.md. preimage_cycleComponentAnalyticClosedSupport (g : X′ ⟶ X) (x x′) (hpre : ⇑g.left ⁻¹' closure {x} = closure {x′}) : ⇑(Point.continuousMap g) ⁻¹' (cycleComponentAnalyticClosedSupport X x : Set _) = cycleComponentAnalyticClosedSupport X′ x′, an equality; four-line proof by upstream Point.underlying_map (rfl) and hpre. Standard axioms (tools/check.py) at 2ead713; the module imports only upstream SmoothClosedLift. Non-vacuity example in the module: generic points satisfy hpre for every g (codimension zero, a weak test; positive codimension is prod-fibre-point-preimage). Supplies hZ of fibre-class-pullback-charts. No sign. Drift list: Point.underlying_map, cycleComponentAnalyticClosedSupport, cycleComponentSupport."
     },
     {
       "id": "cycle-component-lift",
