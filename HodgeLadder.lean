@@ -258,6 +258,7 @@ public import HodgeLadder.General.SingleComplex
 public import HodgeLadder.Hodge.CurveOneFormClass
 public import HodgeLadder.Hodge.CurveHodgeFiltration
 public import HodgeLadder.Tests.EllipticOmegaClass
+public import HodgeLadder.Tests.EllipticHodgeFiltration
 public import HodgeLadder.Tests.SupportedPullbackTransportP1P1
 public import HodgeLadder.Fibre.Charts
 public import HodgeLadder.Normalization.AdaptedChart
