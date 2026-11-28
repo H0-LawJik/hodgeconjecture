@@ -1332,13 +1332,20 @@
     {
       "id": "weierstrass-pole-limits",
       "title": "For every PeriodPair L and l₀ ∈ L.lattice: meromorphicOrderAt L.derivWeierstrassP l₀ = -3, ℘/℘′ → 0 and (℘′)⁻¹ → 0 along 𝓝[≠] l₀, and eventually z ∉ L.lattice ∧ ℘′ z ≠ 0 on 𝓝[≠] l₀",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Weierstrass.Pole",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.order_derivWeierstrassP",
+        "HodgeLadder.tendsto_weierstrassP_div_derivWeierstrassP",
+        "HodgeLadder.tendsto_inv_derivWeierstrassP",
+        "HodgeLadder.eventually_derivWeierstrassP_ne_zero"
+      ],
       "depends_on": [],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U2); statements order_derivWeierstrassP, tendsto_weierstrassP_div_derivWeierstrassP, tendsto_inv_derivWeierstrassP, eventually_derivWeierstrassP_ne_zero, all closed in scratch. Order −3 by meromorphicOrderAt_eq_int_iff with g = (z − l₀)³ ℘′_{except l₀} − 2 (derivWeierstrassPExcept_sub, analyticAt_derivWeierstrassPExcept), like Mathlib's order_weierstrassP; then meromorphicOrderAt_div, meromorphicOrderAt_inv (orders 1 and 3), tendsto_zero_of_meromorphicOrderAt_pos, tendsto_cobounded_of_meromorphicOrderAt_neg. Conventions row \"Divisor and logarithmic derivative\" (order of a pole negative). General lemma kept local: row in docs/gaps.md. Size: small (about 40 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. For L : PeriodPair, l₀ : ℂ, h : l₀ ∈ L.lattice: order_derivWeierstrassP : meromorphicOrderAt L.derivWeierstrassP l₀ = -3; tendsto_weierstrassP_div_derivWeierstrassP : Tendsto (fun z ↦ L.weierstrassP z / L.derivWeierstrassP z) (𝓝[≠] l₀) (𝓝 0); tendsto_inv_derivWeierstrassP : Tendsto (fun z ↦ (L.derivWeierstrassP z)⁻¹) (𝓝[≠] l₀) (𝓝 0); eventually_derivWeierstrassP_ne_zero : ∀ᶠ z in 𝓝[≠] l₀, z ∉ L.lattice ∧ L.derivWeierstrassP z ≠ 0. Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U2); statements order_derivWeierstrassP, tendsto_weierstrassP_div_derivWeierstrassP, tendsto_inv_derivWeierstrassP, eventually_derivWeierstrassP_ne_zero, all closed in scratch. Order −3 by meromorphicOrderAt_eq_int_iff with g = (z − l₀)³ ℘′_{except l₀} − 2 (derivWeierstrassPExcept_sub, analyticAt_derivWeierstrassPExcept), like Mathlib's order_weierstrassP; then meromorphicOrderAt_div, meromorphicOrderAt_inv (orders 1 and 3), tendsto_zero_of_meromorphicOrderAt_pos, tendsto_cobounded_of_meromorphicOrderAt_neg. Conventions row \"Divisor and logarithmic derivative\" (order of a pole negative). General lemma kept local: row in docs/gaps.md. Size: small (about 40 lines). Checked: HodgeLadder/Weierstrass/Pole.lean, imports only Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass. Red team: docs/sketches/elliptic-curve-uniformization.redteam.md (statement pass; proof closed in scratch by the red team)."
     },
     {
       "id": "elliptic-lattice-scaled",
