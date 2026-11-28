@@ -1305,21 +1305,132 @@
       "note": "Checked 2026-11-28. weierstrassP_two_to_one (L : PeriodPair) : (∀ z w : ℂ, z ∉ L.lattice → w ∉ L.lattice → (L.weierstrassP z = L.weierstrassP w ↔ z - w ∈ L.lattice ∨ z + w ∈ L.lattice)) ∧ ∀ c : ℂ, ∃ z ∉ L.lattice, L.weierstrassP z = c, for every PeriodPair; the two conjuncts are weierstrassP_eq_iff and weierstrassP_surjOn (sketch statements unchanged). Proof of the forward direction (red team of weierstrass-order-sum, Appendix): for ω₁ = 1, Im ω₂ > 0 take F from weierstrassP_sub_order_sum at c = ℘ w and representatives u, u', v of w, −w, z; if 2w ∈ Λ then ℘′ w = 0 (derivWeierstrassP_eq_zero_of_two_mul_mem), the divisor at u equals that at w (divisor_weierstrassP_sub_add_coe) and is at least 2 (two_le_divisor_of_two_mul_mem), so F = {u} by add_card_erase_le_of_sum_eq_two; otherwise u ≠ u' and F has no third element; the general pair by Period.exists_normalized. Reverse direction by weierstrassP_add_coe and weierstrassP_neg. Tests: weierstrassP_sub_order_sum_half (at c = ℘(1/2), F.card = 1) and weierstrassP_half_ne (℘(ω₁/2) ≠ ℘(ω₂/2) for every pair, by mul_ω₁_add_mul_ω₂_mem_lattice at (1/2, ∓1/2); fails without the forward direction). Junk value ℘ = 0 on Λ excluded by z, w ∉ Λ. Plan: docs/notes/2026-11-27-t1-plan.md, node C2; sketch docs/sketches/weierstrass-two-to-one.md (sub-rung 8 and parent). Zeros of ℘′ (red team): two_le_divisor_of_derivWeierstrassP_eq_zero (order at least 2 where ℘′ = 0), derivWeierstrassP_eq_zero_iff (for w ∉ Λ, ℘′ w = 0 ↔ 2w ∈ Λ, from the order sum at c = ℘ w: otherwise the classes of ±w would give at least 3) and weierstrassP_derivWeierstrassP_eq_iff (for z, w ∉ Λ, ℘ z = ℘ w ∧ ℘′ z = ℘′ w ↔ z − w ∈ Λ, the injectivity C3 uses). Tests weierstrassP_quarter_eq_ne (℘(ω₁/4) = ℘(3ω₁/4) and ℘(ω₁/4) ≠ ℘(ω₁/4 + ω₂/2), the two-class case) and derivWeierstrassP_quarter_ne_zero (℘′ ≢ 0 off Λ). Kill criterion inherited from cup-odd-degree-test met: the counting sub-rung weierstrass-order-sum is checked. Red team: pass with changes (docs/sketches/weierstrass-two-to-one.redteam.md)."
     },
     {
+      "id": "period-quotient-compact",
+      "title": "For every PeriodPair L, IsClosed (L.lattice.toAddSubgroup : Set ℂ) as an instance and CompactSpace (ℂ ⧸ L.lattice.toAddSubgroup); T2Space follows by QuotientAddGroup.instT3Space",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Period.Quotient",
+      "declarations": [],
+      "depends_on": [],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U1); text in the sketch's scratch, proof closed there. General lemma kept local (decision 0011): row in docs/gaps.md. Route: IsZLattice.isCompact_range_of_periodic on QuotientAddGroup.mk (continuous, Λ-periodic by QuotientAddGroup.eq_iff_sub_mem, surjective). Neither instance is inferred at the pin (checked). No sign. Size: small (about 20 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+    },
+    {
+      "id": "elliptic-cm-points",
+      "title": "[i] on points of ellipticCurve: affinePoint p ≫ ellipticI = affinePoint (−x, iy) and ellipticCurveInfinity ≫ ellipticI = ellipticCurveInfinity",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Tests.EllipticCurveCMPoints",
+      "declarations": [],
+      "depends_on": [
+        "elliptic-curve-cm",
+        "elliptic-curve-points"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U7); statements affineI_mem, affinePoint_comp_ellipticI, ellipticCurveInfinity_comp_ellipticI, continuousMap_ellipticI_apply (rfl), all closed in scratch. Affine points by chartComplexPoint_comp_diagHom_eq in chart 2 (iScalars 2 = 1, scalars (−1, i) on (x, y)); O because ellipticI preserves the chart z ≠ 0, has inverse ellipticI³ (ellipticI_pow_four), and the complement of the chart is {O} (compl_ellipticAffineOpen). Sign: conventions row \"Complex multiplication on E\". Size: small (about 30 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+    },
+    {
+      "id": "weierstrass-pole-limits",
+      "title": "For every PeriodPair L and l₀ ∈ L.lattice: meromorphicOrderAt L.derivWeierstrassP l₀ = -3, ℘/℘′ → 0 and (℘′)⁻¹ → 0 along 𝓝[≠] l₀, and eventually z ∉ L.lattice ∧ ℘′ z ≠ 0 on 𝓝[≠] l₀",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Weierstrass.Pole",
+      "declarations": [],
+      "depends_on": [],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U2); statements order_derivWeierstrassP, tendsto_weierstrassP_div_derivWeierstrassP, tendsto_inv_derivWeierstrassP, eventually_derivWeierstrassP_ne_zero, all closed in scratch. Order −3 by meromorphicOrderAt_eq_int_iff with g = (z − l₀)³ ℘′_{except l₀} − 2 (derivWeierstrassPExcept_sub, analyticAt_derivWeierstrassPExcept), like Mathlib's order_weierstrassP; then meromorphicOrderAt_div, meromorphicOrderAt_inv (orders 1 and 3), tendsto_zero_of_meromorphicOrderAt_pos, tendsto_cobounded_of_meromorphicOrderAt_neg. Conventions row \"Divisor and logarithmic derivative\" (order of a pole negative). General lemma kept local: row in docs/gaps.md. Size: small (about 40 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+    },
+    {
+      "id": "elliptic-lattice-scaled",
+      "title": "The period pair (c, ic) of y² = x³ − x: c > 0 real with c⁴ = g₂(ℤ[i])/4, g₂ = 4, g₃ = 0, (℘′/2)² = ℘³ − ℘ off Λ, iz ∈ Λ ↔ z ∈ Λ, ℘(iz) = −℘(z), ℘′(iz) = i℘′(z)",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Weierstrass.LatticeScaled",
+      "declarations": [],
+      "depends_on": [
+        "weierstrass-lattice-i",
+        "period-pair-normalize"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U3); statements ellipticScale, ellipticScale_pos, ellipticScale_ne_zero, ellipticPeriods, ellipticPeriods_ω₁, ellipticPeriods_ω₂, ellipticPeriods_g₂ (= 4), ellipticPeriods_g₃ (= 0), ellipticPeriods_curve, I_mul_mem_ellipticPeriods_iff, ellipticPeriods_weierstrassP_I_mul, ellipticPeriods_derivWeierstrassP_I_mul in namespace HodgeLadder.Weierstrass; all closed in scratch. ellipticScale = Classical.choose Weierstrass.exists_real_scale; ellipticPeriods = Period.smul c gaussianPair. Weights: g₂ c⁻⁴, g₃ c⁻⁶, ℘ i⁻² = −1, ℘′ i⁻³ = i (weierstrassP_smul, derivWeierstrassP_smul at w = z/c, gaussianPair_lattice_i, smul_I_gaussianPair_lattice). Conventions rows \"Period-pair normalization and homogeneity of ℘\", \"Uniformization Φ of E\". Size: small (about 65 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+    },
+    {
+      "id": "elliptic-uniformization-map",
+      "title": "The map ℂ → ellipticCurve(ℂ): O on Λ and [℘ z : ℘′ z / 2 : 1] off Λ, equal to [℘/(℘′/2) : 1 : 1/(℘′/2)] on Λ ∪ {℘′ ≠ 0}, Λ-periodic, descended to ℂ ⧸ Λ",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Tests.EllipticUniformizationMap",
+      "declarations": [],
+      "depends_on": [
+        "elliptic-lattice-scaled",
+        "elliptic-curve-points"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U5); statements affineCoord_mem, infinityCoord_mem, uniformizationFun, uniformizationFun_of_mem, uniformizationFun_of_not_mem, uniformizationFun_eq_infinityPoint (hz : z ∈ Λ ∨ ℘′ z ≠ 0), uniformizationFun_add_mem, uniformizationQuot, uniformizationQuot_mk, all closed in scratch. Junk values: (℘, ℘′/2) = (0, 0) on Λ is the origin, so the map branches on Λ; the infinity-chart form is O wherever ℘′ = 0 by x/0 = 0, so its identity with the map needs the disjunct (false at c/2, test in the parent rung). Conventions row \"Uniformization Φ of E\". Size: medium (about 75 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+    },
+    {
+      "id": "elliptic-uniformization-bijective",
+      "title": "uniformizationQuot : ℂ ⧸ Λ → ellipticCurve(ℂ) is injective and surjective",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Tests.EllipticUniformizationBijective",
+      "declarations": [],
+      "depends_on": [
+        "elliptic-uniformization-map",
+        "weierstrass-two-to-one",
+        "weierstrass-surjective"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U6, step 4 and 5); statements uniformizationQuot_injective, uniformizationQuot_surjective, closed in scratch. Injective: O is off the chart z ≠ 0 (ellipticCurveInfinity_not_mem_ellipticAffineOpen, affinePoint_mem); off Λ, isOpenEmbedding_affinePoint.injective and weierstrassP_derivWeierstrassP_eq_iff (factor 1/2 cancels) give z − w ∈ Λ. Surjective: compl_ellipticAffineOpen for O; eq_affinePoint, weierstrassP_surjOn and ±z for affine points. No sign. Size: small (about 45 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+    },
+    {
+      "id": "elliptic-uniformization-continuous",
+      "title": "uniformizationFun : ℂ → ellipticCurve(ℂ) and uniformizationQuot are continuous, at Λ through the chart y ≠ 0",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Tests.EllipticUniformizationContinuous",
+      "declarations": [],
+      "depends_on": [
+        "elliptic-uniformization-map",
+        "weierstrass-pole-limits"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U6, steps 6 and 7); statements continuousAt_uniformizationFun_of_mem, continuous_uniformizationFun, continuous_uniformizationQuot (Continuous.quotient_lift), closed in scratch. Off Λ: open set (isClosed_lattice), affinePoint ∘ (℘, ℘′/2) with differentiableOn_weierstrassP, differentiableOn_derivWeierstrassP. At l ∈ Λ: the map equals infinityPoint ∘ infinityCoord on 𝓝 l (eventually_derivWeierstrassP_ne_zero), and infinityCoord tends to (0, 0) = its junk value at l (continuousWithinAt_compl_self, the two limits of weierstrass-pole-limits times 2). No sign. Size: medium (about 55 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+    },
+    {
       "id": "elliptic-curve-uniformization",
       "title": "For the lattice Λ = c·ℤ[i] with g₂ = 4, a homeomorphism Φ : ℂ ⧸ Λ ≃ₜ ellipticCurve(ℂ) with Φ z = [℘ z : ℘' z / 2 : 1] off Λ and Φ (i z) = ellipticI (Φ z)",
+      "status": "open",
+      "kind": "foundation",
+      "module": "HodgeLadder.Tests.EllipticCurveUniformization",
+      "declarations": [],
+      "depends_on": [
+        "period-quotient-compact",
+        "elliptic-lattice-scaled",
+        "elliptic-cm-points",
+        "elliptic-uniformization-map",
+        "elliptic-uniformization-bijective",
+        "elliptic-uniformization-continuous",
+        "weierstrass-two-to-one",
+        "elliptic-curve-witness"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md; statement elliptic_curve_uniformization : ω₁ = c ∧ ω₂ = ic ∧ 0 < c ∧ g₂ = 4 ∧ g₃ = 0 ∧ Φ 0 = ellipticCurveInfinity ∧ (∀ z ∉ Λ, Φ (mk z) = affinePoint (℘ z, ℘′ z / 2)) ∧ ∀ z, Φ (mk (I * z)) = Point.continuousMap ellipticI (Φ (mk z)), with ellipticUniformization by Continuous.homeoOfEquivCompactToT2 and the lemmas ellipticUniformization_apply_of_not_mem, ellipticUniformization_zero, ellipticUniformization_I_mul; tests ellipticUniformization_I_mul_ne_inv (fails for ellipticI³ at z = c/4) and uniformizationFun_half_ne_infinityPoint (the infinity-chart form needs its hypothesis). Seven sub-rungs: period-quotient-compact, weierstrass-pole-limits, elliptic-lattice-scaled, elliptic-cm-points, elliptic-uniformization-map, elliptic-uniformization-bijective, elliptic-uniformization-continuous. The whole chain closed in the red team's scratch with the three standard axioms (443 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md). Plan: docs/notes/2026-11-27-t1-plan.md, node C3. Proposed in docs/sketches/cup-odd-degree-test.md §5 (same id, adopted for the specific cubic). Known: Silverman2009 ch. VI (locators unverified). Failed so far: nothing (new). Size: medium. Needs CompactSpace (ℂ ⧸ L.lattice.toAddSubgroup), not inferred at the pin (route: Mathlib's IsZLattice.isCompact_range_of_periodic), and ℘/℘' → 0, 1/℘' → 0 at Λ for continuity in the chart y ≠ 0 (red team of elliptic-curve-points, finding 10). Basis and scale (red teams of period-pair-normalize, finding 7, and weierstrass-lattice-i, finding 6): build Φ on HodgeLadder.Period.smul c hc gaussianPair = (c, ic) for any c ≠ 0 with c ^ 4 = gaussianPair.g₂ / 4, which is ℘_{ℤ[i]}(1/2)² by g₂_gaussianPair_eq; then g₂ = 4 by g₂_smul and g₂_gaussianPair_ne_zero, g₃ = 0 by g₃_smul and g₃_gaussianPair, and (℘′/2)² = ℘³ − ℘ off Λ (all three checked in the red team's scratch). normalize keeps (c, ic) with μ = c⁻¹ for every c ≠ 0 (normalize_of_eq_I_mul). The four roots c·iᵏ give one lattice, one ℘ and one Φ, so the root is immaterial for Φ and for Φ (I * z) = ellipticI (Φ z); it fixes only the basis Mathlib's latticeBasis reads and the 2-torsion labels: ℘_Λ(c/2) = c⁻²℘_{ℤ[i]}(1/2) is 1 when c² = ℘(1/2) and −1 when c² = −℘(1/2), and ℘_Λ((1 + i)c/2) = 0 for every root. A real c > 0 needs only ℘_{ℤ[i]}(1/2) ∈ ℝ (conjugation symmetry of ℤ[i], about 25 lines, text in docs/sketches/weierstrass-lattice-i.redteam.md, O1); c² = ℘(1/2) (the lemniscate constant ϖ ≈ 2.622) needs ℘_{ℤ[i]}(1/2) > 0, unchecked and unneeded here. From (c, −ic), normalize swaps to (−ic, c) with μ = i c⁻¹, and ℘, ℘′ pick up −c² and i c³ (the automorphism [i]). Injectivity input (red team of weierstrass-two-to-one): HodgeLadder.weierstrassP_derivWeierstrassP_eq_iff, for every PeriodPair and z, w ∉ Λ, ℘ z = ℘ w ∧ ℘′ z = ℘′ w ↔ z − w ∈ Λ (unchanged under ℘′ ↦ ℘′/2); surjectivity input weierstrassP_surjOn with the sign choice ±z; zeros of ℘′ by derivWeierstrassP_eq_zero_iff."
+    },
+    {
+      "id": "elliptic-quotient-torus",
+      "title": "ψ : ℂ ⧸ Λ ≃ₜ UnitAddTorus (Fin 2) for Λ = ellipticPeriods = cℤ[i], ψ(mk(sc + t·ic)) = (s, t), with ψ(mk(I * z)) = rot(ψ(mk z))",
       "status": "open",
       "kind": "foundation",
       "module": null,
       "declarations": [],
       "depends_on": [
-        "weierstrass-two-to-one",
-        "weierstrass-lattice-i",
-        "elliptic-curve-points",
-        "elliptic-curve-cm",
-        "elliptic-curve-witness"
+        "elliptic-lattice-scaled",
+        "period-quotient-compact",
+        "winding-class-pullback"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C3. Proposed in docs/sketches/cup-odd-degree-test.md §5 (same id, adopted for the specific cubic). Known: Silverman2009 ch. VI (locators unverified). Failed so far: nothing (new). Size: medium. Needs CompactSpace (ℂ ⧸ L.lattice.toAddSubgroup), not inferred at the pin (route: Mathlib's IsZLattice.isCompact_range_of_periodic), and ℘/℘' → 0, 1/℘' → 0 at Λ for continuity in the chart y ≠ 0 (red team of elliptic-curve-points, finding 10). Basis and scale (red teams of period-pair-normalize, finding 7, and weierstrass-lattice-i, finding 6): build Φ on HodgeLadder.Period.smul c hc gaussianPair = (c, ic) for any c ≠ 0 with c ^ 4 = gaussianPair.g₂ / 4, which is ℘_{ℤ[i]}(1/2)² by g₂_gaussianPair_eq; then g₂ = 4 by g₂_smul and g₂_gaussianPair_ne_zero, g₃ = 0 by g₃_smul and g₃_gaussianPair, and (℘′/2)² = ℘³ − ℘ off Λ (all three checked in the red team's scratch). normalize keeps (c, ic) with μ = c⁻¹ for every c ≠ 0 (normalize_of_eq_I_mul). The four roots c·iᵏ give one lattice, one ℘ and one Φ, so the root is immaterial for Φ and for Φ (I * z) = ellipticI (Φ z); it fixes only the basis Mathlib's latticeBasis reads and the 2-torsion labels: ℘_Λ(c/2) = c⁻²℘_{ℤ[i]}(1/2) is 1 when c² = ℘(1/2) and −1 when c² = −℘(1/2), and ℘_Λ((1 + i)c/2) = 0 for every root. A real c > 0 needs only ℘_{ℤ[i]}(1/2) ∈ ℝ (conjugation symmetry of ℤ[i], about 25 lines, text in docs/sketches/weierstrass-lattice-i.redteam.md, O1); c² = ℘(1/2) (the lemniscate constant ϖ ≈ 2.622) needs ℘_{ℤ[i]}(1/2) > 0, unchecked and unneeded here. From (c, −ic), normalize swaps to (−ic, c) with μ = i c⁻¹, and ℘, ℘′ pick up −c² and i c³ (the automorphism [i]). Injectivity input (red team of weierstrass-two-to-one): HodgeLadder.weierstrassP_derivWeierstrassP_eq_iff, for every PeriodPair and z, w ∉ Λ, ℘ z = ℘ w ∧ ℘′ z = ℘′ w ↔ z − w ∈ Λ (unchanged under ℘′ ↦ ℘′/2); surjectivity input weierstrassP_surjOn with the sign choice ±z; zeros of ℘′ by derivWeierstrassP_eq_zero_iff."
+      "note": "Observation O1 of docs/sketches/elliptic-curve-uniformization.redteam.md: C7 elliptic-curve-cohomology applies homeoWinding_pullback_of_comm_rot to h = ψ ∘ Φ.symm; C4 elliptic-curve-torus-data needs only the two characters θ₁, θ₂ and not ψ. Route (red team, unverified in Lean): the homeomorphism from PeriodPair.mem_lattice and the real structure (z ↦ (Re z / c, Im z / c) descends; compact to Hausdorff), and i(sc + t·ic) = −tc + s·ic gives ψ ∘ (I * ·) = rot ∘ ψ with rot(s, t) = (−t, s) (HodgeLadder.Torus.rot, rung winding-class-pullback; conventions row \"Winding-class pullback and the rotation of T²\"). Sign: rot, not rot⁻¹, because ω₂ = iω₁. No sketch and no scratch yet; module to be fixed by its sketch (do not use tools/next.py's fallback HodgeLadder/EllipticQuotientTorus; curve-free lemmas on ellipticPeriods sit in HodgeLadder/Weierstrass/). Failed so far: nothing (new). Size: small."
     },
     {
       "id": "elliptic-curve-torus-data",
@@ -1688,10 +1799,11 @@
         "elliptic-curve-torus-data",
         "pullback-singular-naturality",
         "torus-singular-cohomology",
-        "winding-class-pullback"
+        "winding-class-pullback",
+        "elliptic-quotient-torus"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C7. The signs of ellipticI^* depend on the orientation of (ω₁, ω₂); the plan uses only (ellipticI^*)² = −1. Failed so far: nothing (new). Size: medium. Sign check (red team winding-class-pullback, finding 2): the title's ellipticI^* x₁ = −x₂, ellipticI^* x₂ = x₁ holds when h : E(ℂ) ≃ₜ T² satisfies h ∘ ellipticI = rot ∘ h, i.e. h⁻¹(s, t) = Φ(s c + t·ic) on Λ = c·ℤ[i], (ω₁, ω₂) = (c, ic), Im(ω₂/ω₁) > 0; then x₁, x₂ are homeoWinding h 0, homeoWinding h 1. For (ω₁, ω₂) = (c, −ic) the conjugate is rot⁻¹ and the signs swap (ellipticI^* x₁ = x₂, ellipticI^* x₂ = −x₁). (ellipticI^*)² = −1 holds for both."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C7. The signs of ellipticI^* depend on the orientation of (ω₁, ω₂); the plan uses only (ellipticI^*)² = −1. Failed so far: nothing (new). Size: medium. Sign check (red team winding-class-pullback, finding 2): the title's ellipticI^* x₁ = −x₂, ellipticI^* x₂ = x₁ holds when h : E(ℂ) ≃ₜ T² satisfies h ∘ ellipticI = rot ∘ h, i.e. h⁻¹(s, t) = Φ(s c + t·ic) on Λ = c·ℤ[i], (ω₁, ω₂) = (c, ic), Im(ω₂/ω₁) > 0; then x₁, x₂ are homeoWinding h 0, homeoWinding h 1. For (ω₁, ω₂) = (c, −ic) the conjugate is rot⁻¹ and the signs swap (ellipticI^* x₁ = x₂, ellipticI^* x₂ = −x₁). (ellipticI^*)² = −1 holds for both. The homeomorphism ψ : ℂ ⧸ Λ ≃ₜ UnitAddTorus (Fin 2) with ψ ∘ (I * ·) = rot ∘ ψ is rung elliptic-quotient-torus (red team of elliptic-curve-uniformization, O1); h = ψ ∘ Φ.symm."
     },
     {
       "id": "elliptic-square-cohomology",
