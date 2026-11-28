@@ -263,3 +263,4 @@ public import HodgeLadder.Tests.SupportedPullbackTransportP1P1
 public import HodgeLadder.Fibre.Charts
 public import HodgeLadder.Normalization.AdaptedChart
 public import HodgeLadder.Tests.AdaptedChartP1p1
+public import HodgeLadder.Tests.P1p1FibrePullback
