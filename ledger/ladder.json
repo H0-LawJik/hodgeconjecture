@@ -1350,16 +1350,31 @@
     {
       "id": "elliptic-lattice-scaled",
       "title": "The period pair (c, ic) of y² = x³ − x: c > 0 real with c⁴ = g₂(ℤ[i])/4, g₂ = 4, g₃ = 0, (℘′/2)² = ℘³ − ℘ off Λ, iz ∈ Λ ↔ z ∈ Λ, ℘(iz) = −℘(z), ℘′(iz) = i℘′(z)",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Weierstrass.LatticeScaled",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Weierstrass.ellipticScale",
+        "HodgeLadder.Weierstrass.ellipticScale_pos",
+        "HodgeLadder.Weierstrass.ellipticScale_ne_zero",
+        "HodgeLadder.Weierstrass.ellipticPeriods",
+        "HodgeLadder.Weierstrass.ellipticPeriods_ω₁",
+        "HodgeLadder.Weierstrass.ellipticPeriods_ω₂",
+        "HodgeLadder.Weierstrass.ellipticPeriods_g₂",
+        "HodgeLadder.Weierstrass.ellipticPeriods_g₃",
+        "HodgeLadder.Weierstrass.ellipticPeriods_curve",
+        "HodgeLadder.Weierstrass.I_mul_mem_ellipticPeriods_iff",
+        "HodgeLadder.Weierstrass.ellipticPeriods_weierstrassP_I_mul",
+        "HodgeLadder.Weierstrass.ellipticPeriods_derivWeierstrassP_I_mul"
+      ],
       "depends_on": [
         "weierstrass-lattice-i",
         "period-pair-normalize"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U3); statements ellipticScale, ellipticScale_pos, ellipticScale_ne_zero, ellipticPeriods, ellipticPeriods_ω₁, ellipticPeriods_ω₂, ellipticPeriods_g₂ (= 4), ellipticPeriods_g₃ (= 0), ellipticPeriods_curve, I_mul_mem_ellipticPeriods_iff, ellipticPeriods_weierstrassP_I_mul, ellipticPeriods_derivWeierstrassP_I_mul in namespace HodgeLadder.Weierstrass; all closed in scratch. ellipticScale = Classical.choose Weierstrass.exists_real_scale; ellipticPeriods = Period.smul c gaussianPair. Weights: g₂ c⁻⁴, g₃ c⁻⁶, ℘ i⁻² = −1, ℘′ i⁻³ = i (weierstrassP_smul, derivWeierstrassP_smul at w = z/c, gaussianPair_lattice_i, smul_I_gaussianPair_lattice). Conventions rows \"Period-pair normalization and homogeneity of ℘\", \"Uniformization Φ of E\". Size: small (about 65 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U3); statements ellipticScale, ellipticScale_pos, ellipticScale_ne_zero, ellipticPeriods, ellipticPeriods_ω₁, ellipticPeriods_ω₂, ellipticPeriods_g₂ (= 4), ellipticPeriods_g₃ (= 0), ellipticPeriods_curve, I_mul_mem_ellipticPeriods_iff, ellipticPeriods_weierstrassP_I_mul, ellipticPeriods_derivWeierstrassP_I_mul in namespace HodgeLadder.Weierstrass. ellipticScale = Classical.choose Weierstrass.exists_real_scale; ellipticPeriods = Period.smul c gaussianPair. Weights: g₂ c⁻⁴, g₃ c⁻⁶, ℘ i⁻² = −1, ℘′ i⁻³ = i (weierstrassP_smul, derivWeierstrassP_smul at w = z/c, gaussianPair_lattice_i, smul_I_gaussianPair_lattice). Conventions rows \"Period-pair normalization and homogeneity of ℘\", \"Uniformization Φ of E\". Size: small (about 65 lines). Signs: ℘(iz) = −℘(z) (i⁻² = −1) and ℘′(iz) = i℘′(z) (i⁻³ = i), the weights behind the CM conjunct of elliptic-curve-uniformization for ellipticI (its sign test fails for ellipticI³). Red team: docs/sketches/elliptic-curve-uniformization.redteam.md (statement pass; proof closed in scratch by the red team)."
     },
     {
       "id": "elliptic-uniformization-map",
