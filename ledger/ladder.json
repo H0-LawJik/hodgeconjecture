@@ -1318,16 +1318,24 @@
     {
       "id": "elliptic-cm-points",
       "title": "[i] on points of ellipticCurve: affinePoint p ≫ ellipticI = affinePoint (−x, iy) and ellipticCurveInfinity ≫ ellipticI = ellipticCurveInfinity",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Tests.EllipticCurveCMPoints",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Tests.affineI_mem",
+        "HodgeLadder.Tests.affinePoint_comp_ellipticI",
+        "HodgeLadder.Tests.ellipticCurveInfinity_comp_ellipticI",
+        "HodgeLadder.Tests.affinePoint_comp_ellipticI_ne",
+        "HodgeLadder.Tests.continuousMap_ellipticI_apply"
+      ],
       "depends_on": [
         "elliptic-curve-cm",
         "elliptic-curve-points"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U7); statements affineI_mem, affinePoint_comp_ellipticI, ellipticCurveInfinity_comp_ellipticI, continuousMap_ellipticI_apply (rfl), all closed in scratch. Affine points by chartComplexPoint_comp_diagHom_eq in chart 2 (iScalars 2 = 1, scalars (−1, i) on (x, y)); O because ellipticI preserves the chart z ≠ 0, has inverse ellipticI³ (ellipticI_pow_four), and the complement of the chart is {O} (compl_ellipticAffineOpen). Sign: conventions row \"Complex multiplication on E\". Size: small (about 30 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U7); statements affineI_mem, affinePoint_comp_ellipticI, ellipticCurveInfinity_comp_ellipticI, continuousMap_ellipticI_apply (rfl), all closed in scratch. Affine points by chartComplexPoint_comp_diagHom_eq in chart 2 (iScalars 2 = 1, scalars (−1, i) on (x, y)); O because ellipticI preserves the chart z ≠ 0, has inverse ellipticI³ (ellipticI_pow_four), and the complement of the chart is {O} (compl_ellipticAffineOpen). Sign: conventions row \"Complex multiplication on E\". Size: small (about 30 lines). Checked: the four posted statements as written, plus the sign test affinePoint_comp_ellipticI_ne (at y ≠ 0, affinePoint p ≫ ellipticI differs from any affine point with second coordinate −iy, the [i]³ value; isOpenEmbedding_affinePoint.injective). Red team: docs/sketches/elliptic-curve-uniformization.redteam.md (statement pass; proof closed in scratch by the red team)."
     },
     {
       "id": "weierstrass-pole-limits",
