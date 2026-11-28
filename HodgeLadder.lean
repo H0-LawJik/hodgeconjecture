@@ -290,3 +290,5 @@ public import HodgeLadder.Fibre.ProdCharts
 public import HodgeLadder.Tests.ProdChartsP1p1
 public import HodgeLadder.Tests.EllipticUniformizationContinuous
 public import HodgeLadder.Tests.EllipticUniformizationBijective
+public import HodgeLadder.Fibre.Prod
+public import HodgeLadder.Tests.FibrePullbackProdP1p1

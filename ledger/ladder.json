@@ -6952,18 +6952,23 @@
     {
       "id": "fibre-class-pullback-prod",
       "title": "pr₁^*[Z] = [pr₁⁻¹ Z] in H^{2p}(X ⨯ Y; ℚ) for smooth projective integral X, Y with integral product, when pr₁⁻¹ closure {x} = closure {x′} on scheme points; exact, sign +",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.Prod",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.pullbackCoh_cycleComponentSheafClass_prodFst",
+        "HodgeLadder.Tests.pullbackCoh_prodFst_infty_of_prod"
+      ],
       "depends_on": [
         "prod-fst-tied-charts",
         "fibre-class-pullback-charts",
         "prod-fibre-point-preimage",
         "p1p1-point-class-nonzero"
       ],
-      "contributors": [],
-      "note": "Sketch ST5 (track P of docs/sketches/smooth-tied-charts.md); red team findings 1, 8, 16. pullbackCoh_cycleComponentSheafClass_prodFst (x) (x′) (hx : Order.coheight x = p) (hx′ : Order.coheight x′ = p) (hpre : ⇑(prod.fst : X ⨯ Y ⟶ X).left ⁻¹' closure {x} = closure {x′}) : pullbackCoh prod.fst (2 * p) (cycleComponentSheafClass X x hx) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, for X, Y with [IsIntegral _] [Smooth _.hom] [IsProjective _.hom] and [IsIntegral (X ⨯ Y).left]. FC6 of fibre-class-pullback at g = pr₁, with no chart hypothesis; does not discharge fibre-class-pullback. Route: d, e by upstream Smooth.exists_smoothOfRelativeDimension, FC2 (pullbackCoh_cycleComponentSheafClass_of_charts) with hZ from fibre-preimage-support and hcharts from prod-fst-tied-charts. Test HodgeLadder.Tests.pullbackCoh_prodFst_infty_of_prod (FC4a, no hypothesis; hpre by preimage_fst_closure_infty; right side nonzero from p1p1Fibres_cup_ne_zero, so a −1 is caught). Literature: compatibility of the cycle map with flat pullback [Fulton1998 §1.7, ch. 19; numbering unverified]. 20–30 lines plus the test."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. pullbackCoh_cycleComponentSheafClass_prodFst (x) (x′) (hx : Order.coheight x = p) (hx′ : Order.coheight x′ = p) (hpre : ⇑(prod.fst : X ⨯ Y ⟶ X).left ⁻¹' closure {x} = closure {x′}) : pullbackCoh prod.fst (2 * p) (cycleComponentSheafClass X x hx) = cycleComponentSheafClass (X ⨯ Y) x′ hx′, for X, Y with [IsIntegral _.left] [Smooth _.hom] [IsProjective _.hom] and [IsIntegral (X ⨯ Y).left], the posted statement unchanged; [IsIntegral Y.left] is used by upstream Smooth.exists_smoothOfRelativeDimension on Y. FC6 of fibre-class-pullback at g = pr₁, with no chart hypothesis; does not discharge fibre-class-pullback. Proof as routed (about 10 lines): d, e by Smooth.exists_smoothOfRelativeDimension, then FC2 (pullbackCoh_cycleComponentSheafClass_of_charts at d′ = d + e) with hZ from preimage_cycleComponentAnalyticClosedSupport (fibre-preimage-support) and hcharts from tiedChartPair_prodFst (prod-fst-tied-charts). Sign +, no scalar. Test (HodgeLadder.Tests.FibrePullbackProdP1p1): pullbackCoh_prodFst_infty_of_prod, pr₁^*[∞] = [{∞} × ℙ¹] on ℙ¹ × ℙ¹ with hpre by preimage_fst_closure_infty and no other hypothesis; the right side is nonzero (p1p1FibreFst_class_ne_zero, from p1p1Fibres_cup_ne_zero), so a −1 is caught. Literature: compatibility of the cycle map with flat pullback [Fulton1998 §1.7, ch. 19; numbering unverified]. Sketch ST5 (track P of docs/sketches/smooth-tied-charts.md); red team findings 1, 8, 16. Proof and test from the closed scratch of the prod-fst-tied-charts red team (docs/sketches/prod-fst-tied-charts.redteam.md, section \"ST5 in scratch\")."
     },
     {
       "id": "fibre-class-pullback-iso",
