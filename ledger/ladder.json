@@ -1479,17 +1479,28 @@
     {
       "id": "elliptic-quotient-torus",
       "title": "ψ : ℂ ⧸ Λ ≃ₜ UnitAddTorus (Fin 2) for Λ = ellipticPeriods = cℤ[i], ψ(mk(sc + t·ic)) = (s, t), with ψ(mk(I * z)) = rot(ψ(mk z))",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Tests.EllipticQuotientTorus",
+      "declarations": [
+        "HodgeLadder.Tests.ellipticQuotientTorus",
+        "HodgeLadder.Tests.ellipticQuotientTorus_apply_mk",
+        "HodgeLadder.Tests.ellipticQuotientTorus_mk",
+        "HodgeLadder.Tests.ellipticQuotientTorus_I_mul",
+        "HodgeLadder.Tests.ellipticTorusHom_eq_zero_iff",
+        "HodgeLadder.Tests.ellipticQuotientTorus_zero",
+        "HodgeLadder.Tests.ellipticQuotientTorus_half",
+        "HodgeLadder.Tests.ellipticQuotientTorus_I_mul_quarter_ne"
+      ],
       "depends_on": [
         "elliptic-lattice-scaled",
         "period-quotient-compact",
         "winding-class-pullback"
       ],
-      "contributors": [],
-      "note": "Observation O1 of docs/sketches/elliptic-curve-uniformization.redteam.md: C7 elliptic-curve-cohomology applies homeoWinding_pullback_of_comm_rot to h = ψ ∘ Φ.symm; C4 elliptic-curve-torus-data needs only the two characters θ₁, θ₂ and not ψ. Route (red team, unverified in Lean): the homeomorphism from PeriodPair.mem_lattice and the real structure (z ↦ (Re z / c, Im z / c) descends; compact to Hausdorff), and i(sc + t·ic) = −tc + s·ic gives ψ ∘ (I * ·) = rot ∘ ψ with rot(s, t) = (−t, s) (HodgeLadder.Torus.rot, rung winding-class-pullback; conventions row \"Winding-class pullback and the rotation of T²\"). Sign: rot, not rot⁻¹, because ω₂ = iω₁. No sketch and no scratch yet; module to be fixed by its sketch (do not use tools/next.py's fallback HodgeLadder/EllipticQuotientTorus; curve-free lemmas on ellipticPeriods sit in HodgeLadder/Weierstrass/). Failed so far: nothing (new). Size: small."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. ellipticQuotientTorus : ℂ ⧸ ellipticPeriods.lattice.toAddSubgroup ≃ₜ UnitAddTorus (Fin 2) is Continuous.homeoOfEquivCompactToT2 on the QuotientAddGroup.lift of ellipticTorusHom z = ![↑(z.re / c), ↑(z.im / c)] (kernel Λ by PeriodPair.mem_lattice, ellipticTorusHom_eq_zero_iff; compact from period-quotient-compact). ellipticQuotientTorus_mk: ψ(mk(s·c + t·(I·c))) = ![↑s, ↑t]; ellipticQuotientTorus_I_mul: ψ(mk(I * z)) = rot (ψ(mk z)), rot as in HodgeLadder.Torus (direction confirmed, no rot⁻¹). Tests ellipticQuotientTorus_zero, ellipticQuotientTorus_half (ψ(mk(c/2)) = (1/2, 0)), ellipticQuotientTorus_I_mul_quarter_ne (fails for rot⁻¹ at c/4). ψ also has type ℂ ⧸ Λ ≃ₜ torus 2 by defeq (example in the module). Observation O1 of docs/sketches/elliptic-curve-uniformization.redteam.md: C7 elliptic-curve-cohomology applies homeoWinding_pullback_of_comm_rot to h = ψ ∘ Φ.symm; C4 elliptic-curve-torus-data needs only the two characters θ₁, θ₂ and not ψ. Route (red team): the homeomorphism from PeriodPair.mem_lattice and the real structure (z ↦ (Re z / c, Im z / c) descends; compact to Hausdorff), and i(sc + t·ic) = −tc + s·ic gives ψ ∘ (I * ·) = rot ∘ ψ with rot(s, t) = (−t, s) (HodgeLadder.Torus.rot, rung winding-class-pullback; conventions row \"Winding-class pullback and the rotation of T²\"). Sign: rot, not rot⁻¹, because ω₂ = iω₁. Size: small. Red team: pass with changes (docs/sketches/elliptic-quotient-torus.redteam.md)."
     },
     {
       "id": "elliptic-curve-torus-data",
