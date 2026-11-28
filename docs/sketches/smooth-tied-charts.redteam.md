@@ -87,7 +87,7 @@ Candidate: `docs/sketches/smooth-tied-charts.md` on `main` at `3ff337a`, upstrea
 - Proving the reduced-source lift by `Scheme.Hom.support_ker` and `vanishingIdeal_support`: needs `QuasiCompact f` and that the kernel of a morphism from a reduced scheme is radical (absent by `grep`); the direct route of finding 4 avoids both.
 - A cheap singular test for ST3: none at the pin (finding 7).
 - Deriving `[IsIntegral (X ⨯ Y).left]` for general X, Y: Mathlib's product instance needs one factor geometrically integral, flat and universally open, and the pin has no geometric integrality for an integral variety over ℂ; the binder stays.
-- Stating `prod-fibre-point-preimage` without a closedness hypothesis: a complex point is closed on a scheme locally of finite type over ℂ, which the bare `Over (Spec ↧ℂ)` does not give; the hypothesis `ha` is discharged at ℙ¹ by `closure_infty`.
+- Stating `prod-fibre-point-preimage` without a closedness hypothesis: a complex point is closed on a scheme locally of finite type over ℂ, which the bare `Over (Spec ↧ℂ)` does not give; the hypothesis `ha` is discharged at ℙ¹ by `closure_infty`. Correction (red team of `prod-fibre-point-preimage`, 2026-11-28): the hypothesis is redundant. Every complex point of any `X : Over (Spec ↧ℂ)` is closed, since `a.left` is a section of `X.hom` over the one-point `Spec ℂ` and Mathlib `isClosedImmersion_of_comp_eq_id` needs no finiteness; `isClosed_singleton_underlying` and the hypothesis-free forms `preimage_fst_closure_point`, `preimage_snd_closure_point` are in `HodgeLadder.Fibre.PointPreimage`.
 
 ## Required changes
 
