@@ -298,3 +298,4 @@ public import HodgeLadder.Fibre.ProdSnd
 public import HodgeLadder.Tests.FibrePullbackProdSndP1p1
 public import HodgeLadder.Tests.EllipticCurveTorusData
 public import HodgeLadder.Tests.EllipticHodgeFiltrationProper
+public import HodgeLadder.Tests.EllipticCupOddDegree
