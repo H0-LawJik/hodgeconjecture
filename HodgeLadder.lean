@@ -268,3 +268,5 @@ public import HodgeLadder.Normalization.AdaptedChart
 public import HodgeLadder.Tests.AdaptedChartP1p1
 public import HodgeLadder.Tests.P1p1FibrePullback
 public import HodgeLadder.Tests.CupPositiveDegreeP1p1
+public import HodgeLadder.General.SmoothLocusRetract
+public import HodgeLadder.Tests.SmoothLocusRetract

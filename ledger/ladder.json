@@ -6672,13 +6672,22 @@
     {
       "id": "smooth-locus-retract",
       "title": "Smoothness at a point passes to a retract: σ ≫ q = 𝟙 and σ a ∈ (q ≫ f).smoothLocus give a ∈ f.smoothLocus",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.General.SmoothLocusRetract",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.formallySmooth_of_retract",
+        "HodgeLadder.mem_smoothLocus_of_retract",
+        "HodgeLadder.mem_smoothLocus_of_retract_of_comp_eq",
+        "HodgeLadder.Tests.not_formallySmooth_dualNumbers",
+        "HodgeLadder.Tests.not_formallySmooth_of_retract_dualNumbers",
+        "HodgeLadder.Tests.not_formallySmooth_polynomial_dualNumbers"
+      ],
       "depends_on": [],
-      "contributors": [],
-      "note": "Sketch ST2; red team finding 5. mem_smoothLocus_of_retract {Z Z′ B : Scheme} (f : Z ⟶ B) [LocallyOfFinitePresentation f] (q : Z′ ⟶ Z) [LocallyOfFinitePresentation (q ≫ f)] (σ : Z ⟶ Z′) (hσ : σ ≫ q = 𝟙 Z) (a : Z) (ha : σ a ∈ (q ≫ f).smoothLocus) : a ∈ f.smoothLocus. Mathlib smoothLocus is formal smoothness of stalk maps; the algebra retract lemma closes in five lines by Algebra.FormallySmooth.of_comp_surjective and comp_surjective (red team, finding 5); the rest is stalk transport along q (σ a) = a. General lemma kept local: docs/gaps.md row at landing. 60–120 lines."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. formallySmooth_of_retract (ring homomorphisms g : R →+* A, i : A →+* B, r : B →+* A with r.comp i = id and (i.comp g).FormallySmooth give g.FormallySmooth; Algebra.FormallySmooth.of_comp_surjective and comp_surjective) and mem_smoothLocus_of_retract, the statement below with ASCII primes Z' for Z′ (the typographic prime does not parse as an identifier). Stalk transport: q.stalkMap (σ a) ≫ σ.stalkMap a = (σ ≫ q).stalkMap a by stalkMap_comp, then stalkMap_congr_hom at hσ and stalkSpecializes_comp. Test (red team O1, HodgeLadder.Tests.SmoothLocusRetract): ℂ[X] ⧸ (X²) is not formally smooth over ℂ[X] (iff_of_surjective, (X²) not idempotent since X⁴ ∤ X²), so by formallySmooth_of_retract no ring retracting onto it is, and (ℂ[X] ⧸ (X²))[Y] is not formally smooth over ℂ[X] (retract Y ↦ 0); the first test of the retract direction on a ring that is not formally smooth. No scheme-level test instance; the consumer prod-fst-smooth-locus applies it. The posted form needs LocallyOfFinitePresentation (q ≫ f) by instance, which instance search does not find at the consumer (q a lift between cycle components); prod-fst-smooth-locus and fibre-class-pullback-iso call mem_smoothLocus_of_retract_of_comp_eq with g = cycleComponentι ≫ hom. Non-vacuity: a non-identity ring instance (ℂ → ℂ[X] → ℂ, evaluation at 0) elaborates; a scheme-level test reaching a singular point is the known weakness of prod-fst-smooth-locus. Red team pass with changes (docs/sketches/smooth-locus-retract.redteam.md). Sketch ST2; red team finding 5. mem_smoothLocus_of_retract {Z Z′ B : Scheme} (f : Z ⟶ B) [LocallyOfFinitePresentation f] (q : Z′ ⟶ Z) [LocallyOfFinitePresentation (q ≫ f)] (σ : Z ⟶ Z′) (hσ : σ ≫ q = 𝟙 Z) (a : Z) (ha : σ a ∈ (q ≫ f).smoothLocus) : a ∈ f.smoothLocus. Mathlib smoothLocus is formal smoothness of stalk maps; the algebra retract lemma closes in five lines by Algebra.FormallySmooth.of_comp_surjective and comp_surjective (red team, finding 5); the rest is stalk transport along q (σ a) = a. General lemma kept local: docs/gaps.md row at landing. 60–120 lines."
     },
     {
       "id": "prod-fibre-point-preimage",
