@@ -289,3 +289,4 @@ public import HodgeLadder.Tests.EllipticUniformizationMap
 public import HodgeLadder.Fibre.ProdCharts
 public import HodgeLadder.Tests.ProdChartsP1p1
 public import HodgeLadder.Tests.EllipticUniformizationContinuous
+public import HodgeLadder.Tests.EllipticUniformizationBijective
