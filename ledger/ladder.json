@@ -2309,10 +2309,14 @@
     {
       "id": "elliptic-curve-hodge-filtration-proper",
       "title": "F^1 H_dR^1(ellipticCurve) ≠ ⊤",
-      "status": "open",
+      "status": "checked",
       "kind": "test",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Tests.EllipticHodgeFiltrationProper",
+      "declarations": [
+        "HodgeLadder.Tests.ellipticCurve_deRhamCup_angle_ne_zero",
+        "HodgeLadder.Tests.ellipticCurve_hodgeFiltration_one_ne_top",
+        "HodgeLadder.Tests.ellipticCurve_hodgeFiltration_one_proper"
+      ],
       "depends_on": [
         "curve-hodge-filtration-proper",
         "elliptic-curve-torus-data",
@@ -2321,8 +2325,10 @@
         "de-rham-injective",
         "elliptic-curve-witness"
       ],
-      "contributors": [],
-      "note": "Optional change O2 of docs/sketches/curve-one-form-class.redteam.md, posted by the red team of elliptic-curve-holomorphic-form (finding 8). With D5 (F^1 H_dR^1(E) ≠ ⊥, checked) this is the two-sided check that upstream's F¹ on H¹ of E is proper, the vacuity guard the T1 instance weil-elliptic-square lacks: the instance would hold for a degenerate reason if F¹ were ⊤. Route: hodgeFiltration_one_one_ne_top_of_cup with x, y the de Rham images ι (sheafWindingClass g₁), ι (sheafWindingClass g₂) of the torus data; deRhamCup x y 2 = ι (x₁ ∪ x₂) by fieldToDeRhamCohomology_cup, nonzero by cup_sheafWinding_ne_zero and fieldToDeRhamCohomology_rat_injective; general form hodgeFiltration_one_one_ne_top_of_torus (elaborated, finding 8 of that red team). Instances at E: IsProjective.complexPoint_t2Space, ComplexPoint.openParacompactSpace. Size: small once elliptic-curve-torus-data is checked. No sign. Not yet a dimension count: finrank F^1 H_dR^1(E) = 1 needs a ℂ-structure on Γ(Ω¹) and finrank H_dR^1(E) = 2 (elliptic-curve-cohomology), no rung. 2026-11-28: the proof also uses de-rham-injective (fieldToDeRhamCohomology_rat_injective) and elliptic-curve-witness (dim_ellipticCurve); closure elaborated in docs/sketches/elliptic-curve-torus-data.redteam.md, finding 6."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. ellipticCurve_hodgeFiltration_one_ne_top : F^1 H_dR^1(ellipticCurve) ≠ ⊤, by hodgeFiltration_one_one_ne_top_of_cup with dim_ellipticCurve at x, y = ι (sheafWindingClass g₁), ι (sheafWindingClass g₂) for ι = fieldToDeRhamCohomology ℚ E and g₁, g₂ = ellipticAngleOne, ellipticAngleTwo of the torus data. ellipticCurve_deRhamCup_angle_ne_zero : deRhamCup x y 2 ≠ 0, since deRhamCup x y 2 = ι (x₁ ∪ x₂) (fieldToDeRhamCohomology_cup, exact, no sign), x₁ ∪ x₂ ≠ 0 (Cup.cup_sheafWinding_ne_zero on the torus data, derived in this file) and ι is injective (fieldToDeRhamCohomology_rat_injective). Two-sided form ellipticCurve_hodgeFiltration_one_proper : F^1 H_dR^1(E) ≠ ⊥ ∧ F^1 H_dR^1(E) ≠ ⊤, with D5 (ellipticCurve_hodgeFiltration_one_ne_bot). This closes on E the filtration-degeneracy check recorded for T1 (vacuity guard of weil-elliptic-square): upstream's F¹ on H¹ of E is neither ⊥ nor ⊤. Local instance ∀ U, ParacompactSpace U := ComplexPoint.openParacompactSpace ellipticCurve. No sign: nonvanishing hypotheses and a properness conclusion (row \"Hodge filtration\"). Not yet a dimension count: finrank F^1 H_dR^1(E) = 1 needs a ℂ-structure on Γ(Ω¹) and finrank H_dR^1(E) = 2 (elliptic-curve-cohomology). Origin: optional change O2 of docs/sketches/curve-one-form-class.redteam.md, posted by the red team of elliptic-curve-holomorphic-form (finding 8). Red team: the proof is the closure elaborated in docs/sketches/elliptic-curve-torus-data.redteam.md, finding 6 (axioms propext, Classical.choice, Quot.sound)."
     },
     {
       "id": "elliptic-curve-h1-eigen",
@@ -2357,7 +2363,7 @@
         "elliptic-curve-hodge-filtration-proper"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F1. A decomposable case: here the Weil classes are spanned by graph classes, so the instance tests the definitions, and the exceptional content of T1 starts at T3. Failed so far: nothing (new). Size: medium. Vacuity guard (red team elliptic-curve-holomorphic-form, findings 9 and 12): the instance would hold for a degenerate reason if upstream's F¹ were ⊤; F^1 H_dR^1(E) ≠ ⊥ is checked (elliptic-curve-holomorphic-form) and F^1 H_dR^1(E) ≠ ⊤ is elliptic-curve-hodge-filtration-proper. No rung states F^1 H_dR^2(ellipticSquare) ≠ ⊤, the guard at the level of the reduction's conclusion."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F1. A decomposable case: here the Weil classes are spanned by graph classes, so the instance tests the definitions, and the exceptional content of T1 starts at T3. Failed so far: nothing (new). Size: medium. Vacuity guard (red team elliptic-curve-holomorphic-form, findings 9 and 12): the instance would hold for a degenerate reason if upstream's F¹ were ⊤; F^1 H_dR^1(E) ≠ ⊥ is checked (elliptic-curve-holomorphic-form) and F^1 H_dR^1(E) ≠ ⊤ is checked (elliptic-curve-hodge-filtration-proper, ellipticCurve_hodgeFiltration_one_ne_top), so on E the guard holds on both sides. No rung states F^1 H_dR^2(ellipticSquare) ≠ ⊤, the guard at the level of the reduction's conclusion."
     },
     {
       "id": "weil-elliptic-square-nonzero",
