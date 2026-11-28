@@ -273,6 +273,8 @@ public import HodgeLadder.Tests.SmoothLocusRetract
 public import HodgeLadder.General.SmoothRelativeDimension
 public import HodgeLadder.Tests.SmoothRelativeDimensionP1p1
 public import HodgeLadder.General.CycleComponentLift
+public import HodgeLadder.Fibre.ProdSmoothLocus
+public import HodgeLadder.Tests.ProdSmoothLocusP1p1
 public import HodgeLadder.Tests.CycleComponentLiftNonreduced
 public import HodgeLadder.Fibre.PointPreimage
 public import HodgeLadder.Tests.P1p1FibrePreimage

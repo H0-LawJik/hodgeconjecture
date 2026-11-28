@@ -6732,18 +6732,24 @@
     {
       "id": "prod-fst-smooth-locus",
       "title": "pr₁ : X ⨯ Y ⟶ X maps Z′(ℂ) ∖ Z′_sing(ℂ) into X(ℂ) ∖ Z_sing(ℂ) when pr₁⁻¹ closure {x} = closure {x′}",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Fibre.ProdSmoothLocus",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Fibre.map_fst_mem_smoothSupportAmbientOpen",
+        "HodgeLadder.Fibre.map_fst_mem_smoothSupportAmbientOpen_of_mem",
+        "HodgeLadder.Tests.map_fst_mem_smoothSupportAmbientOpen_p1p1FibreFst"
+      ],
       "depends_on": [
-        "fibre-preimage-support",
         "cycle-component-lift",
         "smooth-locus-retract",
-        "complex-points-prod"
+        "complex-points-prod",
+        "prod-fibre-point-preimage"
       ],
-      "contributors": [],
-      "note": "Sketch ST3; red team findings 6, 7. map_fst_mem_smoothSupportAmbientOpen (x) (x′) (hpre) (y) (hy : y ∈ Z′(ℂ)) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen (X ⨯ Y) x′) : Point.map prod.fst y ∈ cycleComponentSmoothSupportAmbientOpen X x. Route: q : Z′ ⟶ Z lifting pr₁, σ : Z ⟶ Z′ lifting (ι_x, constant pr₂ y), σ ≫ q = 𝟙 (ι_x mono), the lift of the complex point pr₁ y pins σ (a) = w; then smooth-locus-retract. No identification Z′ ≅ Z ×_ℂ Y is used. Known weakness (docs/gaps.md): the first instance Z = {∞} has Z_sing = ∅, so the test does not reach the retract argument; no singular integral Z is checked at the pin. Inclusion; the equality it steps toward is fibre-class-pullback-prod. 120–180 lines. The complex point lift needs `haveI : IsReduced (Over.mk (𝟙 (Spec ↧ℂ))).left := inferInstanceAs (IsReduced (Spec (CommRingCat.of ℂ)))`; Set.range a.left ⊆ closure {x} follows from a.underlying ∈ closure {x} by `@Subsingleton.elim (PrimeSpectrum ℂ)` (red team of `cycle-component-lift`, finding 2)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. map_fst_mem_smoothSupportAmbientOpen with binders [Smooth _.hom] [IsProjective _.hom] on X and Y and [IsIntegral (X ⨯ Y).left], bound on the theorem; the posted [IsIntegral X.left] and [IsIntegral Y.left] are dropped, a stronger statement (unused by the proof; upstream's cycleComponentSmoothSupportAmbientOpen needs only IsProjective; red team change 1). map_fst_mem_smoothSupportAmbientOpen_of_mem drops hy as well (red team O1): off Z′ the point pr₁ y lies off Z by hpre, hence in the ambient open. Proof as routed: w over y in Z′ off Z′_sing from hy, hyU and range_cycleComponentι; q by exists_cycleComponent_lift; σ by exists_lift_cycleComponentι (W := cycleComponent X.left x) at (prod.lift (Over.homMk ι) c).left on Over.mk (ι ≫ X.hom), c the constant pr₂ y; σ ≫ q = 𝟙 by cancel_mono ι; the complex point lift l of pr₁ y with the IsReduced hint below; Over.homMk l ≫ s = y by prod.hom_ext, so σ a = w by injectivity of ι′; then mem_smoothLocus_of_retract_of_comp_eq with hg by rw [← Category.assoc, hq, Category.assoc, Over.w]. Tests: an in-file example at the generic points (hpre and hy by genericPoint_closure), an elaboration check whose conclusion also follows from HodgeLadder.Tests.cycleComponentSmoothSupportAmbientOpen_genericPoint_eq_top; and HodgeLadder.Tests.map_fst_mem_smoothSupportAmbientOpen_p1p1FibreFst (HodgeLadder.Tests.ProdSmoothLocusP1p1), pr₁ maps {∞} × ℙ¹ into the smooth ambient open of {∞} ⊆ ℙ¹, with hpre by preimage_fst_closure_infty and hyU by mem_smoothSupportAmbientOpen_p1p1FibreFst; its conclusion is checked nowhere else at the pin (red team change 3). fibre-preimage-support dropped from depends_on (unused by the proof; ST4 uses it; red team O3). Sketch ST3; red team findings 6, 7. map_fst_mem_smoothSupportAmbientOpen (x) (x′) (hpre) (y) (hy : y ∈ Z′(ℂ)) (hyU : y ∈ cycleComponentSmoothSupportAmbientOpen (X ⨯ Y) x′) : Point.map prod.fst y ∈ cycleComponentSmoothSupportAmbientOpen X x. Route: q : Z′ ⟶ Z lifting pr₁, σ : Z ⟶ Z′ lifting (ι_x, constant pr₂ y), σ ≫ q = 𝟙 (ι_x mono), the lift of the complex point pr₁ y pins σ (a) = w; then smooth-locus-retract. No identification Z′ ≅ Z ×_ℂ Y is used. Known weakness (docs/gaps.md): every checked instance has Z_sing = ∅, so its conclusion holds for a reason independent of the retract argument; no singular integral Z is checked at the pin. Inclusion; the equality it steps toward is fibre-class-pullback-prod. 120–180 lines. The complex point lift needs `haveI : IsReduced (Over.mk (𝟙 (Spec ↧ℂ))).left := inferInstanceAs (IsReduced (Spec (CommRingCat.of ℂ)))`; Set.range a.left ⊆ closure {x} follows from a.underlying ∈ closure {x} by `@Subsingleton.elim (PrimeSpectrum ℂ)` (red team of `cycle-component-lift`, finding 2). Red team pass with changes (docs/sketches/prod-fst-smooth-locus.redteam.md)."
     },
     {
       "id": "prod-fst-tied-charts",
