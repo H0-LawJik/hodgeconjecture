@@ -278,3 +278,6 @@ public import HodgeLadder.Tests.ProdSmoothLocusP1p1
 public import HodgeLadder.Tests.CycleComponentLiftNonreduced
 public import HodgeLadder.Fibre.PointPreimage
 public import HodgeLadder.Tests.P1p1FibrePreimage
+public import HodgeLadder.General.PointMapAnalytic
+public import HodgeLadder.Fibre.Iso
+public import HodgeLadder.Tests.BraidingP1p1
