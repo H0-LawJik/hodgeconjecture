@@ -1419,17 +1419,22 @@
     {
       "id": "elliptic-uniformization-bijective",
       "title": "uniformizationQuot : ℂ ⧸ Λ → ellipticCurve(ℂ) is injective and surjective",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.Tests.EllipticUniformizationBijective",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.Tests.uniformizationQuot_injective",
+        "HodgeLadder.Tests.uniformizationQuot_surjective"
+      ],
       "depends_on": [
         "elliptic-uniformization-map",
         "weierstrass-two-to-one",
         "weierstrass-surjective"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U6, step 4 and 5); statements uniformizationQuot_injective, uniformizationQuot_surjective, closed in scratch. Injective: O is off the chart z ≠ 0 (ellipticCurveInfinity_not_mem_ellipticAffineOpen, affinePoint_mem); off Λ, isOpenEmbedding_affinePoint.injective and weierstrassP_derivWeierstrassP_eq_iff (factor 1/2 cancels) give z − w ∈ Λ. Surjective: compl_ellipticAffineOpen for O; eq_affinePoint, weierstrassP_surjOn and ±z for affine points. No sign. Size: small (about 45 lines). Red team: pass with changes (docs/sketches/elliptic-curve-uniformization.redteam.md)."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. Sketch: docs/sketches/elliptic-curve-uniformization.md (sub-rung U6, steps 4 and 5); statements uniformizationQuot_injective : Function.Injective uniformizationQuot and uniformizationQuot_surjective : Function.Surjective uniformizationQuot in namespace HodgeLadder.Tests, with Λ, ℘, ℘′ those of Weierstrass.ellipticPeriods. Injective: O is off the chart z ≠ 0 (ellipticCurveInfinity_not_mem_ellipticAffineOpen) and affine points are in it (affinePoint_mem); off Λ, isOpenEmbedding_affinePoint.injective and weierstrassP_derivWeierstrassP_eq_iff (factor 1/2 cancels) give z − w ∈ Λ. Surjective: compl_ellipticAffineOpen gives O = Φ̄ 0; an affine point (x, y) is eq_affinePoint, weierstrassP_surjOn gives z ∉ Λ with ℘ z = x, so ℘′ z / 2 = ±y, and −z (weierstrassP_neg, derivWeierstrassP_neg) handles −y. No sign. Size: small (about 45 lines of proof). Red team: docs/sketches/elliptic-curve-uniformization.redteam.md (statement pass; proof closed in scratch by the red team)."
     },
     {
       "id": "elliptic-uniformization-continuous",
