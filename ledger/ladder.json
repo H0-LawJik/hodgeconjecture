@@ -6789,14 +6789,23 @@
     },
     {
       "id": "smooth-relative-dimension",
-      "title": "A smooth morphism g : X′ ⟶ X of smooth integral varieties over ℂ of dimensions d, d′ has d ≤ d′ and SmoothOfRelativeDimension (d′ − d) g.left",
-      "status": "open",
+      "title": "A smooth morphism g : X′ ⟶ X over Spec ℂ with X′ integral and structure maps smooth of relative dimensions d, d′ has d ≤ d′ and SmoothOfRelativeDimension (d′ − d) g.left",
+      "status": "checked",
       "kind": "foundation",
       "module": "HodgeLadder.General.SmoothRelativeDimension",
-      "declarations": [],
+      "declarations": [
+        "HodgeLadder.add_eq_of_isStandardSmoothOfRelativeDimension_appLE",
+        "HodgeLadder.smoothOfRelativeDimension_sub",
+        "HodgeLadder.Tests.smooth_prodFst_p1p1",
+        "HodgeLadder.Tests.smoothOfRelativeDimension_prodFst_p1p1",
+        "HodgeLadder.Tests.smoothOfRelativeDimension_id_projectiveLine",
+        "HodgeLadder.Tests.not_smoothOfRelativeDimension_zero_prodFst_p1p1"
+      ],
       "depends_on": [],
-      "contributors": [],
-      "note": "Sketch G0; red team finding 11. smoothOfRelativeDimension_sub (g : X′ ⟶ X) [Smooth g.left] {d d′} [SmoothOfRelativeDimension d X.hom] [SmoothOfRelativeDimension d′ X′.hom] : d ≤ d′ ∧ SmoothOfRelativeDimension (d′ − d) g.left. Needed: upstream Smooth.exists_smoothOfRelativeDimension and isStandardSmoothOfRelativeDimension_eq cover only maps to Spec ℂ. Route: g is locally standard smooth of some n; after a basic-open shrink (upstream isStandardSmoothOfRelativeDimension_appLE_basicOpen) the composite is standard smooth of n + d (Mathlib RingHom.IsStandardSmoothOfRelativeDimension.comp), and uniqueness on X′ gives n + d = d′. No track P consumer; first consumer smooth-etale-coordinates (deferred). Test: pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹ (relative dimension 2 − 1). General lemma kept local: docs/gaps.md row at landing. 100–180 lines."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Sketch G0; red team finding 11. smoothOfRelativeDimension_sub (g : X′ ⟶ X) [Smooth g.left] {d d′} [SmoothOfRelativeDimension d X.hom] [SmoothOfRelativeDimension d′ X′.hom] : d ≤ d′ ∧ SmoothOfRelativeDimension (d′ − d) g.left. Needed: upstream Smooth.exists_smoothOfRelativeDimension and isStandardSmoothOfRelativeDimension_eq cover only maps to Spec ℂ. Route: g is locally standard smooth of some n; after a basic-open shrink (upstream isStandardSmoothOfRelativeDimension_appLE_basicOpen) the composite is standard smooth of n + d (Mathlib RingHom.IsStandardSmoothOfRelativeDimension.comp), and uniqueness on X′ gives n + d = d′. No track P consumer; first consumer smooth-etale-coordinates (deferred). Test: pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹ (relative dimension 2 − 1). General lemma kept local: docs/gaps.md row at landing. 100–180 lines. Checked 2026-11-28: HodgeLadder.smoothOfRelativeDimension_sub with binders [IsIntegral X′.left] only (integrality of X and smoothness of X.hom beyond the class are unused). Route taken: no basic-open shrink; on a chart V ⊆ g⁻¹U where g is standard smooth of relative dimension n, g.resLE U V e is smooth of relative dimension n (upstream smoothOfRelativeDimension_resLE_of_isStandardSmooth, Lemmas/AlgebraicGeometry/Smooth/AffineRelativeDimension.lean), the composite V ⟶ U ⟶ X ⟶ Spec ℂ equals V ⟶ X′ ⟶ Spec ℂ, Mathlib smoothOfRelativeDimension_comp gives n + (0 + d) and 0 + d′, and upstream SmoothOfRelativeDimension.dim_eq on the integral open V gives n + d = d′. Tests in HodgeLadder.Tests.SmoothRelativeDimensionP1p1: pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹ (relative dimension 2 − 1) and the identity of ℙ¹ (1 − 1); negative test not_smoothOfRelativeDimension_zero_prodFst_p1p1. Red team docs/sketches/smooth-relative-dimension.redteam.md (pass with changes)."
     },
     {
       "id": "etale-coordinates-chart",

@@ -1,0 +1,10 @@
+# Handoff 2026-11-28: `smooth-relative-dimension`
+
+- Checked: `HodgeLadder/General/SmoothRelativeDimension.lean` (layer 0) and the test `HodgeLadder/Tests/SmoothRelativeDimensionP1p1.lean`, both imported from `HodgeLadder.lean`, 6 declarations in the ledger, standard axioms only. G0 of `docs/sketches/smooth-tied-charts.md`, red team finding 11 there.
+- Rung: `smoothOfRelativeDimension_sub`: for g : X′ ⟶ X over Spec ℂ with `Smooth g.left`, `IsIntegral X′.left` and structure maps of relative dimensions d, d′, d ≤ d′ and `SmoothOfRelativeDimension (d′ − d) g.left`. Integrality of X and smoothness of X beyond the class are dropped (unused); the posted form is an instance.
+- Route: no basic-open shrink. On a chart V ⊆ g⁻¹U where g is standard smooth of relative dimension n, upstream's `smoothOfRelativeDimension_resLE_of_isStandardSmooth` makes `g.resLE U V e` smooth of relative dimension n; V ⟶ U ⟶ X ⟶ Spec ℂ equals V ⟶ X′ ⟶ Spec ℂ, Mathlib's `smoothOfRelativeDimension_comp` gives n + (0 + d) and 0 + d′, and upstream's `SmoothOfRelativeDimension.dim_eq` on the integral open V gives n + d = d′ (`add_eq_of_isStandardSmoothOfRelativeDimension_appLE`).
+- Tests: pr₁ : ℙ¹ × ℙ¹ ⟶ ℙ¹ at 2 − 1, the identity of ℙ¹ at 1 − 1, and the negative test `not_smoothOfRelativeDimension_zero_prodFst_p1p1`.
+- No sign: a natural number fixed by Mathlib's class; conventions row "Relative dimension of a smooth morphism between smooth schemes over ℂ".
+- Red team: `docs/sketches/smooth-relative-dimension.redteam.md`, pass with changes; required changes 1 to 3 applied (contributor `claude-code`; the local chart lemma replaced by upstream's `smoothOfRelativeDimension_resLE_of_isStandardSmooth`, which `pinwalk --clash` missed because of the name suffix; conventions row), and O1 to O3 (negative test, docstring on integrality, ledger title). O4 (`[Nonempty X′.left]` in place of integrality) is not posted: no consumer.
+- Timing: each module builds in about 3 s.
+- Next: `smooth-etale-coordinates` (G2, deferred) consumes d′ = r + d.
