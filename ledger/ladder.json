@@ -2068,15 +2068,25 @@
     {
       "id": "holomorphic-function-pullback",
       "title": "Pullback of upstream's holomorphic functions along g : X ⟶ Y: holomorphicFunctionPullback g V : OpenHolomorphicFunctions Y e (op V) →ₐ[ℂ] OpenHolomorphicFunctions X d (op ((Opens.map (Cup.pointMap g)).obj V)), f ↦ f ∘ Point.map g, with _apply, _restriction and _id",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Hodge.HolomorphicFunctionPullback",
+      "declarations": [
+        "HodgeLadder.contMDiff_comp_pointMap",
+        "HodgeLadder.holomorphicFunctionPullback",
+        "HodgeLadder.holomorphicFunctionPullback_apply",
+        "HodgeLadder.holomorphicFunctionPullback_restriction",
+        "HodgeLadder.holomorphicFunctionPullback_id",
+        "HodgeLadder.Tests.affinePoint_affineI_mem",
+        "HodgeLadder.Tests.holomorphicFunctionPullback_ellipticI_affinePoint"
+      ],
       "depends_on": [
         "complex-point-map-analytic"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H1); plan docs/notes/2026-11-27-t1-plan.md, node D2. Analyticity of x ↦ f ⟨g x, _⟩ on g⁻¹V from contMDiff_pointMap and contMDiffAt_subtype_iff (Mathlib has no codomain restriction of ContMDiff into an open, so define the function directly). _apply pins the map pointwise; _id: holomorphicFunctionPullback (𝟙 X) V = AlgHom.id ℂ _, no cast (preimage along 𝟙 is V by rfl). No sign. Red team: docs/sketches/holomorphic-form-pullback.redteam.md (statement pass with changes). Failed so far: nothing (new). Size: small, 60 to 90. Ready."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28 in HodgeLadder.Hodge.HolomorphicFunctionPullback: holomorphicFunctionPullback g V : OpenHolomorphicFunctions Y e (op V) →ₐ[ℂ] OpenHolomorphicFunctions X d (op ((Opens.map (Cup.pointMap g)).obj V)), toFun f = x ↦ f.1 ⟨Point.map g x.1, x.2⟩ as an element of C^ω⟮𝓘(ℂ, Fin d → ℂ), g⁻¹V; ℂ⟯, ring and algebra laws by rfl. Analyticity (contMDiff_comp_pointMap) through the extension of f by zero off V, contMDiffAt_subtype_iff on both sides and contMDiff_pointMap, so no codomain restriction of ContMDiff is needed. _apply, _restriction and _id (holomorphicFunctionPullback (𝟙 X) V = AlgHom.id ℂ _, no cast) hold by rfl. Test at a non-identity map in HodgeLadder.Tests.HolomorphicFunctionPullbackEllipticI: along ellipticI the pullback of f takes at the affine point (x, y) the value of f at (−x, iy). No sign. Sketch: docs/sketches/holomorphic-form-pullback.md (H1); plan docs/notes/2026-11-27-t1-plan.md, node D2. Red team: docs/sketches/holomorphic-form-pullback.redteam.md (statement pass with changes). Failed so far: nothing."
     },
     {
       "id": "holomorphic-form-chain-rule",
