@@ -70,4 +70,4 @@ Questions and contact: open a GitHub issue.
 
 ## License
 
-Apache 2.0, matching Mathlib, so anything useful here can move upstream.
+Apache 2.0, the licence Mathlib and the upstream statements use. It covers the files in this repository.
