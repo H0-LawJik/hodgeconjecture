@@ -2091,15 +2091,31 @@
     {
       "id": "holomorphic-form-chain-rule",
       "title": "Chain rule and descent: chartEvaluation of Algebra.DeRham.map (holomorphicFunctionPullback g V) p θ at y' in the chart at z' equals (chartEvaluation θ at e_z (g (e'⁻¹ y'))).compContinuousLinearMap (fderiv ℂ (e_z ∘ Point.map g ∘ e'⁻¹) y'); hence the map carries chartEvaluationKernel into chartEvaluationKernel",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Hodge.HolomorphicFormChainRule",
+      "declarations": [
+        "HodgeLadder.isOpen_chart_pointMap_preimage",
+        "HodgeLadder.differentiableAt_chart_pointMap",
+        "HodgeLadder.extendedSection_holomorphicFunctionPullback",
+        "HodgeLadder.chartSection_holomorphicFunctionPullback",
+        "HodgeLadder.mem_chartSectionDomain_chart_pointMap",
+        "HodgeLadder.chartSectionDifferential_holomorphicFunctionPullback",
+        "HodgeLadder.chartEvaluation_map_holomorphicFunctionPullback",
+        "HodgeLadder.map_holomorphicFunctionPullback_mem_chartEvaluationKernel",
+        "HodgeLadder.chart_pointMap_id",
+        "HodgeLadder.chartSection_holomorphicFunctionPullback_id",
+        "HodgeLadder.chartSectionDifferential_holomorphicFunctionPullback_id",
+        "HodgeLadder.chartEvaluation_map_holomorphicFunctionPullback_id_left",
+        "HodgeLadder.chartEvaluation_map_holomorphicFunctionPullback_id"
+      ],
       "depends_on": [
         "holomorphic-function-pullback"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H2). Declarations planned: differentiableAt_chart_pointMap (H2a, closed in scratch including the openness goal), the chain rule for chartSectionDifferential (H2b), chartEvaluation_map_holomorphicFunctionPullback, map_holomorphicFunctionPullback_mem_chartEvaluationKernel (z = g(e'⁻¹ y'), hz by mem_extChartAt_source). Template: upstream chartSectionDifferential_fixedChartTransition and chartEvaluation_fixedChartTransition (HolomorphicPoincare.lean), the case g = 𝟙 (F = fixedChartTransition by rfl). Convention row \"Pullback of holomorphic forms\": precomposition in every slot with the chart derivative of g, upstream's chart-change convention; exact, no sign. Kill criterion: two releases on the descent open a thinker session before the divisor route of plan §3 is adopted (plan §7). Fallback inside: compare the two algebra maps through chartExtMap by ExteriorAlgebra.hom_ext and Derivation.liftKaehlerDifferential_unique. Red team: docs/sketches/holomorphic-form-pullback.redteam.md. Failed so far: nothing (new). Size: medium, 150 to 220. After H1."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28 in HodgeLadder.Hodge.HolomorphicFormChainRule. With F = extChartAt z ∘ Point.map g ∘ (extChartAt z').symm: differentiableAt_chart_pointMap (H2a, contMDiffOn_iff on contMDiff_pointMap, openness by isOpen_chart_pointMap_preimage); extendedSection_holomorphicFunctionPullback (the extension by zero of f ∘ g is that of f composed with g, at every point); chartSectionDifferential_holomorphicFunctionPullback (H2b, chain rule, fderivWithin_of_isOpen, EventuallyEq.fderiv_eq, fderiv_comp); chartEvaluation_map_holomorphicFunctionPullback, stated as posted: chartEvaluation of Algebra.DeRham.map (holomorphicFunctionPullback g V) p θ at y' is (chartEvaluation θ at F y').compContinuousLinearMap (fderiv ℂ F y'), by Algebra.DeRham.mk_induction with wedgeCovectors_compContinuousLinearMap and smul_compContinuousLinearMap (upstream chartEvaluation_fixedChartTransition as template; the chartExtMap fallback was not needed); map_holomorphicFunctionPullback_mem_chartEvaluationKernel (H2c, the descent, z = g(e'⁻¹ y'), hz by mem_extChartAt_source). Test: chartEvaluation_map_holomorphicFunctionPullback_id derives upstream's chartEvaluation_fixedChartTransition from the chain rule at g = 𝟙 X (F = fixedChartTransition by rfl, chart_pointMap_id; the left side through chartEvaluation_map_holomorphicFunctionPullback_id_left, since a direct Algebra.DeRham.map_id rewrite across op ((Opens.map (Cup.pointMap (𝟙 X))).obj V) and op V times out in elaboration). Convention row \"Pullback of holomorphic forms\": precomposition in every slot with the chart derivative, exact, no sign. Kill criterion not reached: no release. Red team: docs/sketches/holomorphic-form-pullback.redteam.md (statement pass); docs/sketches/holomorphic-form-chain-rule.redteam.md (proof pass with changes: the descent covers every chart pair; upstream's chartEvaluation_fixedChartTransition rederived for every open; H3's identity law in restriction form). chartEvaluation_map_holomorphicFunctionPullback_id_left is the chart-level identity law on Kähler forms; at the quotient level H3 replaces it by the restriction form (holomorphicFormPullback_eq_restriction), so H3 should not retry the Algebra.DeRham.map_id rewrite."
     },
     {
       "id": "holomorphic-form-pullback-presheaf",
@@ -2113,7 +2129,7 @@
         "wedge-presheaf"
       ],
       "contributors": [],
-      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H3). Declarations planned: holomorphicFormPullback, _mk (rfl), _restriction, _differential, _ofConstant, _wedge, _id (holomorphicFormPullback (𝟙 X) V p = LinearMap.id, from Algebra.DeRham.map_id), holomorphicDeRhamPresheafPullback into TopCat.Presheaf.pushforward AddCommGrpCat (Cup.pointMap g). Restriction from Algebra.DeRham.map_comp and H1; d from map_differential; unit from map_ofConstant; wedge from map_formWedge and holomorphicWedge_mk, no sign. Red team: docs/sketches/holomorphic-form-pullback.redteam.md. Failed so far: nothing (new). Size: medium, 120 to 160. After H2."
+      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H3). Declarations planned: holomorphicFormPullback, _mk (rfl), _restriction, _differential, _ofConstant, _wedge, _eq_restriction (for g : X ⟶ X with hg : ∀ x, Point.map g x = x, holomorphicFormPullback g V p = holomorphicFormRestriction X d (homOfLE (pointMap_preimage_le hg V)).op p, through holomorphicFunctionPullback_eq_restriction) and _id (its instance at 𝟙 X by Point.map_id); the form = LinearMap.id times out in elaboration (red team docs/sketches/holomorphic-form-chain-rule.redteam.md, finding 6); the exact Lean text of pointMap_preimage_le, holomorphicFunctionPullback_eq_restriction, map_holomorphicFunctionPullback_eq_formRestriction, holomorphicFormPullback_eq_restriction and holomorphicFormPullback_id, elaborated verbatim, is required change 4 of that file (keep the Kähler-form step as its own lemma; merged into one rw it times out), holomorphicDeRhamPresheafPullback into TopCat.Presheaf.pushforward AddCommGrpCat (Cup.pointMap g). Restriction from Algebra.DeRham.map_comp and H1; d from map_differential; unit from map_ofConstant; wedge from map_formWedge and holomorphicWedge_mk, no sign. Red team: docs/sketches/holomorphic-form-pullback.redteam.md. Failed so far: nothing (new). Size: medium, 120 to 160. After H2."
     },
     {
       "id": "holomorphic-form-pullback",
