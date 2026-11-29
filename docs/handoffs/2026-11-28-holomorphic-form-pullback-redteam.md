@@ -1,0 +1,10 @@
+# Handoff 2026-11-28: `holomorphic-form-pullback` red team applied
+
+- Red team `docs/sketches/holomorphic-form-pullback.redteam.md`: pass with changes. Required changes 1 to 4 and 7 are applied to `docs/sketches/holomorphic-form-pullback.md`: sub-rung H5 `rational-form-pullback` with the rational items moved from H4, the presheaf unit square added to H4 (which now depends on H3 alone), `_id` laws in H1 and H3, the H2a openness goal recorded as closed with upstream's `chartEvaluation_fixedChartTransition` as the H2 template, T stated with upstream's `scalarHolomorphicDeRhamComplex` and kind `test`, the D3 and V1 caveats in the route table.
+- Posted in the ledger and roadmap: `holomorphic-function-pullback` (ready, first in `tools/next.py`), `holomorphic-form-chain-rule` (after H1), `holomorphic-form-pullback-presheaf` (after H2 and `wedge-presheaf`), `rational-form-pullback` (after H4 and `rational-de-rham-complex`), `elliptic-omega-cm` (test, after H4, `elliptic-omega`, `elliptic-cm-points`).
+- `holomorphic-form-pullback` keeps its id as the sheaf-level node H4; its entry is replaced by the red team's text and it now depends on `holomorphic-form-pullback-presheaf`.
+- `de-rham-hypercohomology-pullback` now also depends on `rational-form-pullback`; its note carries findings 6 and 7 (the unit square against `pullbackQX` as its first sub-rung, the map on Ext built from `Abelian.Ext.mapExactFunctor (pullbackQ _)`).
+- Change 5: conventions row "Pullback of holomorphic forms" added after "Pullback on de Rham cohomology". The update of row "Holomorphic form on E" waits for `elliptic-omega-cm` to be checked; its ledger note says so.
+- Change 6: the kill row in `docs/notes/2026-11-27-t1-plan.md` §7 moved to `holomorphic-form-chain-rule` (two releases open a thinker session before the divisor route is adopted), and the D2 paragraph matches. `docs/strategy.md` names no D2 kill row.
+- Issues for the five new rungs are left to the coordinator.
+- Next: `holomorphic-function-pullback`, then `holomorphic-form-chain-rule`.

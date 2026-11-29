@@ -2066,18 +2066,86 @@
       "note": "Checked 2026-11-28 by HodgeLadder.contMDiff_pointMap (module HodgeLadder.General.PointMapAnalytic, proved in fibre-class-pullback-iso, #352): for f : X ⟶ Y over Spec ℂ with SmoothOfRelativeDimension d X.hom and SmoothOfRelativeDimension e Y.hom, Point.map f is ContMDiff ω for the model spaces of the maximal atlases, from upstream analyticAt_localChart_symm_map. Red team: docs/sketches/fibre-class-pullback-iso.redteam.md (finding on contMDiff_pointMap: true and honestly derived; no duplicate upstream or in the port). Plan: docs/notes/2026-11-27-t1-plan.md, node D1. First sub-rung of hodge-filtration-pullback. Failed so far: nothing (new). Size: medium."
     },
     {
-      "id": "holomorphic-form-pullback",
-      "title": "Pullback of upstream's holomorphic forms along g : X ⟶ Y: a morphism of sheaves from Ω^p_Y to the direct image of Ω^p_X, commuting with d, the wedge and the unit, well defined on upstream's quotient by the chart-evaluation kernel",
+      "id": "holomorphic-function-pullback",
+      "title": "Pullback of upstream's holomorphic functions along g : X ⟶ Y: holomorphicFunctionPullback g V : OpenHolomorphicFunctions Y e (op V) →ₐ[ℂ] OpenHolomorphicFunctions X d (op ((Opens.map (Cup.pointMap g)).obj V)), f ↦ f ∘ Point.map g, with _apply, _restriction and _id",
       "status": "open",
       "kind": "foundation",
       "module": null,
       "declarations": [],
       "depends_on": [
-        "complex-point-map-analytic",
+        "complex-point-map-analytic"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H1); plan docs/notes/2026-11-27-t1-plan.md, node D2. Analyticity of x ↦ f ⟨g x, _⟩ on g⁻¹V from contMDiff_pointMap and contMDiffAt_subtype_iff (Mathlib has no codomain restriction of ContMDiff into an open, so define the function directly). _apply pins the map pointwise; _id: holomorphicFunctionPullback (𝟙 X) V = AlgHom.id ℂ _, no cast (preimage along 𝟙 is V by rfl). No sign. Red team: docs/sketches/holomorphic-form-pullback.redteam.md (statement pass with changes). Failed so far: nothing (new). Size: small, 60 to 90. Ready."
+    },
+    {
+      "id": "holomorphic-form-chain-rule",
+      "title": "Chain rule and descent: chartEvaluation of Algebra.DeRham.map (holomorphicFunctionPullback g V) p θ at y' in the chart at z' equals (chartEvaluation θ at e_z (g (e'⁻¹ y'))).compContinuousLinearMap (fderiv ℂ (e_z ∘ Point.map g ∘ e'⁻¹) y'); hence the map carries chartEvaluationKernel into chartEvaluationKernel",
+      "status": "open",
+      "kind": "foundation",
+      "module": null,
+      "declarations": [],
+      "depends_on": [
+        "holomorphic-function-pullback"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H2). Declarations planned: differentiableAt_chart_pointMap (H2a, closed in scratch including the openness goal), the chain rule for chartSectionDifferential (H2b), chartEvaluation_map_holomorphicFunctionPullback, map_holomorphicFunctionPullback_mem_chartEvaluationKernel (z = g(e'⁻¹ y'), hz by mem_extChartAt_source). Template: upstream chartSectionDifferential_fixedChartTransition and chartEvaluation_fixedChartTransition (HolomorphicPoincare.lean), the case g = 𝟙 (F = fixedChartTransition by rfl). Convention row \"Pullback of holomorphic forms\": precomposition in every slot with the chart derivative of g, upstream's chart-change convention; exact, no sign. Kill criterion: two releases on the descent open a thinker session before the divisor route of plan §3 is adopted (plan §7). Fallback inside: compare the two algebra maps through chartExtMap by ExteriorAlgebra.hom_ext and Derivation.liftKaehlerDifferential_unique. Red team: docs/sketches/holomorphic-form-pullback.redteam.md. Failed so far: nothing (new). Size: medium, 150 to 220. After H1."
+    },
+    {
+      "id": "holomorphic-form-pullback-presheaf",
+      "title": "holomorphicFormPullback g V p : HolomorphicForm Y e (op V) p →ₗ[ℂ] HolomorphicForm X d (op ((Opens.map (Cup.pointMap g)).obj V)) p, liftQ of mkQ ∘ Algebra.DeRham.map, commuting exactly with holomorphicFormRestriction, holomorphicFormDifferential, holomorphicFormOfConstant and holomorphicWedge, with _id, and the presheaf morphism holomorphicDeRhamPresheafPullback",
+      "status": "open",
+      "kind": "foundation",
+      "module": null,
+      "declarations": [],
+      "depends_on": [
+        "holomorphic-form-chain-rule",
         "wedge-presheaf"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node D2. Kill criterion: two releases on the descent through chartEvaluationKernel mark the Hodge route of the instance dead; fall back to the divisor route (plan §3). Failed so far: nothing (new). Size: large."
+      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H3). Declarations planned: holomorphicFormPullback, _mk (rfl), _restriction, _differential, _ofConstant, _wedge, _id (holomorphicFormPullback (𝟙 X) V p = LinearMap.id, from Algebra.DeRham.map_id), holomorphicDeRhamPresheafPullback into TopCat.Presheaf.pushforward AddCommGrpCat (Cup.pointMap g). Restriction from Algebra.DeRham.map_comp and H1; d from map_differential; unit from map_ofConstant; wedge from map_formWedge and holomorphicWedge_mk, no sign. Red team: docs/sketches/holomorphic-form-pullback.redteam.md. Failed so far: nothing (new). Size: medium, 120 to 160. After H2."
+    },
+    {
+      "id": "holomorphic-form-pullback",
+      "title": "Pullback of upstream's holomorphic forms on sheaves: holomorphicDeRhamSheafPullback g p : holomorphicDeRhamSheaf Y e p ⟶ g_* holomorphicDeRhamSheaf X d p, determined by its toSheafify square, commuting with holomorphicDeRhamSheafDifferential; the map of complexes holomorphicDeRhamComplexPullback; the presheaf unit square against constantsToHolomorphicDeRhamZero; the adjoint g⁻¹Ω^p_Y ⟶ Ω^p_X",
+      "status": "open",
+      "kind": "foundation",
+      "module": null,
+      "declarations": [],
+      "depends_on": [
+        "holomorphic-form-pullback-presheaf"
+      ],
+      "contributors": [],
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node D2; sketch docs/sketches/holomorphic-form-pullback.md (H4; split into H1 to H5 and the test elliptic-omega-cm). Declarations planned: holomorphicDeRhamSheafPullback (sheafifyLift then g_* of toSheafify), toSheafify_comp_holomorphicDeRhamSheafPullback, holomorphicDeRhamSheafPullback_differential, holomorphicDeRhamComplexPullback, _f, constantsToHolomorphicDeRhamZero_comp_pullback (constantsToHolomorphicDeRhamZero Y e ≫ holomorphicDeRhamPresheafPullback g 0 = (TopCat.Presheaf.pushforward AddCommGrpCat (Cup.pointMap g)).map (constantsToHolomorphicDeRhamZero X d); the pushforward of 𝓒ᵖ is 𝓒ᵖ by rfl), holomorphicDeRhamSheafPullbackAdj (homEquiv.symm of TopCat.Sheaf.pullbackPushforwardAdjunction). The rational form is rung rational-form-pullback. Kill criterion moved to holomorphic-form-chain-rule. Red team: docs/sketches/holomorphic-form-pullback.redteam.md (statement pass with changes). Failed so far: nothing (new). Size: medium, 120 to 180. After H3."
+    },
+    {
+      "id": "rational-form-pullback",
+      "title": "The rational pullback for D3: rationalHolomorphicFormSheafPullback g p : rationalHolomorphicFormSheaf Y e p ⟶ g_* rationalHolomorphicFormSheaf X d p in sheaves of ℚ-vector spaces, over holomorphicDeRhamSheafPullback through forgetRationalHolomorphicFormSheafIso, with the ℚ unit square on presheaves and the adjoint into pullbackQ",
+      "status": "open",
+      "kind": "foundation",
+      "module": null,
+      "declarations": [],
+      "depends_on": [
+        "holomorphic-form-pullback",
+        "rational-de-rham-complex"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H5, added by the red team, finding 6). Declarations planned: rationalHolomorphicFormPresheafPullback and whiskerRight_rationalHolomorphicFormPresheafPullback (= holomorphicDeRhamPresheafPullback g p, moved from H4); rationalConstantsToFormsPresheaf_comp_pullback (rationalConstantsToFormsPresheaf Y e ≫ rationalHolomorphicFormPresheafPullback g 0 = Functor.whiskerLeft (Opens.map (Cup.pointMap g)).op (rationalConstantsToFormsPresheaf X d)); rationalHolomorphicFormSheafPullback with its toSheafify and differential squares; the forget square ((Cup.forgetSheaf _).map (rationalHolomorphicFormSheafPullback g p) ≫ (TopCat.Sheaf.pushforward AddCommGrpCat (Cup.pointMap g)).map (forgetRationalHolomorphicFormSheafIso X d p).hom = (forgetRationalHolomorphicFormSheafIso Y e p).hom ≫ holomorphicDeRhamSheafPullback g p; forget commutes with pushforward on objects by rfl); the adjoint pullbackQ (Cup.pointMap g) (Ω^p_ℚ,Y) ⟶ Ω^p_ℚ,X. All statements elaborated in scratch. The unit square against pullbackQX is D3's first sub-rung. No sign. Failed so far: nothing (new). Size: small to medium, 80 to 120. After H4."
+    },
+    {
+      "id": "elliptic-omega-cm",
+      "title": "[i]^*ω = iω on E: (holomorphicDeRhamSheafPullback ellipticI 1).hom.app (op ⊤) ellipticOmega = ((scalarHolomorphicDeRhamComplex ellipticCurve (dim ellipticCurve.left) Complex.I).f 1).hom.app (op ⊤) ellipticOmega, and ≠ the same with −i",
+      "status": "open",
+      "kind": "test",
+      "module": null,
+      "declarations": [],
+      "depends_on": [
+        "holomorphic-form-pullback",
+        "elliptic-omega",
+        "elliptic-cm-points"
+      ],
+      "contributors": [],
+      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (T). Test of D2, off the critical path of F1 (D6 takes the eigenvalue from Module.End.exists_eigenvalue). Declarations planned: ellipticOmega_pullback_ellipticI, ellipticOmega_pullback_ellipticI_ne (−i), ellipticI_preimage_overlapOpen and its V₂, V₃ forms, the coordinate identities x ∘ [i] = −x, y ∘ [i] = iy, u ∘ [i] = iu, w ∘ [i] = −iw, the local identities [i]^*(w dx) = i · w dx on V₁, [i]^*(2a dy) = i · 2a dy on V₂, [i]^*(−2b du) = i · (−2b du) on V₃ (a, b invariant), then ellipticOmega_eq_of_res-style separation. If the abbrev formSheafScalar is kept, formSheafScalar_eq (rfl to upstream's scalarHolomorphicDeRhamComplex component) is a declaration. Signs: rows \"Complex multiplication on E\" ([i] = [−x : iy : z]) and \"Holomorphic form on E\"; the statement holds for +i and fails for −i; insensitive to ω ↦ cω. Red team: docs/sketches/holomorphic-form-pullback.redteam.md (finding 9, signs recomputed). When checked, replace the clause \"is not yet checked and cannot be stated at the pin\" in docs/conventions.md row \"Holomorphic form on E\" with the text of red team change 5. Failed so far: nothing (new). Size: medium, 180 to 250. After H4."
     },
     {
       "id": "de-rham-hypercohomology-pullback",
@@ -2088,11 +2156,12 @@
       "declarations": [],
       "depends_on": [
         "holomorphic-form-pullback",
+        "rational-form-pullback",
         "de-rham-pullback",
         "rational-de-rham-complex"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node D3. Failed so far: nothing (new). Needs split before a prover starts. Size: large."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node D3. Failed so far: nothing (new). Needs split before a prover starts. Size: large. Red team holomorphic-form-pullback (findings 6, 7): first sub-rung of the split is the unit square (pullbackQ (Cup.pointMap g)).map (rationalConstantsToFormsSheaf Y e) ≫ adj 0 = (Cup.pullbackQX (Cup.pointMap g)).hom ≫ rationalConstantsToFormsSheaf X d (elaborated), through the transpose of pullbackQX under constantSheafAdj; build the map on Ext from the Abelian.Ext.mapExactFunctor (pullbackQ _) of conjExt so that no (−1)^n from shift isomorphisms can appear; check the map at g = 𝟙 with holomorphicFormPullback_id; commute g_* with the ℤ-extension and stupidTrunc for D4."
     },
     {
       "id": "hodge-filtration-pullback",
