@@ -307,4 +307,5 @@ public import HodgeLadder.Tests.WeilEllipticSquareNonzero
 public import HodgeLadder.Pullback.SingularNaturality
 public import HodgeLadder.Hodge.HolomorphicFunctionPullback
 public import HodgeLadder.Hodge.HolomorphicFormChainRule
+public import HodgeLadder.Hodge.HolomorphicFormPullbackPresheaf
 public import HodgeLadder.Tests.HolomorphicFunctionPullbackEllipticI
