@@ -2477,22 +2477,68 @@
         "elliptic-curve-hodge-filtration-proper"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F1. A decomposable case: here the Weil classes are spanned by graph classes, so the instance tests the definitions, and the exceptional content of T1 starts at T3. Failed so far: nothing (new). Size: medium. Vacuity guard (red team elliptic-curve-holomorphic-form, findings 9 and 12): the instance would hold for a degenerate reason if upstream's F¹ were ⊤; F^1 H_dR^1(E) ≠ ⊥ is checked (elliptic-curve-holomorphic-form) and F^1 H_dR^1(E) ≠ ⊤ is checked (elliptic-curve-hodge-filtration-proper, ellipticCurve_hodgeFiltration_one_ne_top), so on E the guard holds on both sides. No rung states F^1 H_dR^2(ellipticSquare) ≠ ⊤, the guard at the level of the reduction's conclusion."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F1. A decomposable case: here the Weil classes are spanned by graph classes, so the instance tests the definitions, and the exceptional content of T1 starts at T3. Failed so far: nothing (new). Size: medium. Vacuity guard (red team elliptic-curve-holomorphic-form, findings 9 and 12): the instance would hold for a degenerate reason if upstream's F¹ were ⊤; F^1 H_dR^1(E) ≠ ⊥ is checked (elliptic-curve-holomorphic-form) and F^1 H_dR^1(E) ≠ ⊤ is checked (elliptic-curve-hodge-filtration-proper, ellipticCurve_hodgeFiltration_one_ne_top), so on E the guard holds on both sides. No rung states F^1 H_dR^2(ellipticSquare) ≠ ⊤, the guard at the level of the reduction's conclusion. Vacuity guard W ≠ 0: weil-elliptic-square-nonzero (checked) gives finrank ℚ (weilSpace ellipticSquare ellipticWeilEndo 1) = 2 with the basis w₁ = pr₁^*x₁ ∪ pr₂^*x₁ + pr₁^*x₂ ∪ pr₂^*x₂, w₂ = pr₁^*x₁ ∪ pr₂^*x₂ − pr₁^*x₂ ∪ pr₂^*x₁ (ellipticWeilBasis); up to a nonzero rational ε not pinned at the pin, w₂ = ε⁻¹([Δ] − [pt × E] − [E × pt]) and w₁ = −ε⁻¹([Γ_[i]] − [pt × E] − [E × pt]) (red team weil-elliptic-square-nonzero, finding 3), the explicit targets of the divisor fallback."
     },
     {
       "id": "weil-elliptic-square-nonzero",
       "title": "Non-vacuity of the instance: finrank ℚ (weilSpace ellipticSquare ellipticWeilEndo 1) = 2, with explicit elements pr₁^*x₁ ∪ pr₂^*x₁ + pr₁^*x₂ ∪ pr₂^*x₂ and pr₁^*x₁ ∪ pr₂^*x₂ − pr₁^*x₂ ∪ pr₂^*x₁",
-      "status": "open",
+      "status": "checked",
       "kind": "test",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Tests.WeilEllipticSquareNonzero",
+      "declarations": [
+        "HodgeLadder.Tests.pullbackCoh_neg'",
+        "HodgeLadder.Tests.pullbackCoh_sub'",
+        "HodgeLadder.Tests.neg_cup'",
+        "HodgeLadder.Tests.cup_neg'",
+        "HodgeLadder.Tests.mem_weilSpace_one_iff",
+        "HodgeLadder.Tests.weilClassOne_mem",
+        "HodgeLadder.Tests.weilClassTwo_mem",
+        "HodgeLadder.Tests.linearIndependent_add_sub",
+        "HodgeLadder.Tests.pullbackCoh_ellipticWeilEndo_b0",
+        "HodgeLadder.Tests.pullbackCoh_ellipticWeilEndo_b1",
+        "HodgeLadder.Tests.pullbackCoh_ellipticWeilEndo_b2",
+        "HodgeLadder.Tests.pullbackCoh_ellipticWeilEndo_b3",
+        "HodgeLadder.Tests.pullbackCoh_ellipticNeg",
+        "HodgeLadder.Tests.pullbackCoh_prodMap_ellipticNeg",
+        "HodgeLadder.Tests.pullbackCoh_ellipticWeilEndo_sq",
+        "HodgeLadder.Tests.finrank_weilSpace_ellipticSquare_both",
+        "HodgeLadder.Tests.finrank_weilSpace_ellipticSquare",
+        "HodgeLadder.Tests.ellipticWeilClassOne",
+        "HodgeLadder.Tests.ellipticWeilClassTwo",
+        "HodgeLadder.Tests.ellipticWeilClassOne_mem",
+        "HodgeLadder.Tests.ellipticWeilClassTwo_mem",
+        "HodgeLadder.Tests.ellipticWeilClassOne_eq",
+        "HodgeLadder.Tests.ellipticWeilClassTwo_eq",
+        "HodgeLadder.Tests.linearIndependent_ellipticWeilClass",
+        "HodgeLadder.Tests.finiteDimensional_ellipticSquareH2",
+        "HodgeLadder.Tests.span_ellipticWeilClass",
+        "HodgeLadder.Tests.ellipticWeilBasis",
+        "HodgeLadder.Tests.coe_ellipticWeilBasis",
+        "HodgeLadder.Tests.weil_elliptic_square_nonzero",
+        "HodgeLadder.Tests.ellipticWeilClassOne_ne_zero",
+        "HodgeLadder.Tests.ellipticWeilClassTwo_ne_zero",
+        "HodgeLadder.Tests.weilSpace_ellipticSquare_ne_bot",
+        "HodgeLadder.Tests.weilSpace_ellipticSquare_ne_top",
+        "HodgeLadder.Tests.eq_zero_of_mem_weilSpace_one_neg_one",
+        "HodgeLadder.Tests.ellipticWeilClassOne_not_mem_neg",
+        "HodgeLadder.Tests.ellipticWeilClassTwo_not_mem_neg"
+      ],
       "depends_on": [
         "elliptic-square-cohomology",
         "weil-space",
-        "elliptic-square-h2-rank"
+        "elliptic-square-h2-rank",
+        "elliptic-curve-cohomology",
+        "elliptic-square-witness",
+        "weil-surface-rank",
+        "pullback-functorial",
+        "elliptic-curve-cm",
+        "cup-pullback",
+        "cup-product"
       ],
-      "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F2. Failed so far: nothing (new). Size: medium. The rank half follows from HodgeLadder.Weil.finrank_weilSpace_of_sq at d = 1 given finrank H_dR^1 = 4, finrank H_dR^2 = 6, the span (elliptic-square-cohomology plus the rank 6 fact) and (ellipticWeilEndo^*)² = −1 on H¹(ellipticSquare; ℚ), with no balance and so no hodge-filtration-pullback; the explicit elements remain this rung's content. Red team elliptic-square-cohomology (2026-11-28, findings 8 and 10): hsq for ellipticWeilEndo at d = 1, the rank half through finrank_weilSpace_of_sq, and the membership of the first element compiled in scratch with standard axioms, the second through a generic lemma over free classes (text in O1 there); state membership through a lemma over free classes a₀, …, a₃ (direct rw on the concrete pullbackCoh patterns hits the heartbeat limit). The elements depend on ellipticWeilEndo = [i] × [i]³; their independence is ellipticSquareH2Basis on disjoint index pairs."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. weil_elliptic_square_nonzero : finrank ℚ (weilSpace ellipticSquare ellipticWeilEndo 1) = 2, w₁ = pr₁^*x₁ ∪ pr₂^*x₁ + pr₁^*x₂ ∪ pr₂^*x₂ and w₂ = pr₁^*x₁ ∪ pr₂^*x₂ − pr₁^*x₂ ∪ pr₂^*x₁ lie in it, are linearly independent and span it; ellipticWeilBasis is the basis w₁, w₂. Route: f^* b₀ = −b₁, f^* b₁ = b₀, f^* b₂ = b₃, f^* b₃ = −b₂ for f = [i] × [i]³ (pullbackCoh_ellipticWeilEndo_b0 … b3, from C7's matrix and ellipticWeilEndo_fst/_snd); membership through weilClassOne_mem, weilClassTwo_mem over free classes a₀, …, a₃ of any Z (no heartbeat option needed); (f^*)² = −1 on H¹(E × E; ℚ) (pullbackCoh_ellipticWeilEndo_sq, f ∘ f = [−1] × [−1] on ellipticSquareH1Basis) and finrank_weilSpace_of_sq at d = 1 give rank 2 and rank 4 for the +1-eigenspace (finrank_weilSpace_ellipticSquare_both); independence from linearIndependent_ellipticSquareH2 on the disjoint pairs {(0,2),(1,3)} and {(0,3),(1,2)} (linearIndependent_add_sub); span by rank. Sign: weilSpace at d = 1 is ker (f^* + 1); w₁, w₂ are outside the +1-eigenspace (ellipticWeilClassOne_not_mem_neg, ellipticWeilClassTwo_not_mem_neg); no Ψ sign enters. Earlier note: plan docs/notes/2026-11-27-t1-plan.md, node F2; red team elliptic-square-cohomology (findings 8 and 10, O1) gave the route. Kernel about 306 s for the module (serial trace.profiler, 2026-11-28; pullbackCoh_ellipticWeilEndo_sq 47.6 s, the basis and its coe lemma about 48 s, the two concrete memberships 18 s each), about 5.5 min wall; row in docs/gaps.md Known weaknesses. Red team 2026-11-28 (docs/sketches/weil-elliptic-square-nonzero.redteam.md): pass with changes; eigenvalues by hand, f^* w₁ = −w₁, f^* w₂ = −w₂; w₁ ∈ weilSpace ellipticSquare (prod.map ellipticI ellipticI) (−1) and ([i] × 1)^* w₁ = w₂ in scratch; w₁, w₂ are, up to sign, the Künneth (1,1)-parts of [Γ_[i]] and [Δ]."
     },
     {
       "id": "weil-elliptic-square-grpobj",
