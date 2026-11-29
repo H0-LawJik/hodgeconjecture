@@ -1992,19 +1992,49 @@
     {
       "id": "elliptic-square-cohomology",
       "title": "On E × E: H¹ has basis pr₁^*x₁, pr₁^*x₂, pr₂^*x₁, pr₂^*x₂, and H² is spanned by cups of these; hence finrank H_dR^1 = 4 and H_dR^2 is spanned by deRhamCup of H¹_dR classes",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Tests.EllipticSquareCohomology",
+      "declarations": [
+        "HodgeLadder.Tests.ellipticSquareTorusHomeo",
+        "HodgeLadder.Tests.ellipticSquareH1",
+        "HodgeLadder.Tests.homeoWinding_ellipticSquare_castAdd",
+        "HodgeLadder.Tests.homeoWinding_ellipticSquare_natAdd",
+        "HodgeLadder.Tests.rationalCohomology_ellipticSquareH1",
+        "HodgeLadder.Tests.ellipticSquarePsi",
+        "HodgeLadder.Tests.symm_homeoWinding_ellipticSquare",
+        "HodgeLadder.Tests.linearIndependent_ellipticSquareH1",
+        "HodgeLadder.Tests.span_ellipticSquareH1",
+        "HodgeLadder.Tests.ellipticSquareH1Basis",
+        "HodgeLadder.Tests.coe_ellipticSquareH1Basis",
+        "HodgeLadder.Tests.finrank_ellipticSquareH1",
+        "HodgeLadder.Tests.ellipticSquareH2",
+        "HodgeLadder.Tests.rationalCohomology_ellipticSquareH2",
+        "HodgeLadder.Tests.span_ellipticSquareH2",
+        "HodgeLadder.Tests.finrank_deRham_one_ellipticSquare",
+        "HodgeLadder.Tests.span_fieldToDeRhamCohomology_ellipticSquareH1",
+        "HodgeLadder.Tests.linearIndependent_fieldToDeRhamCohomology_ellipticSquareH1",
+        "HodgeLadder.Tests.span_deRhamCup_ellipticSquare",
+        "HodgeLadder.Tests.elliptic_square_cohomology",
+        "HodgeLadder.Tests.ellipticSquareH1_fst_ne_snd"
+      ],
       "depends_on": [
         "elliptic-curve-cohomology",
         "elliptic-square-witness",
         "pullback-functorial",
         "torus-singular-cohomology",
-        "winding-class-pullback"
+        "winding-class-pullback",
+        "complex-points-prod",
+        "pullback-singular-naturality",
+        "cup-graded-commutative",
+        "de-rham-cup",
+        "de-rham-rational-base-change",
+        "de-rham-rational-span"
       ],
-      "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C8. Discharges the rank and span hypotheses of weil-surface-reduction at E × E. Failed so far: nothing (new). Size: medium. Does not supply finrank ℂ H_dR^2(ellipticSquare) = 6, the third hypothesis of weil-surface-rank (finrank_weilSpace_of_sq); the rank count on E × E needs it as well (b₂ = 6, Künneth; red team docs/sketches/weil-surface-rank.redteam.md). That fact is the open rung elliptic-square-h2-rank."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. b = ellipticSquareH1 = ![pr₁^* x₁, pr₁^* x₂, pr₂^* x₁, pr₂^* x₂] (Cup.pullbackCoh along prod.fst, prod.snd of the basis of elliptic-curve-cohomology). Chart H = ellipticSquareTorusHomeo = pointProdHomeomorph E E then Torus.prodTorusHomeo h h (h = ellipticTorusHomeo, first factor first), (E × E)(ℂ) ≃ₜ T⁴; homeoWinding_ellipticSquare_castAdd/_natAdd read the coordinates of H as pr₁^*, pr₂^* of homeoWinding h; with Ψ naturality (pullback-singular-naturality), rationalCohomology_ellipticSquareH1 : Ψ bₖ = homeoWinding H k, index order b₀ ↔ castAdd 2 0, b₁ ↔ castAdd 2 1, b₂ ↔ natAdd 2 0, b₃ ↔ natAdd 2 1. H¹: linearIndependent_ellipticSquareH1, span_ellipticSquareH1, ellipticSquareH1Basis with coe b, finrank_ellipticSquareH1 = 4, by transport of torus-singular-cohomology along Ψ (ellipticSquarePsi, toLinearEquiv by map_rat_smul) and H. H²: ellipticSquareH2 p = b_i ∪ b_j for i < j; rationalCohomology_ellipticSquareH2 : Ψ (b_i ∪ b_j) = −H^*(a_i ⌣ a_j), exact, the (−1)^{1·1} of cup_singular_comparison'; span_ellipticSquareH2 : the six cups span H²(E × E; ℚ). De Rham: finrank_deRham_one_ellipticSquare : finrank ℂ H_dR^1(ellipticSquare) = 4 (finrank_deRham_eq_finrank_rat); span_fieldToDeRhamCohomology_ellipticSquareH1 and linearIndependent_fieldToDeRhamCohomology_ellipticSquareH1 : the ι bₖ are a ℂ-basis of H_dR^1; span_deRhamCup_ellipticSquare : span ℂ (image2 (fun x y => deRhamCup x y 2 _) univ univ) = ⊤ in H_dR^2(ellipticSquare), x, y over H_dR^1(ellipticSquare), by span_range_fieldToDeRhamCohomology_rat and fieldToDeRhamCohomology_cup. The rank and span hypotheses of weilSpace_le_hodge_of_rank_span (weil-surface-reduction) at A = ellipticSquare, same spelling. One-Prop form elliptic_square_cohomology; test ellipticSquareH1_fst_ne_snd (pr₁^* x₁ ≠ pr₂^* x₁). Sign: only Ψ (b_i ∪ b_j) = −H^*(a_i ⌣ a_j); the basis and span statements are sign-insensitive. Kernel time about 140 s for the module (ellipticSquarePsi 37 s, ellipticSquareH1Basis 29 s, coe_ellipticSquareH1Basis 14 s, every other declaration under 7 s; Known weaknesses, Module ℚ instance on H^n(X; ℚ)). Plan: docs/notes/2026-11-27-t1-plan.md, node C8. Does not supply finrank ℂ H_dR^2(ellipticSquare) = 6, the third hypothesis of weil-surface-rank (finrank_weilSpace_of_sq): that is rung elliptic-square-h2-rank. Red team 2026-11-28: docs/sketches/elliptic-square-cohomology.redteam.md, pass with changes; consumer types elaborated at ellipticSquare (F1 needs only hW, F2 only hsq, closed in scratch)."
     },
     {
       "id": "complex-point-map-analytic",
@@ -2452,7 +2482,7 @@
         "elliptic-square-h2-rank"
       ],
       "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F2. Failed so far: nothing (new). Size: medium. The rank half follows from HodgeLadder.Weil.finrank_weilSpace_of_sq at d = 1 given finrank H_dR^1 = 4, finrank H_dR^2 = 6, the span (elliptic-square-cohomology plus the rank 6 fact) and (ellipticWeilEndo^*)² = −1 on H¹(ellipticSquare; ℚ), with no balance and so no hodge-filtration-pullback; the explicit elements remain this rung's content."
+      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node F2. Failed so far: nothing (new). Size: medium. The rank half follows from HodgeLadder.Weil.finrank_weilSpace_of_sq at d = 1 given finrank H_dR^1 = 4, finrank H_dR^2 = 6, the span (elliptic-square-cohomology plus the rank 6 fact) and (ellipticWeilEndo^*)² = −1 on H¹(ellipticSquare; ℚ), with no balance and so no hodge-filtration-pullback; the explicit elements remain this rung's content. Red team elliptic-square-cohomology (2026-11-28, findings 8 and 10): hsq for ellipticWeilEndo at d = 1, the rank half through finrank_weilSpace_of_sq, and the membership of the first element compiled in scratch with standard axioms, the second through a generic lemma over free classes (text in O1 there); state membership through a lemma over free classes a₀, …, a₃ (direct rw on the concrete pullbackCoh patterns hits the heartbeat limit). The elements depend on ellipticWeilEndo = [i] × [i]³; their independence is ellipticSquareH2Basis on disjoint index pairs."
     },
     {
       "id": "weil-elliptic-square-grpobj",
