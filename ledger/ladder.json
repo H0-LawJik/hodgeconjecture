@@ -1945,19 +1945,49 @@
     {
       "id": "elliptic-curve-cohomology",
       "title": "H¹(ellipticCurve; ℚ) has basis the sheaf winding classes x₁, x₂ and H² = ℚ (x₁ ∪ x₂); ellipticI^* x₁ = −x₂ and ellipticI^* x₂ = x₁, so (ellipticI^*)² = −1 on H¹",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Tests.EllipticCurveCohomology",
+      "declarations": [
+        "HodgeLadder.Tests.ellipticWindingOne",
+        "HodgeLadder.Tests.ellipticWindingTwo",
+        "HodgeLadder.Tests.ellipticPsi",
+        "HodgeLadder.Tests.ellipticPsi_apply",
+        "HodgeLadder.Tests.symm_homeoWinding_eq",
+        "HodgeLadder.Tests.linearIndependent_ellipticH1",
+        "HodgeLadder.Tests.span_ellipticH1",
+        "HodgeLadder.Tests.ellipticH1Basis",
+        "HodgeLadder.Tests.coe_ellipticH1Basis",
+        "HodgeLadder.Tests.finrank_ellipticH1",
+        "HodgeLadder.Tests.finrank_ellipticH2",
+        "HodgeLadder.Tests.span_ellipticH2",
+        "HodgeLadder.Tests.ellipticH2Basis",
+        "HodgeLadder.Tests.coe_ellipticH2Basis",
+        "HodgeLadder.Tests.ellipticTorusHomeo_ellipticI",
+        "HodgeLadder.Tests.pullbackCoh_ellipticI_windingOne",
+        "HodgeLadder.Tests.pullbackCoh_ellipticI_windingTwo",
+        "HodgeLadder.Tests.cohomologyMap_ellipticI_homeo",
+        "HodgeLadder.Tests.pullbackCoh_ellipticI_sq",
+        "HodgeLadder.Tests.elliptic_curve_cohomology",
+        "HodgeLadder.Tests.ellipticWindingOne_ne_ellipticWindingTwo",
+        "HodgeLadder.Tests.pullbackCoh_ellipticI_windingOne_ne",
+        "HodgeLadder.Tests.pullbackCoh_ellipticI_windingOne_order_four",
+        "HodgeLadder.Tests.rationalCohomology_cup_ellipticWinding"
+      ],
       "depends_on": [
         "elliptic-curve-torus-data",
         "pullback-singular-naturality",
         "torus-singular-cohomology",
         "winding-class-pullback",
-        "elliptic-quotient-torus"
+        "elliptic-quotient-torus",
+        "cup-odd-degree-test",
+        "elliptic-curve-uniformization",
+        "elliptic-curve-cm"
       ],
-      "contributors": [],
-      "note": "Plan: docs/notes/2026-11-27-t1-plan.md, node C7. The signs of ellipticI^* depend on the orientation of (ω₁, ω₂); the plan uses only (ellipticI^*)² = −1. Failed so far: nothing (new). Size: medium. Sign check (red team winding-class-pullback, finding 2): the title's ellipticI^* x₁ = −x₂, ellipticI^* x₂ = x₁ holds when h : E(ℂ) ≃ₜ T² satisfies h ∘ ellipticI = rot ∘ h, i.e. h⁻¹(s, t) = Φ(s c + t·ic) on Λ = c·ℤ[i], (ω₁, ω₂) = (c, ic), Im(ω₂/ω₁) > 0; then x₁, x₂ are homeoWinding h 0, homeoWinding h 1. For (ω₁, ω₂) = (c, −ic) the conjugate is rot⁻¹ and the signs swap (ellipticI^* x₁ = x₂, ellipticI^* x₂ = −x₁). (ellipticI^*)² = −1 holds for both. The homeomorphism ψ : ℂ ⧸ Λ ≃ₜ UnitAddTorus (Fin 2) with ψ ∘ (I * ·) = rot ∘ ψ is rung elliptic-quotient-torus (red team of elliptic-curve-uniformization, O1); h = ψ ∘ Φ.symm."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. x₁ = ellipticWindingOne, x₂ = ellipticWindingTwo are Cup.sheafWindingClass of ellipticAngleOne, ellipticAngleTwo (rung elliptic-curve-torus-data), and Ψ⁻¹ ∘ homeoWinding h = ![x₁, x₂] for h = ellipticTorusHomeo = ψ ∘ Φ.symm (symm_homeoWinding_eq, from rationalCohomology_sheafWindingClass_angleOne/Two). H¹: linearIndependent_ellipticH1, span_ellipticH1, basis ellipticH1Basis with coe ![x₁, x₂], finrank_ellipticH1 = 2, by transporting Torus.linearIndependent_windingClass_of_homeomorph and span_windingClass_of_homeomorph along Ψ as a ℚ-linear equivalence (ellipticPsi, toLinearEquiv of upstream's AddEquiv by map_rat_smul). H²: finrank_ellipticH2 = 1 from finrank_cohomology_two_of_homeomorph (2.choose 2), and span_ellipticH2 : span ℚ {x₁ ∪ x₂} = ⊤ by finrank_eq_one_iff_of_nonzero with elliptic_cup_ne_zero (rung cup-odd-degree-test); basis ellipticH2Basis = ![x₁ ∪ x₂]. CM: ellipticTorusHomeo_ellipticI, h ∘ pointMap ellipticI = rot ∘ h, from ellipticUniformization_I_mul and ellipticQuotientTorus_I_mul; then pullbackCoh_ellipticI_windingOne : ellipticI^* x₁ = −x₂ and pullbackCoh_ellipticI_windingTwo : ellipticI^* x₂ = x₁ by homeoWinding_pullback_of_comm_rot and Ψ naturality (rationalCohomologyAddEquivSingularCohomology_pullbackCoh), the title's signs, exact; pullbackCoh_ellipticI_sq : (ellipticI^*)² = −1 on all of H¹(E; ℚ) by conjugating to rot^* (cohomologyMap_ellipticI_homeo) and rot_pullback_sq. Sign test pullbackCoh_ellipticI_windingOne_ne : ellipticI^* x₁ ≠ x₂ (the rot⁻¹ value). One-Prop form elliptic_curve_cohomology. Statements on pullbackCoh, not pullbackCohLinear. Kernel time about 190 s for the module (Known weaknesses, Module ℚ instance on H^n(X; ℚ)). Plan: docs/notes/2026-11-27-t1-plan.md, node C7. Sign check (red team winding-class-pullback, finding 2; red team elliptic-quotient-torus, finding 2): the signs hold for (ω₁, ω₂) = (c, ic), Im(ω₂/ω₁) > 0; for (c, −ic) the conjugate is rot⁻¹ and the signs swap; (ellipticI^*)² = −1 holds for both. Red team 2026-11-28: docs/sketches/elliptic-curve-cohomology.redteam.md, pass with changes; Ψ(x₁ ∪ x₂) = −h^*(a₀ ⌣ a₁) for C8 (conventions row \"Cohomology of E and the action of [i]\")."
     },
     {
       "id": "elliptic-square-cohomology",
