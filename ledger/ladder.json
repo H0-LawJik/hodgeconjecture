@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "project": "hodgeconjecture",
   "repo": "H0-LawJik/hodgeconjecture",
   "toolchain": {
@@ -2120,16 +2120,34 @@
     {
       "id": "holomorphic-form-pullback-presheaf",
       "title": "holomorphicFormPullback g V p : HolomorphicForm Y e (op V) p →ₗ[ℂ] HolomorphicForm X d (op ((Opens.map (Cup.pointMap g)).obj V)) p, liftQ of mkQ ∘ Algebra.DeRham.map, commuting exactly with holomorphicFormRestriction, holomorphicFormDifferential, holomorphicFormOfConstant and holomorphicWedge, with _id, and the presheaf morphism holomorphicDeRhamPresheafPullback",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
+      "module": "HodgeLadder.Hodge.HolomorphicFormPullbackPresheaf",
+      "declarations": [
+        "HodgeLadder.holomorphicFormPullback",
+        "HodgeLadder.holomorphicFormPullback_mk",
+        "HodgeLadder.formRestriction_map_holomorphicFunctionPullback",
+        "HodgeLadder.holomorphicFormPullback_restriction",
+        "HodgeLadder.holomorphicFormPullback_differential",
+        "HodgeLadder.holomorphicFormPullback_ofConstant",
+        "HodgeLadder.holomorphicFormPullback_ofFunction",
+        "HodgeLadder.holomorphicFormPullback_wedge",
+        "HodgeLadder.holomorphicDeRhamPresheafPullback",
+        "HodgeLadder.holomorphicDeRhamPresheafPullback_app",
+        "HodgeLadder.pointMap_preimage_le",
+        "HodgeLadder.holomorphicFunctionPullback_eq_restriction",
+        "HodgeLadder.map_holomorphicFunctionPullback_eq_formRestriction",
+        "HodgeLadder.holomorphicFormPullback_eq_restriction",
+        "HodgeLadder.holomorphicFormPullback_id"
+      ],
       "depends_on": [
         "holomorphic-form-chain-rule",
         "wedge-presheaf"
       ],
-      "contributors": [],
-      "note": "Sketch: docs/sketches/holomorphic-form-pullback.md (H3). Declarations planned: holomorphicFormPullback, _mk (rfl), _restriction, _differential, _ofConstant, _wedge, _eq_restriction (for g : X ⟶ X with hg : ∀ x, Point.map g x = x, holomorphicFormPullback g V p = holomorphicFormRestriction X d (homOfLE (pointMap_preimage_le hg V)).op p, through holomorphicFunctionPullback_eq_restriction) and _id (its instance at 𝟙 X by Point.map_id); the form = LinearMap.id times out in elaboration (red team docs/sketches/holomorphic-form-chain-rule.redteam.md, finding 6); the exact Lean text of pointMap_preimage_le, holomorphicFunctionPullback_eq_restriction, map_holomorphicFunctionPullback_eq_formRestriction, holomorphicFormPullback_eq_restriction and holomorphicFormPullback_id, elaborated verbatim, is required change 4 of that file (keep the Kähler-form step as its own lemma; merged into one rw it times out), holomorphicDeRhamPresheafPullback into TopCat.Presheaf.pushforward AddCommGrpCat (Cup.pointMap g). Restriction from Algebra.DeRham.map_comp and H1; d from map_differential; unit from map_ofConstant; wedge from map_formWedge and holomorphicWedge_mk, no sign. Red team: docs/sketches/holomorphic-form-pullback.redteam.md. Failed so far: nothing (new). Size: medium, 120 to 160. After H2."
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-29 in HodgeLadder.Hodge.HolomorphicFormPullbackPresheaf. holomorphicFormPullback g V p is (chartEvaluationKernel Y e (op V) p).liftQ of mkQ ∘ Algebra.DeRham.map ℂ (holomorphicFunctionPullback g V) p, by H2's map_holomorphicFunctionPullback_mem_chartEvaluationKernel; _mk by rfl. Restriction: formRestriction_map_holomorphicFunctionPullback (Kähler level, Algebra.DeRham.mk_induction with formRestriction_mk, map_mk and H1's rfl restriction law), then holomorphicFormPullback_restriction on classes; a route through Algebra.DeRham.map_comp times out in elaboration (composite AlgHoms over the preimage opens), so the rung does not use it. d from Algebra.DeRham.map_differential, unit from map_ofConstant, zero-forms from map_ofFunction, wedge from map_formWedge and holomorphicWedge_mk, all exact, no sign. holomorphicDeRhamPresheafPullback g p into TopCat.Presheaf.pushforward AddCommGrpCat (Cup.pointMap g), naturality from _restriction, with _app by rfl. Identity law in restriction form, the text of required change 4 of docs/sketches/holomorphic-form-chain-rule.redteam.md verbatim: pointMap_preimage_le, holomorphicFunctionPullback_eq_restriction, map_holomorphicFunctionPullback_eq_formRestriction (the Kähler-form step kept as its own lemma), holomorphicFormPullback_eq_restriction, holomorphicFormPullback_id (at 𝟙 X by Point.map_id). Elaboration note: on goals holding holomorphicWedge or the liftQ, destructuring a class with obtain ⟨θ, rfl⟩ := Submodule.mkQ_surjective _ a times out at isDefEq, and rw [holomorphicWedge_mk] under holomorphicFormPullback does too; induction a using Submodule.Quotient.induction_on and congrArg chains elaborate. Red team: statements passed in docs/sketches/holomorphic-form-pullback.redteam.md (H3) and the identity law is the verbatim text of required change 4 of docs/sketches/holomorphic-form-chain-rule.redteam.md; the three added declarations are restriction, zero-form and rfl helpers. Previous note: Sketch: docs/sketches/holomorphic-form-pullback.md (H3). Declarations planned: holomorphicFormPullback, _mk (rfl), _restriction, _differential, _ofConstant, _wedge, _eq_restriction (for g : X ⟶ X with hg : ∀ x, Point.map g x = x, holomorphicFormPullback g V p = holomorphicFormRestriction X d (homOfLE (pointMap_preimage_le hg V)).op p, through holomorphicFunctionPullback_eq_restriction) and _id (its instance at 𝟙 X by Point.map_id); the form = LinearMap.id times out in elaboration (red team docs/sketches/holomorphic-form-chain-rule.redteam.md, finding 6); the exact Lean text of pointMap_preimage_le, holomorphicFunctionPullback_eq_restriction, map_holomorphicFunctionPullback_eq_formRestriction, holomorphicFormPullback_eq_restriction and holomorphicFormPullback_id, elaborated verbatim, is required change 4 of that file (keep the Kähler-form step as its own lemma; merged into one rw it times out), holomorphicDeRhamPresheafPullback into TopCat.Presheaf.pushforward AddCommGrpCat (Cup.pointMap g). Restriction from Algebra.DeRham.map_comp and H1; d from map_differential; unit from map_ofConstant; wedge from map_formWedge and holomorphicWedge_mk, no sign. Red team: docs/sketches/holomorphic-form-pullback.redteam.md. Failed so far: nothing (new). Size: medium, 120 to 160. After H2."
     },
     {
       "id": "holomorphic-form-pullback",
