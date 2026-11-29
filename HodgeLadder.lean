@@ -305,3 +305,5 @@ public import HodgeLadder.Tests.EllipticSquareCohomology
 public import HodgeLadder.Tests.EllipticSquareH2Rank
 public import HodgeLadder.Tests.WeilEllipticSquareNonzero
 public import HodgeLadder.Pullback.SingularNaturality
+public import HodgeLadder.Hodge.HolomorphicFunctionPullback
+public import HodgeLadder.Tests.HolomorphicFunctionPullbackEllipticI
