@@ -659,15 +659,25 @@
     {
       "id": "elliptic-square-h2-rank",
       "title": "Module.finrank ℂ H_dR^2(Tests.ellipticSquare) = 6, the rank-6 hypothesis of weil-surface-rank (finrank_weilSpace_of_sq) on E × E",
-      "status": "open",
+      "status": "checked",
       "kind": "foundation",
-      "module": null,
-      "declarations": [],
-      "depends_on": [
-        "elliptic-square-cohomology"
+      "module": "HodgeLadder.Tests.EllipticSquareH2Rank",
+      "declarations": [
+        "HodgeLadder.Tests.linearIndependent_ellipticSquareH2",
+        "HodgeLadder.Tests.finrank_ellipticSquareH2",
+        "HodgeLadder.Tests.ellipticSquareH2Basis",
+        "HodgeLadder.Tests.finrank_deRham_two_ellipticSquare"
       ],
-      "contributors": [],
-      "note": "Red team docs/sketches/weil-surface-rank.redteam.md, optional change O4: elliptic-square-cohomology posts finrank H_dR^1 = 4 and the span of deRhamCup on H¹, and no finrank ℂ H_dR^2 = 6 (b₂ = 6 by Künneth, [Hatcher2002] §3.B, locator unverified). With the span, rank 6 is the independence of the six products of the four H¹ classes; through deRhamBaseChangeEquiv it is finrank ℚ H²(ellipticSquare; ℚ) = 6. Consumer: weil-elliptic-square-nonzero through finrank_weilSpace_of_sq at d = 1. Failed so far: nothing (new). Size: medium."
+      "depends_on": [
+        "elliptic-square-cohomology",
+        "torus-singular-cohomology",
+        "winding-class-pullback",
+        "de-rham-rational-base-change"
+      ],
+      "contributors": [
+        "claude-code"
+      ],
+      "note": "Checked 2026-11-28. finrank_deRham_two_ellipticSquare : Module.finrank ℂ H_dR^2(Tests.ellipticSquare) = 6, from finrank_deRham_eq_finrank_rat and finrank_ellipticSquareH2 : finrank ℚ H²(ellipticSquare; ℚ) = 6, which is finrank_cohomology_two_of_homeomorph (4.choose 2) through Ψ and the chart ellipticSquareTorusHomeo of elliptic-square-cohomology. linearIndependent_ellipticSquareH2 : the six cups bᵢ ∪ bⱼ (i < j) of b = (pr₁^* x₁, pr₁^* x₂, pr₂^* x₁, pr₂^* x₂) are linearly independent, as Ψ⁻¹ of the negated family H^*(aᵢ ⌣ aⱼ) (LinearIndependent.neg, rationalCohomology_ellipticSquareH2); with span_ellipticSquareH2 the basis ellipticSquareH2Basis. No sign enters. Consumer: weil-elliptic-square-nonzero through finrank_weilSpace_of_sq at d = 1. Earlier note: red team docs/sketches/weil-surface-rank.redteam.md, optional change O4 (b₂ = 6 by Künneth, [Hatcher2002] §3.B, locator unverified). Module about 45 s to elaborate (43 s wall, red team). Red team 2026-11-28: docs/sketches/elliptic-square-h2-rank.redteam.md, pass with changes; independence is the Ψ⁻¹-image of the torus family, separate from the rank count."
     },
     {
       "id": "plane-cubic-subscheme",
